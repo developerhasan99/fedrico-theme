@@ -13,7 +13,7 @@
   - product: {Object} product (required)
   - mode: {String} 'badge' (default) or 'text'
   - text: {String} mode 'text'. [line], [oil] and [hours] become the line's name, oil and longevity.
-          Text without a token comes back unchanged; text with a token and no line comes back empty.
+  Text without a token comes back unchanged; text with a token and no line comes back empty.
   - context: {String} mode 'badge'. 'card' (default) or 'pdp' (adds the info mark and the tooltip)
   - class: {String} mode 'badge'. Extra classes on the badge
   - fallback: {String} mode 'badge'. Markup to output when the product has no line (optional)
@@ -65,7 +65,7 @@
   if product.template_suffix == 'utique' and product.gift_card? == false
     assign fl = true
     assign fl_name = 'Utique'
-    assign fl_oil = '35%'
+    assign fl_oil = '20%'
     assign fl_hours = '12+ hours'
     assign fl_strength = 3
   endif
@@ -108,7 +108,10 @@
       aria-describedby="fm-line-tip-{{ product.id }}">
       {{- fl_dots -}}
       <span class="fm-line-badge__text">{{ fl_label | escape }} ⓘ</span>
-      <span id="fm-line-tip-{{ product.id }}" class="doftmatch-tooltip__content" role="tooltip">{{ fl_tip | escape }}</span>
+      <span
+        id="fm-line-tip-{{ product.id }}"
+        class="doftmatch-tooltip__content"
+        role="tooltip">{{ fl_tip | escape }}</span>
     </div>
   {%- else -%}
     <span class="pm-badge fm-line-badge fm-line-badge--{{ fl_handle }} {{ class }}" title="{{ fl_tip | escape }}">
