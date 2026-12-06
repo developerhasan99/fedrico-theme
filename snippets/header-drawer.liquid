@@ -11,7 +11,7 @@
 {% endcomment %}
 
 {%- liquid
-  assign drawer_logo_alt = settings.logo.alt | default: shop.name | escape
+  assign drawer_logo_alt = settings.logo.alt | default: 'Federico Mahora' | escape
 -%}
 
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
@@ -25,7 +25,7 @@
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }} pm-drawer">
       <div class="menu-drawer__inner-container pm-drawer__inner">
         <div class="pm-drawer__head">
-          <a href="{{ routes.root_url }}" class="pm-drawer__logo" aria-label="{{ shop.name | escape }}">
+          <a href="{{ routes.root_url }}" class="pm-drawer__logo" aria-label="Federico Mahora">
             {%- if settings.logo != blank -%}
               {{
                 settings.logo
@@ -38,7 +38,7 @@
                   loading: 'lazy'
               }}
             {%- else -%}
-              <span class="pm-drawer__logo-text">{{ shop.name }}</span>
+              <span class="pm-drawer__logo-text">Federico Mahora</span>
             {%- endif -%}
           </a>
           <button type="button" class="pm-drawer__close" aria-label="{{ 'premium.general.close' | t }}">

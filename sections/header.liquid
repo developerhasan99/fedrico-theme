@@ -163,7 +163,7 @@
         {%- assign pm_logo = section.settings.pm_logo_on_header | default: settings.logo -%}
         {%- if pm_logo != blank -%}
           <div class="header__heading-logo-wrapper">
-            {%- assign logo_alt = pm_logo.alt | default: shop.name | escape -%}
+            {%- assign logo_alt = pm_logo.alt | default: 'Federico Mahora' | escape -%}
             {%- assign logo_height = settings.logo_width | divided_by: pm_logo.aspect_ratio -%}
             {% capture sizes %}(max-width: {{ settings.logo_width | times: 2 }}px) 50vw, {{ settings.logo_width }}px{% endcapture %}
             {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
@@ -181,7 +181,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="h2">Federico Mahora</span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -270,7 +270,7 @@
         {%- assign pm_logo = section.settings.pm_logo_on_header | default: settings.logo -%}
         {%- if pm_logo != blank -%}
           <div class="header__heading-logo-wrapper">
-            {%- assign logo_alt = pm_logo.alt | default: shop.name | escape -%}
+            {%- assign logo_alt = pm_logo.alt | default: 'Federico Mahora' | escape -%}
             {%- assign logo_height = settings.logo_width | divided_by: pm_logo.aspect_ratio -%}
             {% capture sizes %}(min-width: 750px) {{ settings.logo_width }}px, 50vw{% endcapture %}
             {% capture widths %}{{ settings.logo_width }}, {{ settings.logo_width | times: 1.5 | round }}, {{ settings.logo_width | times: 2 }}{% endcapture %}
@@ -288,7 +288,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="h2">Federico Mahora</span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -547,7 +547,7 @@
   {
     "@context": "http://schema.org",
     "@type": "Organization",
-    "name": {{ shop.name | json }},
+    "name": "Federico Mahora",
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
@@ -572,7 +572,7 @@
     {
       "@context": "http://schema.org",
       "@type": "WebSite",
-      "name": {{ shop.name | json }},
+      "name": "Federico Mahora",
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},
