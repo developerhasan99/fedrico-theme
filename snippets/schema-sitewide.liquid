@@ -9,7 +9,7 @@
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "{{ shop.url }} /#organization",
+        "@id": "{{ shop.url }}/#organization",
         "name": "Federico Mahora",
         "url": {{ shop.url | json }},
         "logo": {
@@ -27,11 +27,11 @@
       },
       {
         "@type": "WebSite",
-        "@id": "{{ shop.url }} /#website",
+        "@id": "{{ shop.url }}/#website",
         "url": {{ shop.url | json }},
         "name": "Federico Mahora",
         "publisher": {
-          "@id": "{{ shop.url }} /#organization"
+          "@id": "{{ shop.url }}/#organization"
         },
         "inLanguage": {{ request.locale.iso_code | json }}
       }
