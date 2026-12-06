@@ -26,6 +26,20 @@
         crossorigin>
     {%- endunless -%}
 
+{%- liquid
+  assign fm_home_title = blank
+  if request.page_type == 'index'
+    if localization.country.iso_code == 'GB' or localization.country.iso_code == 'CA'
+      assign fm_home_title = 'Federico Mahora | Designer-Inspired Perfumes & Fragrances'
+    else
+      assign fm_home_title = 'Federico Mahora | Designer-Inspired Perfumes & Colognes'
+    endif
+    assign fm_home_desc = 'Long-lasting designer-inspired eau de parfum from Federico Mahora. Find your scent from 99 iconic fragrances, inspired by the originals, not affiliated.'
+  endif
+-%}
+    {%- if fm_home_title != blank -%}
+    <title>{{ fm_home_title }}</title>
+    {%- else -%}
     <title>
       {{ page_title }}
       {%- if current_tags %}
@@ -35,8 +49,11 @@
       {%- unless page_title contains shop.name %}
         &ndash; {{ shop.name }}{% endunless -%}
     </title>
+    {%- endif -%}
 
-    {% if page_description %}
+    {% if fm_home_title != blank %}
+      <meta name="description" content="{{ fm_home_desc | escape }}">
+    {% elsif page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 

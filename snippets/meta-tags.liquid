@@ -4,6 +4,13 @@
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
 
+  if request.page_type == 'index'
+    assign og_title = 'Federico Mahora | Designer-Inspired Perfumes & Colognes'
+    if localization.country.iso_code == 'GB' or localization.country.iso_code == 'CA'
+      assign og_title = 'Federico Mahora | Designer-Inspired Perfumes & Fragrances'
+    endif
+    assign og_description = 'Long-lasting designer-inspired eau de parfum from Federico Mahora. Find your scent from 99 iconic fragrances, inspired by the originals, not affiliated.'
+  endif
   if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'
@@ -13,7 +20,7 @@
   endif
 %}
 
-<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:site_name" content="Federico Mahora">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">
