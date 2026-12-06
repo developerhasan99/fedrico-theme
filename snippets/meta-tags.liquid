@@ -1,8 +1,8 @@
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  assign og_title = page_title | default: 'Federico Mahora'
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = page_description | default: 'Long-lasting designer-inspired eau de parfum from Federico Mahora. Find your scent from 99 iconic fragrances, inspired by the originals, not affiliated.'
 
   if request.page_type == 'index'
     assign og_title = 'Federico Mahora | Designer-Inspired Perfumes & Colognes'
