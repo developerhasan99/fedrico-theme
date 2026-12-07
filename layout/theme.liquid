@@ -442,7 +442,8 @@ body {
     {%- endif %}
     <script src="{{ 'pm-base.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pm-designer-price.js' | asset_url }}" defer="defer"></script>
-  </head>
+  <meta name="p:domain_verify" content="5a84dc282fcb7e1ec3c9e620b276ec54"/>
+</head>
 
   <body class="premium{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     {{ 'subscribfy-custom-styles.css' | asset_url | stylesheet_tag }}
