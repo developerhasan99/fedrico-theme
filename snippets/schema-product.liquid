@@ -5,6 +5,14 @@
 {%- endcomment -%}
 
 {%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- comment -%} FM 7 Dec: market shipping + return policy for AI Mode / rich results. Rates mirror Settings > Shipping (General profile). {%- endcomment -%}
+{%- assign fm_cc = localization.country.iso_code -%}
+{%- case fm_cc -%}
+{%- when 'GB' -%}{%- assign fm_rate = '2.99' -%}{%- assign fm_free = 5500 -%}{%- assign fm_cur = 'GBP' -%}
+{%- when 'CA' -%}{%- assign fm_rate = '7.99' -%}{%- assign fm_free = 6500 -%}{%- assign fm_cur = 'CAD' -%}
+{%- else -%}{%- assign fm_cc = 'US' -%}{%- assign fm_rate = '7.99' -%}{%- assign fm_free = 7500 -%}{%- assign fm_cur = 'USD' -%}
+{%- endcase -%}
+
 {%- assign product_images = product.images -%}
 
 {%- comment -%}
@@ -44,7 +52,23 @@ Namespace/key can be changed below.
       "price": "{{ v.price | divided_by: 100.0 }}",
       "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
       "itemCondition": "https://schema.org/NewCondition",
-      "sku": {{ v.sku | default: v.id | json }}
+      "sku": {{ v.sku | default: v.id | json }},
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {"@type": "MonetaryAmount", "value": "{% if v.price >= fm_free %}0.00{% else %}{{ fm_rate }}{% endif %}", "currency": "{{ fm_cur }}"},
+        "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "{{ fm_cc }}"},
+        "deliveryTime": {"@type": "ShippingDeliveryTime",
+          "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"},
+          "transitTime": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY"}}
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "{{ fm_cc }}",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 60,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "refundType": "https://schema.org/FullRefund"
+      }
     }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]

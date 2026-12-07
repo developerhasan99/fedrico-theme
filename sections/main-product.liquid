@@ -1300,9 +1300,7 @@
       endif
     -%}
 
-    <script type="application/ld+json">
-      {{ product | structured_data }}
-    </script>
+    {%- comment -%} FM 7 Dec: Shopify product structured_data removed; snippets/schema-product is the single Product block. {%- endcomment -%}
   </div>
 </product-info>
 
