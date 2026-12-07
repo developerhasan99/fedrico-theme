@@ -9,7 +9,7 @@
 {%- for product in collection.products -%}
 {%- assign skip = false -%}
 {%- assign h = product.handle -%}
-{%- assign tl0 = product.title | downcase -%}{%- if tl0 contains 'inspired' or tl0 contains 'dupe' or tl0 contains 'smells like' -%}{%- assign skip = true -%}{%- endif -%}
+{%- assign tl0 = product.title | downcase -%}{%- if tl0 contains 'inspired' or tl0 contains 'dupe' or tl0 contains 'smells like' or tl0 contains 'abercrombie' or tl0 == 'diamonds' -%}{%- assign skip = true -%}{%- endif -%}
 {%- if badpt contains product.type or product.vendor == 'subscribfy' or product.images.size == 0 or h contains 'mystery' or h contains 'bundle' or h contains 'pack' or h contains 'gift-set' or h contains 'builder' or h contains 'sample' or h contains 'set-' -%}{%- assign skip = true -%}{%- endif -%}
 {%- for t in product.tags -%}{%- assign tl = t | downcase -%}{%- if badt contains tl -%}{%- assign skip = true -%}{%- endif -%}{%- endfor -%}
 {%- unless skip -%}
