@@ -582,7 +582,9 @@
                     price_class: 'price--large',
                     show_compare_at_price: true
                   -%}
+                  {%- render 'fm-buybox-extras', product: product, part: 'unit' -%}
                 </div>
+                {%- render 'fm-buybox-extras', product: product, part: 'ship' -%}{%- assign fm_bx_done = true -%}
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -677,7 +679,8 @@
                   {{- product.selected_or_first_available_variant.sku -}}
                 </p>
               {%- when 'custom_liquid' -%}
-                {{ block.settings.custom_liquid }}
+                {%- capture fm_cl -%}{{ block.settings.custom_liquid }}{%- endcapture -%}{{ fm_cl }}
+                {%- if fm_cl contains 'id="product-variant-id"' -%}{%- unless fm_bx_done -%}{%- render 'fm-buybox-extras', product: product, part: 'both' -%}{%- assign fm_bx_done = true -%}{%- endunless -%}{%- endif -%}
               {%- when 'quantity_selector' -%}
                 <div
                   id="Quantity-Form-{{ section.id }}"

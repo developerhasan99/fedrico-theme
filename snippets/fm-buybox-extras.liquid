@@ -1,0 +1,99 @@
+{%- comment -%} fm-buybox-extras v1 (copy of magyx mgx-buybox-extras; FM: US/GB ship line, 2–5 business days per live carrier methods, next-business-day dispatch from snippets/ships-from-location, free shipping US $75 / UK £55 per live rates; no emoji per FM premium style; 50 ml read from SEO title when variant has no size). Original note: mgx-buybox-extras v1 (7 Dec 2026, store writer, Ronnie approved 10:53Z/10:54Z): part 'unit' = price per fl oz (US, ml alongside) / per 100 ml (others; CA adds fl oz), from the selected variant's live price, rendered inside #price-<section> so variant changes re-render it. part 'ship' = dated delivery line from the approved "2–4 days" claim: business days only, 14:00 warehouse-time daily cut-off (US/CA New York, others CET), holidays 25/26 Dec + 1 Jan skipped, filled by JS (no stale cache), height reserved (no CLS). FREEZE: 193 skipped. Rollback: agentic/2026-12-07/rollback-buybox-extras.json {%- endcomment -%}
+{%- liquid
+  assign skip = false
+  assign cc = localization.country.iso_code
+-%}
+{%- unless skip -%}
+{%- if part == 'both' -%}<div class="fm-bx" style="margin:0 0 12px"><style>main section.product__info-container>.fm-bx{order:3}</style>{%- endif -%}
+{%- if part == 'unit' or part == 'both' -%}
+  {%- liquid
+    assign pt = product.title | downcase | remove: ' '
+    assign pml = 0
+    if pt contains 'x3(50ml)' or pt contains '3x50ml'
+      assign pml = 150
+    elsif pt contains '12x50ml'
+      assign pml = 600
+    elsif pt contains '10x50ml'
+      assign pml = 500
+    elsif pt contains '8x50ml'
+      assign pml = 400
+    elsif pt contains '6x50ml'
+      assign pml = 300
+    elsif pt contains '(50ml)'
+      assign pml = 50
+    endif
+    assign stt = product.metafields.global.title_tag | downcase | remove: ' '
+    if pml == 0 and stt contains '|' and stt contains '50ml'
+      assign pml = 50
+    endif
+    assign sel = product.selected_or_first_available_variant
+    assign first_txt = ''
+    assign map = ''
+  -%}
+  {%- for v in product.variants -%}
+    {%- liquid
+      assign ml = pml
+      assign vt = v.title | downcase | remove: ' '
+      if vt contains 'ml'
+        assign ml = vt | split: 'ml' | first | split: '/' | last | plus: 0
+      endif
+      if ml > 0 and v.price > 0
+        assign per100 = v.price | times: 100 | divided_by: ml
+        assign perfloz = v.price | times: 29.5735 | divided_by: ml | round
+        assign perml = v.price | times: 1.0 | divided_by: ml | round
+      endif
+    -%}
+    {%- capture txt -%}{%- if ml > 0 and v.price > 0 -%}{%- if cc == 'US' -%}{{ perfloz | money }} / fl oz ({{ perml | money }} / ml){%- elsif cc == 'CA' -%}{{ per100 | money }} / 100 ml ({{ perfloz | money }} / fl oz){%- else -%}{{ per100 | money }} / 100 ml{%- endif -%}{%- endif -%}{%- endcapture -%}
+    {%- if v.id == sel.id -%}{%- assign first_txt = txt -%}{%- endif -%}
+    {%- capture map -%}{{ map }}{% unless forloop.first %},{% endunless %}"{{ v.id }}":{{ txt | strip_html | json }}{%- endcapture -%}
+  {%- endfor -%}
+  {%- if first_txt != '' -%}
+    <p class="fm-unit-price" data-map="{{ map | escape }}" style="margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.8">{{ first_txt }}</p>
+    {%- if part == 'both' -%}
+    <script>
+    (function(){var el=document.currentScript.previousElementSibling;if(!el||!el.classList.contains('fm-unit-price'))return;var m={};try{m=JSON.parse('{'+el.getAttribute('data-map')+'}');}catch(e){return;}
+      function vid(){try{var s=window.Alpine&&Alpine.store&&Alpine.store('qb');if(s&&s.selectedVariantId)return String(s.selectedVariantId);}catch(e){}var i=document.getElementById('product-variant-id');return i?String(i.value):'';}
+      function up(){var t=m[vid()];if(t){el.textContent=t;el.style.display='';}else if(vid()&&!(vid() in m)){}}
+      ['click','change'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(up,60);setTimeout(up,400);},true);});
+    })();
+    </script>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+  {%- liquid
+    assign fs = ''
+    assign fmt = ''
+    case cc
+      when 'US'
+        assign fs = 'Free shipping over $75.'
+        assign fmt = 'us'
+      when 'GB'
+        assign fs = 'Free shipping over £55.'
+        assign fmt = 'uk'
+    endcase
+  -%}
+{%- if part == 'ship' or part == 'both' -%}{%- if product.available and fmt != '' -%}
+
+
+  {%- capture mgx_from -%}{%- render 'ships-from-location' -%}{%- endcapture -%}
+  <p class="fm-ship-eta" data-from="{{ mgx_from | strip | escape }}" data-tz="{% if cc == 'US' %}America/New_York{% else %}Europe/London{% endif %}" data-fmt="{{ fmt }}" data-fs="{{ fs | escape }}" style="margin:10px 0 0;font-size:14px;line-height:1.4;min-height:1.4em"></p>
+  <script>
+  (function(){
+    var els=document.querySelectorAll('.fm-ship-eta:not([data-done])');
+    if(!els.length)return;
+    var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    // ship-day clock: warehouse time (US/CA New York, others Central Europe), cut-off 14:00
+    var now=new Date(),p={};
+    try{new Intl.DateTimeFormat('en-GB',{timeZone:els[0].getAttribute('data-tz')||'Europe/Warsaw',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hour12:false}).formatToParts(now).forEach(function(x){p[x.type]=x.value;});}catch(e){p={year:now.getUTCFullYear(),month:now.getUTCMonth()+1,day:now.getUTCDate(),hour:now.getUTCHours()+1};}
+    var d=new Date(Date.UTC(+p.year,+p.month-1,+p.day));
+    function off(x){var m=x.getUTCMonth(),dd=x.getUTCDate(),w=x.getUTCDay();return w===0||w===6||(m===11&&(dd===25||dd===26))||(m===0&&dd===1);}
+    function next(x){x=new Date(x.getTime()+864e5);while(off(x))x=new Date(x.getTime()+864e5);return x;}
+    if(off(d)||(+p.hour%24)>=14)d=next(d);
+    var a=next(next(d)),b=next(next(next(a)));
+    function f(x,fm){return fm==='us'?D[x.getUTCDay()]+', '+M[x.getUTCMonth()]+' '+x.getUTCDate():D[x.getUTCDay()]+' '+x.getUTCDate()+' '+M[x.getUTCMonth()];}
+    els.forEach(function(el){var fm=el.getAttribute('data-fmt'),fs=el.getAttribute('data-fs');var fr=el.getAttribute('data-from');fs=(fs||'').replace(/\.$/,'');el.textContent=(fr?'Ships next business day from '+fr+' · ':'')+'Order today, get it '+f(a,fm)+' – '+f(b,fm)+(fs?' · '+fs:'');el.setAttribute('data-done','1');});
+  })();
+  </script>
+{%- endif -%}{%- endif -%}
+{%- if part == 'both' -%}</div><script>(function(){var bx=document.currentScript.previousElementSibling;if(!bx||!bx.classList.contains('fm-bx'))return;var f=document.querySelector('section.product__info-container product-form:not(.mgx-cart-upsell)');if(f&&f.parentNode){bx.style.margin='10px 0 4px';f.insertAdjacentElement('afterend',bx);try{bx.style.order=getComputedStyle(f).order;}catch(e){}}})();</script>{%- endif -%}
+{%- endunless -%}
