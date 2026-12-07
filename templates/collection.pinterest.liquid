@@ -23,8 +23,8 @@
 <title>{{ product.title | escape }} Eau de Parfum{% if sz != '' %} {{ sz | escape }}{% endif %}</title>
 <link>{{ shop.url }}{{ root }}/products/{{ h }}?variant={{ v.id }}</link>
 <g:description>{{ desc | strip_newlines | escape }}</g:description>
-<g:price>{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_currency | remove: ',' }}{% else %}{{ v.price | money_without_currency | remove: ',' }}{% endif %} {{ cur }}</g:price>
-{%- if v.compare_at_price > v.price %}<g:sale_price>{{ v.price | money_without_currency | remove: ',' }} {{ cur }}</g:sale_price>{% endif %}
+<g:price>{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_currency | replace: ',', '.' }}{% else %}{{ v.price | money_without_currency | replace: ',', '.' }}{% endif %} {{ cur }}</g:price>
+{%- if v.compare_at_price > v.price %}<g:sale_price>{{ v.price | money_without_currency | replace: ',', '.' }} {{ cur }}</g:sale_price>{% endif %}
 <g:availability>{% if v.available %}in stock{% else %}out of stock{% endif %}</g:availability>
 <g:image_link>https:{{ v.image | default: product.featured_image | image_url: width: 1200, format: 'pjpg' | escape }}</g:image_link>
 {%- for img in product.images offset: 1 limit: 4 %}<g:additional_image_link>https:{{ img | image_url: width: 1200, format: 'pjpg' | escape }}</g:additional_image_link>{% endfor %}
