@@ -169,7 +169,7 @@
       },
       "17809907239693950494": {
         "type": "shopify://apps/ribbon/blocks/ribbon-embed/01a23cea-d3f8-7e72-822f-5d890ab6ddd4",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       }
     },
