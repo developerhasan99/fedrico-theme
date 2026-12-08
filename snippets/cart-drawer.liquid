@@ -65,6 +65,7 @@
           {% if cart == empty %}
           class=" is-empty"
           {% endif %}>
+          <div data-ribbon-bar data-ribbon-location="drawer"></div>
           <form
             action="{{ routes.cart_url }}"
             id="CartDrawer-Form"
