@@ -40,7 +40,7 @@
           {% render 'pm-icon', icon: 'close', size: 18, stroke: 1.5 %}
         </button>
       </div>
-      {%- render 'pm-cart-goals' -%}
+     {% comment %} {%- render 'pm-cart-goals' -%}{% endcomment %}
       <div class="pm-cart__body flex-grow overflow-y-auto">
         {%- if cart == empty -%}
           <div class="drawer__inner-empty pm-cart__empty">
