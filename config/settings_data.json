@@ -9,7 +9,6 @@
  */
 {
   "current": {
-    "pm_qb_tiers": false,
     "enable_scent_quiz": false,
     "scent_quiz_bundle_product": "6-x-50ml-parfymflasko",
     "scent_quiz_collection": "top-sellers",
@@ -141,6 +140,7 @@
     "product_card_promo_text": "Buy 2 Get 1 Free\nBuy 3 Get 2 Free",
     "pm_color_muted": "#707070",
     "pm_color_line": "#e7e7e7",
+    "pm_qb_tiers": false,
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -164,6 +164,11 @@
       },
       "17676059084223943535": {
         "type": "shopify://apps/triplewhale/blocks/triple_pixel_snippet/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
+        "disabled": false,
+        "settings": {}
+      },
+      "17809907239693950494": {
+        "type": "shopify://apps/ribbon/blocks/ribbon-embed/01a23cea-d3f8-7e72-822f-5d890ab6ddd4",
         "disabled": false,
         "settings": {}
       }
