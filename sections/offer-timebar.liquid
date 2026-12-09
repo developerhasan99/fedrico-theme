@@ -4,8 +4,15 @@
     renders one 36px scheme-coloured line with a plain-text countdown and loads neither flipdown file.
   endcomment
   assign pm_minimal = false
-  if section.settings.style == 'minimal'
+  assign pm_festive = false
+  if section.settings.style == 'minimal' or section.settings.style == 'festive'
     assign pm_minimal = true
+  endif
+  comment
+    style = festive: the minimal bar, taller, with eyebrow (Top Banner Text) | offer, and the countdown in tiles.
+  endcomment
+  if section.settings.style == 'festive'
+    assign pm_festive = true
   endif
   comment
     Countdown switch ("Show countdown"): off = no clock, no "Ends in", no flipdown files, no timer script.
@@ -176,12 +183,36 @@
 
 {% unless product.template_suffix == 'payday-60' or product.template_suffix == 'bundle-save' or collection.template_suffix == 'bundle-save' %}
   {%- if pm_minimal -%}
-  <div id="{{ section.id }}" class="pm-timebar color-{{ section.settings.color_scheme }}">
+  <div id="{{ section.id }}" class="pm-timebar{% if pm_festive %} pm-timebar--festive{% endif %} color-{{ section.settings.color_scheme }}">
     <a href="{{ section.settings.link }}" class="pm-timebar__link">
       {% comment %} {% render 'fuel01-announcement'
                     , section: section %} {% endcomment %}
-      <span class="pm-timebar__text">{{ section.settings.prepend_text }}</span>
+      {%- if pm_festive -%}
+      <span class="pm-timebar__offer">
+        {%- if section.settings.top_banner_text != blank -%}
+          <span class="pm-timebar__eyebrow">{{ section.settings.top_banner_text }}</span>
+          <span class="pm-timebar__rule" aria-hidden="true"></span>
+        {%- endif -%}
+        <span class="pm-timebar__text">{{ section.settings.prepend_text }}</span>
+      </span>
       {%- if tb_countdown -%}
+        <span class="pm-timebar__ends">
+          <span class="pm-timebar__ends-label">{{ 'premium.announcement.ends_in' | t }}</span>
+          <span class="pm-timebar__tiles" role="timer">
+            <span class="pm-timebar__unit" data-pm-days hidden><span class="pm-timebar__num" data-pm-unit>00</span><span class="pm-timebar__lbl">Days</span></span>
+            <span class="pm-timebar__colon" data-pm-days hidden aria-hidden="true">:</span>
+            <span class="pm-timebar__unit"><span class="pm-timebar__num" data-pm-unit>00</span><span class="pm-timebar__lbl">Hrs</span></span>
+            <span class="pm-timebar__colon" aria-hidden="true">:</span>
+            <span class="pm-timebar__unit"><span class="pm-timebar__num" data-pm-unit>00</span><span class="pm-timebar__lbl">Min</span></span>
+            <span class="pm-timebar__colon" aria-hidden="true">:</span>
+            <span class="pm-timebar__unit"><span class="pm-timebar__num" data-pm-unit>00</span><span class="pm-timebar__lbl">Sec</span></span>
+          </span>
+        </span>
+      {%- endif -%}
+      {%- else -%}
+      <span class="pm-timebar__text">{{ section.settings.prepend_text }}</span>
+      {%- endif -%}
+      {%- if tb_countdown and pm_festive == false -%}
         <span class="pm-timebar__sep" aria-hidden="true">&middot;</span>
         <span class="pm-timebar__ends">{{ 'premium.announcement.ends_in' | t }} <span class="pm-timebar__clock" data-pm-countdown>00:00:00</span></span>
       {%- endif -%}
@@ -280,8 +311,11 @@
 <script>
   (function () {
     var root = document.getElementById({{ section.id | json }});
-    var clock = root ? root.querySelector('[data-pm-countdown]') : null;
-    if (!clock) return;
+    if (!root) return;
+    var clock = root.querySelector('[data-pm-countdown]');
+    var units = root.querySelectorAll('[data-pm-unit]'); // festive tiles: days, hours, minutes, seconds
+    var dayEls = root.querySelectorAll('[data-pm-days]');
+    if (!clock && !units.length) return;
     var configured = {{ section.settings.countdown_date | json }};
     function nextMidnight() { var d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }
     var deadline = configured ? new Date(configured).getTime() : NaN;
@@ -290,11 +324,18 @@
     function tick() {
       var left = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
       if (left === 0 && !configured) { deadline = nextMidnight(); left = Math.floor((deadline - Date.now()) / 1000); }
-      clock.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor((left % 3600) / 60)) + ':' + pad(left % 60);
+      if (!units.length) {
+        clock.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor((left % 3600) / 60)) + ':' + pad(left % 60);
+        return;
+      }
+      var days = Math.floor(left / 86400);
+      var vals = [days, Math.floor((left % 86400) / 3600), Math.floor((left % 3600) / 60), left % 60];
+      for (var i = 0; i < units.length; i++) units[i].textContent = pad(vals[i]);
+      for (var j = 0; j < dayEls.length; j++) dayEls[j].hidden = days === 0;
     }
     tick();
     var timer = setInterval(function () {
-      if (!clock.isConnected) { clearInterval(timer); return; }
+      if (!root.isConnected) { clearInterval(timer); return; }
       tick();
     }, 1000);
   })();
@@ -401,10 +442,14 @@
           {
             "value": "minimal",
             "label": "Minimal (one line, plain countdown)"
+          },
+          {
+            "value": "festive",
+            "label": "Festive (eyebrow, offer, countdown tiles)"
           }
         ],
         "default": "classic",
-        "info": "Minimal uses the colour scheme below and ignores the colours and icon blocks."
+        "info": "Minimal and Festive use the colour scheme below and ignore the colours and icon blocks."
       },
       {
         "type": "color_scheme",
@@ -429,7 +474,7 @@
         "type": "text",
         "id": "top_banner_text",
         "label": "Top Banner Text",
-        "info": "Leaving this field will disable the banner."
+        "info": "Leaving this field will disable the banner. Festive style: the small gray text before the offer."
       },
       {
         "type": "text",

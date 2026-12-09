@@ -111,3 +111,132 @@
     display: none;
   }
 }
+
+/* Festive (style = festive): seasonal sale bar on the scheme colours, light-gray accents.
+   From 750: [EYEBROW | OFFER]  ENDS IN [hh]:[mm]:[ss]. Below 750: offer line, then the countdown line. */
+.premium .pm-timebar--festive {
+  height: auto;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.2);
+}
+
+.premium .pm-timebar--festive .pm-timebar__link {
+  gap: 10px 32px;
+  min-height: 52px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.premium .pm-timebar--festive .pm-timebar__offer,
+.premium .pm-timebar--festive .pm-timebar__eyebrow,
+.premium .pm-timebar--festive .pm-timebar__ends,
+.premium .pm-timebar--festive .pm-timebar__tiles {
+  display: inline-flex;
+  align-items: center;
+}
+
+.premium .pm-timebar--festive .pm-timebar__offer {
+  gap: 14px;
+}
+
+.premium .pm-timebar--festive .pm-timebar__eyebrow {
+  gap: 6px;
+  color: rgba(var(--color-foreground), 0.6);
+  letter-spacing: 0.22em;
+}
+
+.premium .pm-timebar--festive .pm-timebar__rule {
+  width: 1px;
+  height: 16px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+.premium .pm-timebar--festive .pm-timebar__text {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.premium .pm-timebar--festive .pm-timebar__ends {
+  gap: 12px;
+}
+
+.premium .pm-timebar--festive .pm-timebar__ends-label {
+  opacity: 0.7;
+  letter-spacing: 0.2em;
+}
+
+.premium .pm-timebar--festive .pm-timebar__tiles {
+  gap: 5px;
+}
+
+.premium .pm-timebar--festive .pm-timebar__unit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.premium .pm-timebar--festive .pm-timebar__unit[hidden],
+.premium .pm-timebar--festive .pm-timebar__colon[hidden] {
+  display: none;
+}
+
+.premium .pm-timebar--festive .pm-timebar__num {
+  min-width: 30px;
+  padding: 3px 4px;
+  border: 1px solid rgba(var(--color-foreground), 0.18);
+  border-radius: 4px;
+  background: rgba(var(--color-foreground), 0.07);
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.premium .pm-timebar--festive .pm-timebar__lbl {
+  font-size: 8px;
+  line-height: 9px;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+
+.premium .pm-timebar--festive .pm-timebar__colon {
+  align-self: flex-start;
+  padding-top: 3px;
+  color: rgba(var(--color-foreground), 0.6);
+  font-weight: 700;
+  line-height: 18px;
+}
+
+@media (max-width: 749px) {
+  .premium .pm-timebar--festive .pm-timebar__link {
+    gap: 6px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .premium .pm-timebar--festive .pm-timebar__offer {
+    flex: 0 0 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
+  .premium .pm-timebar--festive .pm-timebar__text {
+    flex: none;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .premium .pm-timebar--festive .pm-timebar__eyebrow {
+    font-size: 10px;
+  }
+
+  .premium .pm-timebar--festive .pm-timebar__rule {
+    display: none;
+  }
+}
