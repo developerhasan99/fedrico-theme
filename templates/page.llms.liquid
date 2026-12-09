@@ -17,5 +17,5 @@
 
 ## Scent index ({{ cname }} prices)
 {% paginate collections.all.products by 250 %}{%- for p in collections.all.products -%}{%- if p.available -%}{%- assign insp = p.metafields.custom.inspiration.value | default: p.metafields.custom.inspiration -%}{%- assign br = p.metafields.custom.brand.value | default: p.metafields.custom.brand -%}
-- [{{ p.title }}]({{ base }}{{ p.url }}): {{ p.price | money_with_currency | strip_html }}{% if insp != blank %}, in the style of {% unless insp contains br %}{{ br }} {% endunless %}{{ insp }}{% endif %}
+- [{{ p.title }}]({{ shop.url }}{{ p.url }}): {{ p.price | money_with_currency | strip_html }}{% if insp != blank %}, in the style of {% if br != blank %}{% unless insp contains br %}{{ br }} {% endunless %}{% endif %}{{ insp | strip }}{% endif %}
 {% endif -%}{%- endfor -%}{% endpaginate %}
