@@ -422,7 +422,7 @@ body {
       }
   </script>
     {%- comment -%}{% render 'lazyload_img' %} {% render 'sb-cls-improve' %}{%- endcomment -%}
-    {% render 'schema-sitewide' %}
+    {% render 'schema-sitewide' %}{%- if template.name == 'collection' and collection -%}{% render 'schema-collection' %}{%- endif -%}
     {% render 'fuel01-global' %}
 
     {% comment %} Premium design layer (WP-A): tokens first, package files next, template-gated files last. Keep these the last lines of <head>. {% endcomment %}

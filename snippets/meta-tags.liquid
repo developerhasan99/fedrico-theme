@@ -31,6 +31,9 @@
   <meta property="og:image:secure_url" content="https:{{ page_image | image_url }}">
   <meta property="og:image:width" content="{{ page_image.width }}">
   <meta property="og:image:height" content="{{ page_image.height }}">
+{%- elsif settings.logo != blank -%}
+  <meta property="og:image" content="https:{{ settings.logo | image_url: width: 1200 }}">
+  <meta property="og:image:secure_url" content="https:{{ settings.logo | image_url: width: 1200 }}">
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}

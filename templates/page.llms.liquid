@@ -1,0 +1,21 @@
+{%- layout none -%}{%- assign cc = localization.country.iso_code -%}{%- capture base -%}{{ shop.url }}{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}{%- endcapture -%}
+{%- case cc -%}{%- when 'GB' -%}{%- assign cname = 'United Kingdom' -%}{%- assign ship = 'United Kingdom shipping is £2.99, free on orders of £55 or more.' -%}{%- when 'CA' -%}{%- assign cname = 'Canada' -%}{%- assign ship = 'Canada shipping is C$7.99, free on orders of C$65 or more.' -%}{%- else -%}{%- assign cname = 'United States' -%}{%- assign ship = 'US shipping is $7.99, free on orders of $75 or more.' -%}{%- endcase -%}
+# Federico Mahora ({{ cname }})
+
+> Federico Mahora makes designer-inspired eau de parfum: our own scents, each built in the style of a well-known designer fragrance. Not affiliated with any designer brand; names describe a scent style only. Prices below are live {{ cart.currency.iso_code }} prices for {{ cname }}.
+
+## Shipping and returns
+- Orders are processed in 1-2 business days and delivered in 2-5 business days, with full tracking.
+- {{ ship }}
+- 60-day return policy: request a return within 60 days of receiving your order (unworn, unused, original packaging).
+
+## Shop
+- [All perfumes]({{ base }}/collections/all)
+- [For men]({{ base }}/collections/for-men)
+- [For women]({{ base }}/collections/for-women)
+- [Federico Mahora FAQ]({{ base }}/pages/federico-mahora-faq)
+
+## Scent index ({{ cname }} prices)
+{% paginate collections.all.products by 250 %}{%- for p in collections.all.products -%}{%- if p.available -%}{%- assign insp = p.metafields.custom.inspiration.value | default: p.metafields.custom.inspiration -%}{%- assign br = p.metafields.custom.brand.value | default: p.metafields.custom.brand -%}
+- [{{ p.title }}]({{ base }}{{ p.url }}): {{ p.price | money_with_currency | strip_html }}{% if insp != blank %}, in the style of {% unless insp contains br %}{{ br }} {% endunless %}{{ insp }}{% endif %}
+{% endif -%}{%- endfor -%}{% endpaginate %}
