@@ -12,6 +12,8 @@
         "@id": "{{ shop.url }}/#organization",
         "name": "Federico Mahora",
         "url": {{ shop.url | json }},
+        "email": "hello@federicomahora.co",
+        "brand": { "@id": "{{ shop.url }}/#brand" },
         "logo": {
           "@type": "ImageObject",
           "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
@@ -24,6 +26,12 @@
                 {{ settings.social_instagram_link | json }}
                 {%- assign socials = "x" -%}{%- endif -%} {%- if settings.social_tiktok_link != blank -%}{% if socials != "" %},{% endif %}{{ settings.social_tiktok_link | json }}{%- assign socials = "x" -%}{%- endif -%} {%- if settings.social_facebook_link != blank -%}{% if socials != "" %},{% endif %}{{ settings.social_facebook_link | json }}{%- assign socials = "x" -%}{%- endif -%} {%- if settings.social_youtube_link != blank -%}{% if socials != "" %},{% endif %}{{ settings.social_youtube_link | json }}{%- assign socials = "x" -%}{%- endif -%}]
         {%- endif -%}
+      },
+      {
+        "@type": "Brand",
+        "@id": "{{ shop.url }}/#brand",
+        "name": "Federico Mahora",
+        "url": {{ shop.url | json }}
       },
       {
         "@type": "WebSite",
