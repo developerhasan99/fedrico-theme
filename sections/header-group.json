@@ -118,7 +118,7 @@
         "top_banner_text": "THE CHRISTMAS SALE",
         "prepend_text": "30% OFF YOUR ENTIRE CART",
         "show_countdown": true,
-        "countdown_date": "",
+        "countdown_date": "2026/12/18 23:59:59",
         "append_text": "",
         "link": "shopify://collections/bestsellers",
         "goal_line_enable": false,
