@@ -22,8 +22,9 @@ OPTIONAL: If you store rating data in metafields, set:
 Namespace/key can be changed below.
 {%- endcomment -%}
 
-{%- assign rating_value = product.metafields.reviews.rating_value.value | default: product.metafields.reviews.rating_value -%}
-{%- assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count -%}
+{%- comment -%} FM 10 Dec: read the store's real review metafields (reviews.rating + reviews.rating_count, synced by the reviews app); no rating = no block. {%- endcomment -%}
+{%- assign rating_value = product.metafields.reviews.rating.value.rating -%}
+{%- assign rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
 
 <script type="application/ld+json">
 {
@@ -72,10 +73,13 @@ Namespace/key can be changed below.
     }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]
-  {%- if rating_value != blank and rating_count != blank -%}
+  {%- if rating_value != blank and rating_count > 0 -%}
   ,"aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": "{{ rating_value }}",
+    "ratingValue": "{{ rating_value | round: 2 }}",
+    "bestRating": "5",
+    "worstRating": "1",
+    "ratingCount": "{{ rating_count }}",
     "reviewCount": "{{ rating_count }}"
   }
   {%- endif -%}
