@@ -1,3 +1,5 @@
+{%- comment -%} 9 Dec: English-only guides (same-family, dupes-of) are noindex outside English locales. {%- endcomment -%}
+{%- if request.page_type == 'article' and request.locale.iso_code != 'en' -%}{%- if article.tags contains 'same-family' or article.tags contains 'dupes-of' -%}<meta name="robots" content="noindex, follow">{%- endif -%}{%- endif -%}
 {%- liquid
   assign og_title = page_title | default: 'Federico Mahora'
   assign og_url = canonical_url | default: request.origin
