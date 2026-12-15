@@ -1,5 +1,16 @@
 <!doctype html>
-<html class="js" lang="{{ request.locale.iso_code }}">
+{%- comment -%} ES-BLEED-1 (15 Dec): Spanish root pages/articles (div lang="es" class="fm-es") = canonical root, noindex on market folders, lang es-US {%- endcomment -%}
+{%- liquid
+  assign es_page = false
+  if template.name == 'page' and page.content contains 'lang="es" class="fm-es"'
+    assign es_page = true
+    assign es_root = shop.url | append: '/pages/' | append: page.handle
+  elsif template.name == 'article' and article.content contains 'lang="es" class="fm-es"'
+    assign es_page = true
+    assign es_root = shop.url | append: '/blogs/' | append: article.handle
+  endif
+-%}
+<html class="js" lang="{% if es_page %}es-US{% else %}{{ request.locale.iso_code }}{% endif %}">
   <head>
 
 	    {% render 'nohi-attribution' %}
@@ -10,7 +21,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
+    {%- if es_page %}
+    <link rel="canonical" href="{{ es_root }}">
+    {%- if routes.root_url == '/' %}
+    <link rel="alternate" hreflang="es-US" href="{{ es_root }}">
+    {%- else %}
+    <meta name="robots" content="noindex,follow" data-fm="es-bleed">
+    {%- endif %}
+    {%- else %}
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- endif %}
 
     {%- if settings.favicon != blank -%}
       <link
