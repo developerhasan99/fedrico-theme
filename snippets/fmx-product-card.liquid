@@ -1,0 +1,95 @@
+{%- comment -%}
+  Product card (collection grid, product sliders, and through card-product.liquid search / related / collage):
+  a white tile around the homepage card, snippets/fm-grid-card.liquid (pm-card.css section 12), so every grid on the
+  site shows the same card. Black Friday strip and black buttons come from that card.
+  Accepts: product; atc (optional, true from the collection grid when its "Add to cart on product cards" setting is on)
+  and section_id (with atc); oil_badge {Boolean} forwarded to fm-grid-card (% parfymolja badge). No search badge: the collection search shows our scent as a hero card and its family as
+  plain cards (PRICE-COMPARE.md).
+  With atc the "Se doften" button becomes real buttons: size chips (100 / 50 / 30 ml, the product page's order,
+  50 ml selected first; the card price follows the chip) and "Lägg i kundvagnen", which adds the chosen size through
+  product-form (assets/product-form.js) and opens the cart drawer. Chips and button sit OUTSIDE the <a> (a sibling
+  pinned to the bottom of the card frame, assets/ts-card-atc.css + ts-card-atc.js), so the card itself still opens the
+  product page. Products without 30/50/100 ml variants get the button only (first available variant).
+{%- endcomment -%}
+{%- liquid
+  assign ts_atc_variant = nil
+  assign ts_atc_sizes = 0
+  if atc
+    for ts_v in product.variants
+      assign ts_t = ts_v.title | downcase | remove: ' '
+      if ts_t == '30ml' or ts_t == '50ml' or ts_t == '100ml'
+        assign ts_atc_sizes = ts_atc_sizes | plus: 1
+      endif
+      if ts_t == '50ml' and ts_v.available
+        assign ts_atc_variant = ts_v
+      endif
+    endfor
+    if ts_atc_variant == nil
+      for ts_v in product.variants
+        if ts_v.available
+          assign ts_atc_variant = ts_v
+          break
+        endif
+      endfor
+    endif
+    if ts_atc_variant == nil
+      assign ts_atc_variant = product.selected_or_first_available_variant | default: product.variants.first
+    endif
+  endif
+-%}
+{%- liquid
+  assign pc_lazy = true
+  if eager
+    assign pc_lazy = false
+  endif
+-%}
+<div class="premium pm-tile{% if atc %} ts-atc-item{% endif %}">
+  {%- render 'fm-grid-card', product: product, lazy: pc_lazy, atc_variant: ts_atc_variant, atc_sizes: ts_atc_sizes, pm_frag_role: pm_frag_role, oil_badge: oil_badge -%}
+  {%- if atc -%}
+    {%- assign ts_atc_form_id = 'ts-card-atc-' | append: section_id | append: '-' | append: product.id -%}
+    <product-form class="ts-card-atc" data-section-id="{{ section_id }}">
+      {%- form 'product', product, id: ts_atc_form_id, class: 'ts-card-atc__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ ts_atc_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        {%- if ts_atc_sizes > 1 -%}
+          <div class="ts-card-atc__sizes" role="radiogroup" aria-label="{{ product.title | escape }}">
+            {%- assign ts_order = '100ml,50ml,30ml' | split: ',' -%}
+            {%- for ts_size in ts_order -%}
+              {%- for ts_v in product.variants -%}
+                {%- assign ts_t = ts_v.title | downcase | remove: ' ' -%}
+                {%- if ts_t == ts_size -%}
+                  <button
+                    type="button"
+                    class="ts-card-atc__size{% if ts_v.id == ts_atc_variant.id %} is-active{% endif %}"
+                    role="radio"
+                    aria-checked="{% if ts_v.id == ts_atc_variant.id %}true{% else %}false{% endif %}"
+                    data-variant-id="{{ ts_v.id }}"
+                    data-price="{{ ts_v.price | money | escape }}"
+                    data-compare="{% if ts_v.compare_at_price > ts_v.price %}{{ ts_v.compare_at_price | money | escape }}{% endif %}"
+                    {% unless ts_v.available %}disabled{% endunless %}>
+                    {{- ts_size | remove: 'ml' }} ml
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <button
+          type="submit"
+          name="add"
+          class="ts-card-atc__btn"
+          data-add-label="{{ 'products.product.add_to_cart' | t | escape }}"
+          {% unless ts_atc_variant.available %}disabled aria-disabled="true"{% endunless %}
+          aria-label="{{ 'products.product.add_to_cart' | t | escape }}: {{ product.title | escape }}">
+          <span>
+            {%- if ts_atc_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </span>
+          {%- render 'loading-spinner' -%}
+        </button>
+        <div class="product-form__error-message-wrapper ts-card-atc__error" role="alert" hidden>
+          <span class="product-form__error-message"></span>
+        </div>
+      {%- endform -%}
+    </product-form>
+  {%- endif -%}
+</div>
