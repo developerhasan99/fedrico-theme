@@ -41,29 +41,6 @@
             "custom_liquid": "{% render 'fmx-scent-profiling' %}"
           }
         },
-        "subscribfy_block_product_page_vip_widget_yWfexG": {
-          "type": "shopify://apps/subscribfy/blocks/block-product-page-Vip-widget/92b2aa79-0e8b-44a2-8415-48904e56b61e",
-          "settings": {
-            "join_title": "10% off with Federico Mahora VIP",
-            "join_you_save_label": "Buy more, save more • Monthly store credit • Early access to launches",
-            "join_body_text": "<p>Buy more, save more • Monthly store credit • Early access to launches</p>",
-            "non-member_title": "Shop at regular price",
-            "active_member_title": "10% off with Federico Mahora VIP",
-            "active_member_you_save_label": "You save",
-            "active_member_body_text": "<p>Buy more, save more • Monthly store credit • Early access to launches</p>",
-            "custom_form_id": "product-form-[section.id]",
-            "color_member_price": "#000000",
-            "default_join": false,
-            "widget_template": "3",
-            "template3_control_style": "checkbox",
-            "member_badge_image": "",
-            "always_show_widget": true,
-            "hide_discount_badge": true,
-            "hide_price": true,
-            "cart_item_title": "",
-            "cart_item_text": ""
-          }
-        },
         "fuel09_box_a": {
           "type": "fuel09_offer_box",
           "disabled": true,
@@ -377,7 +354,6 @@
         "inspired_by_CYaPpm",
         "fmx_selling_points",
         "custom_liquid_eKzwKK",
-        "subscribfy_block_product_page_vip_widget_yWfexG",
         "fuel09_box_a",
         "fuel09_box_b",
         "fuel09_box_c",
@@ -505,6 +481,7 @@
     },
     "fmx_scent_notes": {
       "type": "fmx-scent-notes",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-4",
         "band_background": "#000000",
