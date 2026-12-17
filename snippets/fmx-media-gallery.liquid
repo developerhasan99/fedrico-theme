@@ -10,8 +10,8 @@
     marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - marketing images = metaobject marketing_images/swedish, swapped per Weglot language (fi, da, no)
-    after load, as on live.
+  - marketing images = metaobject marketing_images: one fixed entry on the shower gel template, the
+    entry "english" elsewhere.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -23,23 +23,22 @@
 {%- comment -%} Masked products get the cleaned alt text and no magyx_math_ image, see NO-DESIGNERS.md. {%- endcomment -%}
 
 {% liquid
-  # Products tagged 'own_gallery' (and the shower gel template) show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
-    assign marketing_images = shop.metaobjects['marketing_images']['swedish'].images.value
-    assign fi_marketing_images = shop.metaobjects['marketing_images']['finnish'].images.value
-    assign da_marketing_images = shop.metaobjects['marketing_images']['danish'].images.value
-    assign no_marketing_images = shop.metaobjects['marketing_images']['norwegian'].images.value
-    # F-50: Weglot is gone, so pick the Danish/Finnish marketing images on the server by Shopify locale.
-    case request.locale.iso_code
-      when 'da'
-        if da_marketing_images != blank
-          assign marketing_images = da_marketing_images
+  # Marketing images: the shower gel template shows one entry of the metaobject marketing_images, picked by
+  # its ID (the number at the end of the entry's admin URL), so the perfume images never show on shower gels.
+  # Any other template reads the "english" entry. Products tagged 'own_gallery' show only their own images.
+  assign shower_gel_entry_id = '765251191019'
+  unless product.tags contains 'own_gallery'
+    if product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
+      for entry in shop.metaobjects['marketing_images'].values
+        assign entry_id = entry.system.id | append: '' | split: '/' | last
+        if entry_id == shower_gel_entry_id
+          assign marketing_images = entry.images.value
+          break
         endif
-      when 'fi'
-        if fi_marketing_images != blank
-          assign marketing_images = fi_marketing_images
-        endif
-    endcase
+      endfor
+    else
+      assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
+    endif
   endunless
 
   assign gid = section.id | default: product.id
@@ -275,100 +274,6 @@
       } else {
         initProductGallerySwiper();
       }
-
-      {% if marketing_images != blank %}
-      // Marketing images per Weglot language (falls back to "sv"), as in the live gallery.
-      // Swapping a language also drops srcset, otherwise the browser keeps the Swedish srcset image.
-      var localImages = {
-        sv: {
-          main: [
-            {% for item in marketing_images %}
-              "{{ item | image_url: width: 1500 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ],
-          thumbnail: [
-            {% for item in marketing_images %}
-              "{{ item | image_url: width: 200, height: 200 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ]
-        },
-        fi: {
-          main: [
-            {% for item in fi_marketing_images %}
-              "{{ item | image_url: width: 1500 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ],
-          thumbnail: [
-            {% for item in fi_marketing_images %}
-              "{{ item | image_url: width: 200, height: 200 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ]
-        },
-        da: {
-          main: [
-            {% for item in da_marketing_images %}
-              "{{ item | image_url: width: 1500 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ],
-          thumbnail: [
-            {% for item in da_marketing_images %}
-              "{{ item | image_url: width: 200, height: 200 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ]
-        },
-        no: {
-          main: [
-            {% for item in no_marketing_images %}
-              "{{ item | image_url: width: 1500 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ],
-          thumbnail: [
-            {% for item in no_marketing_images %}
-              "{{ item | image_url: width: 200, height: 200 }}"{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-          ]
-        }
-      };
-
-      function changeLocalImages(newLang) {
-        var lang = localImages[newLang] ? newLang : 'sv';
-        if (lang === 'sv') return;
-        // magyx_math_ images are not rendered (NO-DESIGNERS.md), so drop them here to keep the counts equal.
-        var keep = function (url) { return url.toLowerCase().indexOf('magyx_math_') === -1; };
-        var images = { main: localImages[lang].main.filter(keep), thumbnail: localImages[lang].thumbnail.filter(keep) };
-
-        var mainImages = Array.from(document.querySelectorAll('#productSwiper-{{ gid }} .marketing_image'));
-        var thumbnailImages = Array.from(document.querySelectorAll('#productThumbnails-{{ gid }} .marketing_image'));
-
-        if (images.main.length === mainImages.length && images.thumbnail.length === thumbnailImages.length) {
-          mainImages.forEach(function (image, index) {
-            image.removeAttribute('srcset');
-            image.src = images.main[index];
-          });
-
-          thumbnailImages.forEach(function (image, index) {
-            image.src = images.thumbnail[index];
-          });
-        }
-      }
-
-      function initLocalImages() {
-        var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || 'sv';
-        changeLocalImages(currentLang);
-
-        if (window.Weglot && typeof Weglot.on === 'function') {
-          Weglot.on('languageChanged', function (newLang) {
-            changeLocalImages(newLang);
-          });
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLocalImages);
-      } else {
-        initLocalImages();
-      }
-      {% endif %}
     })();
   </script>
 </div>

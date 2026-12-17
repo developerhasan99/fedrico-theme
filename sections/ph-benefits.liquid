@@ -1,0 +1,95 @@
+{%- comment -%}
+  ph-benefits: full-width green band. Heading and up to 6 icon benefits on the left; an optional
+  photo fills the right half to the edge of the page, with a round badge. Pheromone product template.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+{%- assign has_media = false -%}
+{%- if section.settings.image != blank -%}{%- assign has_media = true -%}{%- endif -%}
+<div class="premium">
+  <section class="ph ph-benefits ph-on-dark{% if has_media %} ph-benefits--media{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhBenefits-{{ section.id }}">
+    <div class="ph-benefits__inner">
+      <div class="ph-benefits__copy">
+        <div class="ph-benefits__copy-in">
+          {%- if section.settings.eyebrow != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="PhBenefits-{{ section.id }}" class="ph-h2">
+            {{- section.settings.heading_1 | escape -}}
+            {%- if section.settings.heading_2 != blank %} <em>{{ section.settings.heading_2 | escape }}</em>{%- endif -%}
+          </h2>
+          {%- if section.settings.text != blank -%}<div class="ph-text pm-body-lg">{{ section.settings.text }}</div>{%- endif -%}
+          {%- if section.blocks.size > 0 -%}
+            <ul class="ph-benefits__grid" role="list">
+              {%- for block in section.blocks -%}
+                <li class="ph-benefit" {{ block.shopify_attributes }}>
+                  <span class="ph-benefit__icon">{%- render 'ph-icon', icon: block.settings.icon, size: 20, stroke: 1.5 -%}</span>
+                  <span class="ph-benefit__body">
+                    {%- if block.settings.title != blank -%}<span class="ph-benefit__title">{{ block.settings.title | escape }}</span>{%- endif -%}
+                    {%- if block.settings.text != blank -%}<span class="ph-benefit__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+                  </span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if has_media -%}
+        <div class="ph-benefits__media">
+          {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', alt: section.settings.image.alt }}
+          {%- if section.settings.badge_main != blank -%}
+            <div class="ph-badge">
+              {%- if section.settings.badge_top != blank -%}<span class="ph-badge__small">{{ section.settings.badge_top | escape }}</span>{%- endif -%}
+              <span class="ph-badge__main">{{ section.settings.badge_main | escape }}</span>
+              {%- if section.settings.badge_bottom != blank -%}<span class="ph-badge__small">{{ section.settings.badge_bottom | escape }}</span>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Pheromone: benefits",
+  "tag": "div",
+  "class": "section ph-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading_1", "label": "Heading line 1", "default": "Pheromones in the formula." },
+    { "type": "text", "id": "heading_2", "label": "Heading, highlighted part", "default": "Made to be noticed." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Mood photo. Shown on the right on desktop and above the text on mobile." },
+    { "type": "text", "id": "badge_top", "label": "Badge line 1", "default": "With" },
+    { "type": "text", "id": "badge_main", "label": "Badge line 2", "default": "Pheromones" },
+    { "type": "text", "id": "badge_bottom", "label": "Badge line 3", "default": "in the formula" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "flame", "options": [
+          { "value": "flame", "label": "Flame" }, { "value": "layers", "label": "Layers" }, { "value": "drop", "label": "Drop" },
+          { "value": "leaf", "label": "Leaf" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "diamond", "label": "Diamond" },
+          { "value": "heart", "label": "Heart" }, { "value": "clock", "label": "Clock" }, { "value": "shield", "label": "Shield" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Pheromone-infused" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Pheromones in the formula give the scent an extra dimension." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pheromone: benefits",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "flame" } },
+        { "type": "benefit", "settings": { "icon": "layers", "title": "Same scent as the perfume", "text": "The same fragrance composition as the UTIQUE perfume." } },
+        { "type": "benefit", "settings": { "icon": "drop", "title": "Biohydration Plus™", "text": "Cleanses gently without drying out the skin." } },
+        { "type": "benefit", "settings": { "icon": "leaf", "title": "Vegan formula", "text": "Vegan and cruelty-free." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

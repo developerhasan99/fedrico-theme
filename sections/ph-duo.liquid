@@ -1,0 +1,115 @@
+{%- comment -%}
+  ph-duo: a full-width band (white, cream or green) with a photo on one side and the copy on the
+  other: eyebrow, heading, icon list and a short numbered how-to. Pheromone product template.
+{%- endcomment -%}
+{{ 'fmx-base.css' | asset_url | stylesheet_tag }}
+{{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign split_image = section.settings.image
+  if split_image == blank and section.settings.use_product_image and product
+    assign split_image = product.featured_image
+  endif
+  assign items = section.blocks | where: 'type', 'item'
+  assign steps = section.blocks | where: 'type', 'step'
+-%}
+<div class="premium">
+  <section class="ph ph-duo ph-band ph-bg--{{ section.settings.background }}{% if section.settings.media_right %} ph-duo--media-right{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhDuo-{{ section.id }}">
+    <div class="pm-container">
+      <div class="ph-duo__grid">
+        {%- if split_image != blank -%}
+          <div class="ph-duo__media">
+            {{ split_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: split_image.alt }}
+          </div>
+        {%- endif -%}
+        <div class="ph-duo__copy">
+          {%- if section.settings.eyebrow != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="PhDuo-{{ section.id }}" class="ph-h2">
+            {{- section.settings.heading_1 | escape -}}
+            {%- if section.settings.heading_2 != blank %} <em>{{ section.settings.heading_2 | escape }}</em>{%- endif -%}
+          </h2>
+          {%- if section.settings.text != blank -%}<div class="ph-text pm-body-lg">{{ section.settings.text }}</div>{%- endif -%}
+          {%- if items.size > 0 -%}
+            <ul class="ph-list" role="list">
+              {%- for block in items -%}
+                <li class="ph-list__item" {{ block.shopify_attributes }}>
+                  <span class="ph-list__icon">{%- render 'ph-icon', icon: block.settings.icon, size: 16, stroke: 1.8 -%}</span>
+                  <span>{{ block.settings.text | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if steps.size > 0 -%}
+            <div class="ph-steps">
+              {%- if section.settings.steps_title != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.steps_title | escape }}</p>{%- endif -%}
+              <ol class="ph-steps__list">
+                {%- for block in steps -%}
+                  <li class="ph-steps__item" {{ block.shopify_attributes }}>
+                    <span>
+                      <span class="ph-steps__title">{{ block.settings.title | escape }}</span>
+                      {%- if block.settings.text != blank -%}<span class="ph-steps__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+                    </span>
+                  </li>
+                {%- endfor -%}
+              </ol>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Pheromone: image and list",
+  "tag": "div",
+  "class": "section ph-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "select", "id": "background", "label": "Background", "default": "white", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "green", "label": "Green" } ] },
+    { "type": "checkbox", "id": "media_right", "label": "Image on the right", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading_1", "label": "Heading line 1", "default": "Velvety foam." },
+    { "type": "text", "id": "heading_2", "label": "Heading, highlighted part", "default": "Silky smooth skin." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Foam or texture, landscape." },
+    { "type": "checkbox", "id": "use_product_image", "label": "Show the product image when no image is selected", "default": true },
+    { "type": "text", "id": "steps_title", "label": "Steps heading", "default": "How to use it" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "sparkle", "options": [
+          { "value": "sparkle", "label": "Sparkle" }, { "value": "drop", "label": "Drop" }, { "value": "leaf", "label": "Leaf" },
+          { "value": "flame", "label": "Flame" }, { "value": "layers", "label": "Layers" }, { "value": "heart", "label": "Heart" }, { "value": "check", "label": "Check" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Velvety foam" }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Lather up." },
+        { "type": "text", "id": "text", "label": "Text", "default": "Massage a small amount onto wet skin." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pheromone: image and list",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "sparkle", "text": "Velvety foam" } },
+        { "type": "item", "settings": { "icon": "drop", "text": "Doesn't dry out the skin" } },
+        { "type": "item", "settings": { "icon": "leaf", "text": "Vegan & cruelty-free" } },
+        { "type": "step", "settings": { "title": "Lather up.", "text": "Massage a small amount onto wet skin." } },
+        { "type": "step", "settings": { "title": "Rinse and pat dry.", "text": "Don't rub, so the scent stays on." } },
+        { "type": "step", "settings": { "title": "Finish with the perfume.", "text": "The same scent in perfume form." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
