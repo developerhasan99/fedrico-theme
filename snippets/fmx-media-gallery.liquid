@@ -11,7 +11,8 @@
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
   - marketing images = metaobject marketing_images: one fixed entry on the shower gel template, the
-    entry "english" elsewhere. The body balm template reads body_balm_marketing_images instead.
+    entry "english" elsewhere. The body balm template reads body_balm_marketing_images and the
+    candle template candle_marketing_images instead.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -27,6 +28,7 @@
   # its ID (the number at the end of the entry's admin URL), so the perfume images never show on shower gels.
   # The body balm template reads its own metaobject body_balm_marketing_images (entry "english", else "swedish");
   # without one, the gallery shows only the product's own image, never the perfume ads.
+  # The candle template does the same with candle_marketing_images.
   # Any other template reads the "english" entry. Products tagged 'own_gallery' show only their own images.
   assign shower_gel_entry_id = '765251191019'
   unless product.tags contains 'own_gallery'
@@ -42,6 +44,11 @@
       assign marketing_images = shop.metaobjects['body_balm_marketing_images']['english'].images.value
       if marketing_images == blank
         assign marketing_images = shop.metaobjects['body_balm_marketing_images']['swedish'].images.value
+      endif
+    elsif product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle'
+      assign marketing_images = shop.metaobjects['candle_marketing_images']['english'].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects['candle_marketing_images']['swedish'].images.value
       endif
     else
       assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
@@ -76,7 +83,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
+    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"

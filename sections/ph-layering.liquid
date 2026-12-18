@@ -13,7 +13,7 @@
   assign bar_2 = section.settings.bar_2_value | at_least: 5 | at_most: 100
 -%}
 <div class="premium">
-  <section class="ph ph-layer ph-band ph-bg--{{ section.settings.background }}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhLayer-{{ section.id }}">
+  <section class="ph ph-layer ph-band ph-bg--{{ section.settings.background }}{% if section.settings.layout == 'stacked' %} ph-layer--stacked{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhLayer-{{ section.id }}">
     <div class="pm-container">
       <div class="ph-head">
         {%- if section.settings.eyebrow != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
@@ -74,7 +74,8 @@
   "tag": "div",
   "class": "section ph-section",
   "settings": [
-    { "type": "select", "id": "background", "label": "Background", "default": "cream", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "green", "label": "Green" } ] },
+    { "type": "select", "id": "background", "label": "Background", "default": "cream", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "green", "label": "Green" }, { "value": "sun", "label": "Sun yellow" } ] },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [ { "value": "split", "label": "Image and panel side by side" }, { "value": "stacked", "label": "One column" } ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Scent layering" },
     { "type": "text", "id": "heading_1", "label": "Heading line 1", "default": "Shower gel first." },
     { "type": "text", "id": "heading_2", "label": "Heading line 2", "default": "Perfume on top." },

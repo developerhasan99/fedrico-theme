@@ -68,6 +68,9 @@
         {%- if product.metafields.custom.ingredients.value == blank and template.suffix == 'tsr-fm-utique-body-balm' -%}
             {%- assign fmx_panel_show_ingredients = false -%}
         {%- endif -%}
+        {%- if product.metafields.custom.ingredients.value == blank and template.suffix == 'tsr-fm-utique-candle' -%}
+            {%- assign fmx_panel_show_ingredients = false -%}
+        {%- endif -%}
         {%- if fmx_panel_show_ingredients -%}
         <p class="text-xs leading-relaxed text-gray-700 mb-4 m-0">
             <strong class="font-bold">{{ 'ts_l10n.ingredients_label' | t }}:</strong>

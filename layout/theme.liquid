@@ -451,7 +451,7 @@ body {
     {{ 'pm-card.css' | asset_url | stylesheet_tag }}
     {{ 'pm-header.css' | asset_url | stylesheet_tag }}
     {{ 'pm-cart.css' | asset_url | stylesheet_tag }}
-    {%- if template.name == 'product' and template.suffix != 'tsr-fm-utique-shower-gel' and template.suffix != 'tsr-fm-utique-body-balm' %}
+    {%- if template.name == 'product' and template.suffix != 'tsr-fm-utique-shower-gel' and template.suffix != 'tsr-fm-utique-body-balm' and template.suffix != 'tsr-fm-utique-candle' %}
     {{ 'pm-pdp.css' | asset_url | stylesheet_tag }}
     {%- endif %}
     {%- if template.name == 'collection' or template.name == 'search' %}
