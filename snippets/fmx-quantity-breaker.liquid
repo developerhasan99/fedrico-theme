@@ -58,9 +58,16 @@
 
   assign shower_gel = false
   assign popular_size = '50'
+  assign own_suffix = 'tsr-fm-utique-shower-gel'
   if product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
     assign shower_gel = true
     assign popular_size = '200'
+  endif
+  # UTIQUE body balms follow the shower gel rules, with their own products in the picker.
+  if product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
+    assign shower_gel = true
+    assign popular_size = '200'
+    assign own_suffix = 'tsr-fm-utique-body-balm'
   endif
   assign bonus_collection = picker_collection
   if bonus_collection == blank and shower_gel == false
@@ -890,7 +897,7 @@
 
       availableProducts: [
         {% for bonus_product in bonus_collection.products %}
-          {% if shower_gel and bonus_product.template_suffix != 'tsr-fm-utique-shower-gel' %}{% continue %}{% endif %}
+          {% if shower_gel and bonus_product.template_suffix != own_suffix %}{% continue %}{% endif %}
           {
             id: {{ bonus_product.id }},
             name: {{ bonus_product.title | json }},

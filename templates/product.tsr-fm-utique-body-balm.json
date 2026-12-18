@@ -10,183 +10,382 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "fmx-main-product",
       "blocks": {
+        "custom_rating_text_6nA37B": {
+          "type": "custom_rating_text",
+          "settings": {
+            "text": "4.9/5 based on over 10,000 reviews",
+            "rating": ""
+          }
+        },
         "title": {
           "type": "title",
           "settings": {}
         },
-        "custom_rating_text_qMgzTM": {
-          "type": "custom_rating_text",
-          "settings": {
-            "text": "4.9/5 based on over 10,000 reviews"
-          }
-        },
-        "inspired_by_idtdrk": {
+        "inspired_by_CYaPpm": {
           "type": "inspired_by",
           "settings": {}
         },
-        "custom_liquid_dWtbAc": {
-          "type": "custom_liquid",
+        "fmx_selling_points": {
+          "type": "selling_points",
           "settings": {
-            "custom_liquid": "{% render 'scent-profiling' %}"
-          }
-        },
-        "atc_bundle_builder_aLJUaV": {
-          "type": "atc_bundle_builder",
-          "settings": {
-            "collection_handles": "best-sellers,new"
-          }
-        },
-        "tsr_block_eMWiKb": {
-          "type": "tsr_block",
-          "settings": {
-            "product": "bundle-6x50-79"
-          }
-        },
-        "money_back_cEqkRK": {
-          "type": "money_back",
-          "settings": {
-            "title": "Try it for 60 days, risk-free.",
-            "text": "Fewer than 0.5% of buyers use our money-back guarantee."
-          }
-        },
-        "dialect_notes_NHiwen": {
-          "type": "dialect_notes",
-          "settings": {}
-        },
-        "reactive_variant_selector_JyFrkg": {
-          "type": "reactive_variant_selector",
-          "disabled": true,
-          "settings": {}
-        },
-        "shipping_text_HCVN8A": {
-          "type": "shipping_text",
-          "disabled": true,
-          "settings": {}
-        },
-        "custom_liquid_G7fm64": {
-          "type": "custom_liquid",
-          "disabled": true,
-          "settings": {
-            "custom_liquid": "{% render 'atc-bundle-builder' %}"
+            "benefit_1": "",
+            "benefit_2": "",
+            "benefit_3": ""
           }
         },
         "custom_liquid_eKzwKK": {
           "type": "custom_liquid",
-          "disabled": true,
           "settings": {
-            "custom_liquid": "<div class=\"payment-methods\" style=\"margin-top: 15px;\">\n  <!-- Payment Logos Section -->\n  <div class=\"payment-logos\" style=\"display: flex; margin-bottom: 15px; align-items: center; justify-content: space-between; width: 100%;\">\n    <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/american_express.svg\" alt=\"American Express\" style=\"height: 25px; flex: 1; max-width: 40px;\">\n    <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/apple_pay.svg\" alt=\"Apple Pay\" style=\"height: 25px; flex: 1; max-width: 40px;\">\n    <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/google_pay.svg\" alt=\"Google Pay\" style=\"height: 25px; flex: 1; max-width: 40px;\">\n    <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/klarna.svg\" alt=\"Klarna\" style=\"height: 25px; flex: 1; max-width: 40px;\">\n    <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/paypal.svg\" alt=\"PayPal\" style=\"height: 25px; flex: 1; max-width: 40px;\">\n    <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/visa.svg\" alt=\"Visa\" style=\"height: 25px; flex: 1; max-width: 40px;\">\n    <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/mastercard.svg\" alt=\"Mastercard\" style=\"height: 25px; flex: 1; max-width: 40px;\">\n  </div>\n  \n  <!-- Pay Later Section -->\n  <div class=\"pay-later-section\" style=\"padding: 15px; border-radius: 6px; background: #f8f9fa;\">\n    <div class=\"pay-later-info\" style=\"display: flex; align-items: center; justify-content: space-between;\">\n      <span style=\"font-size: 14px; color: #333;\">Pay later with Klarna / Afterpay</span>\n      <div class=\"pay-later-logos\" style=\"display: flex; gap: 8px; align-items: center;\">\n        <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/klarna.svg\" alt=\"Klarna\" style=\"height: 35px;\">\n        <img src=\"https://mds.oceanpayment.com/assets/shopifylogo/svg/afterpay.svg\" alt=\"Afterpay\" style=\"height: 35px;\">\n      </div>\n    </div>\n  </div>\n</div>"
+            "custom_liquid": "{% render 'fmx-scent-profiling' %}"
           }
         },
-        "icon_with_text_rgXMXN": {
-          "type": "icon-with-text",
+        "fuel09_box_a": {
+          "type": "fuel09_offer_box",
           "disabled": true,
           "settings": {
-            "layout": "horizontal",
-            "icon_1": "stopwatch",
-            "heading_1": "Lasts 12+ Hours",
-            "icon_2": "heart",
-            "heading_2": "loved by 10,000+",
-            "icon_3": "truck",
-            "heading_3": "60 day satisfaction guarantee"
+            "layout": "a",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Special offer",
+            "subheading": "Limited time only",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "RECOMMENDED",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 3,
+            "card_3_free": 3,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 4,
+            "card_4_free": 4,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": true,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": false,
+            "title_text": "BUY [paid], GET [free] FREE",
+            "total_text": "[total] bottles total",
+            "included_text": "[paid] + [free] FREE",
+            "mystery_text": "+ [n] FREE MYSTERY SCENT 50ML",
+            "shipping_pill_text": "FREE SHIPPING",
+            "per_bottle_text": "[price]/bottle",
+            "shipping_note": "incl. shipping",
+            "size_heading": "Choose size:",
+            "size_badge": "BEST VALUE",
+            "benefit_1_title": "Free mystery scent",
+            "benefit_1_text": "On orders over 500 kr",
+            "benefit_2_title": "Free shipping",
+            "benefit_2_text": "On orders over 600 kr",
+            "benefit_3_title": "Free 2nd bottle",
+            "benefit_3_text": "On orders over 700 kr",
+            "mystery_item_id": "45925191942214",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "1PLUS1",
+            "picks_heading": "[total] scents in the bundle – choose your favorites",
+            "picks_left_text": "[n] left to choose",
+            "picks_done_text": "All scents chosen",
+            "pick_empty_label": "Choose scent",
+            "pick_added_label": "Added",
+            "pick_remove_label": "Remove [name]",
+            "picker_title": "Choose scent",
+            "picker_search": "Search scents",
+            "picker_loading": "Loading scents…",
+            "picker_none": "No scents found",
+            "picker_error": "The scents could not be loaded. Please try again.",
+            "picker_close": "Close"
           }
         },
-        "people_purchased_cYxaYJ": {
-          "type": "people_purchased",
+        "fuel09_box_b": {
+          "type": "fuel09_offer_box",
           "disabled": true,
+          "settings": {
+            "layout": "b",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Special offer",
+            "subheading": "Limited time only",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "BEST VALUE",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 4,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": true,
+            "title_text": "BUY [paid], GET [free] FREE",
+            "total_text": "[total] bottles total",
+            "included_text": "[paid] + [free] FREE",
+            "mystery_text": "+ [n] FREE MYSTERY SCENT 50ML",
+            "shipping_pill_text": "FREE SHIPPING",
+            "per_bottle_text": "[price]/bottle",
+            "shipping_note": "incl. shipping",
+            "size_heading": "Choose size:",
+            "size_badge": "BEST VALUE",
+            "benefit_1_title": "Free mystery scent",
+            "benefit_1_text": "On orders over 500 kr",
+            "benefit_2_title": "Free shipping",
+            "benefit_2_text": "On orders over 600 kr",
+            "benefit_3_title": "Free 2nd bottle",
+            "benefit_3_text": "On orders over 700 kr",
+            "mystery_item_id": "45925191942214",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "",
+            "picks_heading": "[total] scents in the bundle – choose your favorites",
+            "picks_left_text": "[n] left to choose",
+            "picks_done_text": "All scents chosen",
+            "pick_empty_label": "Choose scent",
+            "pick_added_label": "Added",
+            "pick_remove_label": "Remove [name]",
+            "picker_title": "Choose scent",
+            "picker_search": "Search scents",
+            "picker_loading": "Loading scents…",
+            "picker_none": "No scents found",
+            "picker_error": "The scents could not be loaded. Please try again.",
+            "picker_close": "Close"
+          }
+        },
+        "fuel09_box_c": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
+          "settings": {
+            "layout": "c",
+            "collections": "best-sellers,top-sellers",
+            "sizes": "100,50",
+            "heading": "Special offer",
+            "subheading": "Limited time only",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 3,
+            "card_2_mystery": 0,
+            "card_2_badge": "BEST VALUE",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 6,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 64,
+            "free_shipping_from": 600,
+            "count_mystery": false,
+            "title_text": "BUY [paid], GET [free] FREE",
+            "total_text": "[total] bottles total",
+            "included_text": "[paid] + [free] FREE",
+            "mystery_text": "+ [n] FREE MYSTERY SCENT",
+            "shipping_pill_text": "FREE SHIPPING",
+            "per_bottle_text": "[price]/bottle",
+            "shipping_note": "incl. shipping",
+            "size_heading": "Choose size:",
+            "size_badge": "BEST VALUE",
+            "benefit_1_title": "Free mystery scent",
+            "benefit_1_text": "On orders over 500 kr",
+            "benefit_2_title": "Free shipping",
+            "benefit_2_text": "On orders over 600 kr",
+            "benefit_3_title": "Free 2nd bottle",
+            "benefit_3_text": "On orders over 700 kr",
+            "mystery_item_id": "",
+            "mystery_code": "",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "2PLUS3",
+            "card_3_code": "4PLUS6",
+            "card_4_code": "",
+            "picks_heading": "[total] scents in the bundle – choose your favorites",
+            "picks_left_text": "[n] left to choose",
+            "picks_done_text": "All scents chosen",
+            "pick_empty_label": "Choose scent",
+            "pick_added_label": "Added",
+            "pick_remove_label": "Remove [name]",
+            "picker_title": "Choose scent",
+            "picker_search": "Search scents",
+            "picker_loading": "Loading scents…",
+            "picker_none": "No scents found",
+            "picker_error": "The scents could not be loaded. Please try again.",
+            "picker_close": "Close"
+          }
+        },
+        "atc_bundle_builder_aLJUaV": {
+          "type": "atc_bundle_builder",
+          "disabled": true,
+          "settings": {
+            "collection_handles": "best-sellers,new",
+            "skip_atc_button": true,
+            "open_checkout": false
+          }
+        },
+        "quantity_breaker_fm": {
+          "type": "quantity_breaker",
+          "settings": {
+            "show_quantity_breaker": false,
+            "picker_collection": "",
+            "size_order": "200,50",
+            "default_size": "200",
+            "hide_sizes": ""
+          }
+        },
+        "fuel03_pair_1": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Complete your scent wardrobe with a fresh, confident everyday scent.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_2": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "pink-mirage",
+            "pair_product": "black-berry-vanilla-musk",
+            "pair_name": "Berry Vanilla — No. 132",
+            "reason": "Like this floral scent? Add something warmer and richer for the evening.",
+            "inspired_name": "YSL Black Opium"
+          }
+        },
+        "fuel03_pair_3": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-349m",
+            "pair_product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Pineapple Smoke — No. 288",
+            "reason": "Balance this warm, powerful scent with something fresh and versatile for the day.",
+            "inspired_name": "Creed"
+          }
+        },
+        "fuel03_pair_4": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-206m",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Complement Fahrenheit's warm, spicy character with a fresh, versatile scent.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_5": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-360m",
+            "pair_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Lavender Mint — No. 247",
+            "reason": "Complete your scent wardrobe with a warmer, more seductive scent for the evening.",
+            "inspired_name": "Jean Paul Gaultier Le Male"
+          }
+        },
+        "tsr_block_CWYfba": {
+          "type": "tsr_block",
+          "disabled": true,
+          "settings": {
+            "product": "bundle-and-save"
+          }
+        },
+        "fuel04_offer_banner_1": {
+          "type": "fuel04_offer_banner",
+          "disabled": true,
+          "settings": {
+            "heading": "Buy more, *save more!* 🎉",
+            "sub_text": "Your gifts unlock automatically.",
+            "unit_label": "× 200 ml",
+            "tier_1_count": 3,
+            "tier_1_text": "Choose a 30 ml for FREE",
+            "tier_2_count": 5,
+            "tier_2_text": "Free 100 ml mystery scent"
+          }
+        },
+        "fuel03_pair_v2": {
+          "type": "fuel03_pair_scent_v2",
           "settings": {}
         },
-        "cta_review_g7n3R8": {
-          "type": "cta_review",
-          "disabled": true,
-          "settings": {}
-        },
-        "expanded_notes_Hn9DV7": {
-          "type": "expanded_notes",
-          "settings": {}
-        },
-        "collapsible_tab_XYmgtQ": {
-          "type": "collapsible_tab",
+        "ph_badges_1": {
+          "type": "ph_badges",
           "settings": {
-            "heading": "Description",
-            "icon": "clipboard",
-            "content": "{{ product.description }}",
-            "page": ""
-          }
-        },
-        "collapsible_tab_tUEYBx": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Why are your perfumes so accessible?",
-            "icon": "perfume",
-            "content": "<p>We focus on the essentials: the perfume.<br/><br/>No luxurious bottles, no excessive packaging, no expensive stores or overpriced influencer partnerships to experience luxury without exceeding your budget.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_nhKiAc": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "How long does the perfume last?",
-            "icon": "perfume",
-            "content": "<p>Perfume longevity varies by skin type, generally between 8 and 12 hours for a soft but present trail.<br/><br/>Over time, the fragrance gradually fades.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_pCrhqV": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Is the inspired perfume different?",
-            "icon": "perfume",
-            "content": "<p>No. This fragrance was developed to offer a very similar olfactory experience, with the same note family and comparable longevity.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_ydfzCq": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "COMPARATIVE ADVERTISING DISCLAIMER",
-            "icon": "star",
-            "content": "<p>Please be aware that products mentioned throughout our site are a mere guide and in no circumstance should be mistaken for the actual high street, designer or Niche brand. Names and copyrights, used or unused, are properties of their respective manufacturers and/or designers. <br/><br/>These are simply inspirations, and are not ‘identical’ to any other fragrance or original.<br/><br/>Tryscent perfumes are not to be confused with originals and we have no affiliation with the manufacturers of these unnamed designer brands. <br/><br/>All ‘Trademarks’, used or unused, are property of their respective owners. We are not endorsed by, directly affiliated with, maintained, authorised, or sponsored by any trademark holder referenced or unreferenced herein. <br/><br/>The use of any product name is for identification and reference purposes only, and does not imply any association with the trademark holder.</p>",
-            "page": ""
-          }
-        },
-        "share": {
-          "type": "share",
-          "disabled": true,
-          "settings": {
-            "share_label": "Share"
+            "icon_1": "flame",
+            "chip_1": "Pheromone-infused",
+            "icon_2": "layers",
+            "chip_2": "Matches the UTIQUE perfume",
+            "icon_3": "drop",
+            "chip_3": "Hydrating"
           }
         }
       },
       "block_order": [
-        "custom_rating_text_qMgzTM",
+        "custom_rating_text_6nA37B",
         "title",
-        "inspired_by_idtdrk",
-        "custom_liquid_dWtbAc",
-        "atc_bundle_builder_aLJUaV",
-        "tsr_block_eMWiKb",
-        "money_back_cEqkRK",
-        "dialect_notes_NHiwen",
-        "reactive_variant_selector_JyFrkg",
-        "shipping_text_HCVN8A",
-        "custom_liquid_G7fm64",
+        "ph_badges_1",
+        "inspired_by_CYaPpm",
+        "fmx_selling_points",
         "custom_liquid_eKzwKK",
-        "icon_with_text_rgXMXN",
-        "people_purchased_cYxaYJ",
-        "cta_review_g7n3R8",
-        "expanded_notes_Hn9DV7",
-        "collapsible_tab_XYmgtQ",
-        "collapsible_tab_tUEYBx",
-        "collapsible_tab_nhKiAc",
-        "collapsible_tab_pCrhqV",
-        "collapsible_tab_ydfzCq",
-        "share"
+        "fuel09_box_a",
+        "fuel09_box_b",
+        "fuel09_box_c",
+        "atc_bundle_builder_aLJUaV",
+        "quantity_breaker_fm",
+        "fuel03_pair_1",
+        "fuel03_pair_2",
+        "fuel03_pair_3",
+        "fuel03_pair_4",
+        "fuel03_pair_5",
+        "tsr_block_CWYfba",
+        "fuel04_offer_banner_1",
+        "fuel03_pair_v2"
       ],
       "custom_css": [],
       "settings": {
+        "fmx_font_body": "figtree_n4",
+        "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
@@ -197,203 +396,252 @@
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
-        "padding_bottom": 72
+        "padding_bottom": 56
       }
     },
-    "you_may_like_qhFiPV": {
-      "type": "you-may-like",
-      "name": "You May Like",
-      "settings": {
-        "background_color": "#ffffff",
-        "title": "You may also like",
-        "description": "",
-        "collection": "best-sellers",
-        "button_text": "View All",
-        "button_link": "shopify://collections/all",
-        "padding_top": 0,
-        "padding_bottom": 36
-      }
-    },
-    "feature_highlights_F49xPK": {
-      "type": "feature-ships-from",
+    "fmx_faq": {
+      "type": "fmx-faq",
       "blocks": {
-        "perks_x8n9DF": {
-          "type": "perks",
+        "scent_notes": {
+          "type": "scent_notes",
+          "disabled": true,
           "settings": {
-            "perk_image": "shopify://shop_images/quality_check.webp",
-            "perk_title": "French Fragrance Quality",
-            "perk_content": "Made with the same care as leading luxury brands."
+            "heading": "How it smells"
           }
         },
-        "perks_yTdgqz": {
-          "type": "perks",
+        "collapsible_row_1": {
+          "type": "collapsible_row",
           "settings": {
-            "perk_image": "shopify://shop_images/money_back_g.webp",
-            "perk_title": "60-day money-back guarantee",
-            "perk_content": "Not convinced? Send your order back within 60 days and get your money back"
+            "heading": "What makes the UTIQUE body balm special?",
+            "row_content": "<p>The UTIQUE body balm has a rich, melting texture that hydrates, softens and smooths the skin. It smells like the UTIQUE perfume of the same name, so you wear your favorite scent directly on your skin.</p>"
           }
         },
-        "perks_7zj6gB": {
-          "type": "perks",
+        "collapsible_row_2": {
+          "type": "collapsible_row",
           "settings": {
-            "perk_image": "shopify://shop_images/long_lasting.webp",
-            "perk_title": "Long-Lasting Scent",
-            "perk_content": "Lasts over 12 hours on the skin (some report even longer lasting wear)."
+            "heading": "How do I use the body balm?",
+            "row_content": "<p>Warm a small amount between your hands and massage it into clean, dry skin. It works best right after a shower, while your skin is still slightly warm.</p>"
+          }
+        },
+        "collapsible_row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use it together with my perfume?",
+            "row_content": "<p>Yes! Apply the balm first and spray the perfume on top to build the scent in two layers. To go all the way, start with a UTIQUE shower gel.</p>"
+          }
+        },
+        "collapsible_row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does the scent last?",
+            "row_content": "<p>How long the scent lingers varies with skin type and how much you use. For best results, apply the balm to freshly showered skin and follow with the perfume.</p>"
+          }
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Which size should I choose?",
+            "row_content": "<p>The 50 ml MINI is perfect for your bag or for travel. If you use the balm every day, 200 ml is the better choice.</p>"
+          }
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return it if I don't like the scent?",
+            "row_content": "<p>Yes. We offer a 60-day money-back guarantee. If you're not completely satisfied, return the product within 60 days and get your money back.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does delivery take?",
+            "row_content": "<p>Orders are processed in 1–2 business days and delivered in 2–5 business days, with full tracking.</p>"
+          }
+        },
+        "ph_faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What does pheromone-infused mean?",
+            "row_content": "<p>The formula contains pheromones as part of the scent experience. You apply the balm just as you normally would, and the scent stays with you on your skin.</p>"
+          }
+        },
+        "ph_faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will others notice a difference?",
+            "row_content": "<p>The first thing people notice is the scent. How it is perceived varies from person to person, so we don't promise any particular effect. If you want the scent to last longer, finish with the UTIQUE perfume in the same scent.</p>"
           }
         }
       },
       "block_order": [
-        "perks_x8n9DF",
-        "perks_yTdgqz",
-        "perks_7zj6gB"
+        "scent_notes",
+        "ph_faq_1",
+        "ph_faq_2",
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
       ],
-      "name": "Feature Highlights",
       "settings": {
-        "background_color": "#ffffff",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "caption": "",
+        "heading": "Frequently asked questions",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 96,
+        "padding_bottom": 80
       }
     },
-    "cupid-video-reviews": {
-      "type": "cupid-video-reviews",
+    "fmx_product_rail": {
+      "type": "fmx-product-rail",
+      "settings": {
+        "heading": "Discover our new scents",
+        "collection": "new",
+        "products_count": 10,
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_scent_notes": {
+      "type": "fmx-scent-notes",
       "disabled": true,
       "settings": {
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "background_color": "#ffffff"
+        "color_scheme": "scheme-4",
+        "band_background": "#000000",
+        "heading": "Scent notes",
+        "label_top": "Top",
+        "label_heart": "Heart",
+        "label_base": "Base",
+        "show_attributes": true,
+        "label_family": "Scent family",
+        "label_occasion": "Occasion",
+        "label_season": "Season",
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
-    "manus_smell_journey_enxN4a": {
-      "type": "manus-smell-journey",
-      "disabled": true,
-      "name": "Manus Smell Journey",
-      "settings": {
-        "background_color": "#0a0a0f",
-        "subtitle": "The scent journey",
-        "title": "How it develops on the skin",
-        "description": "The first 30 seconds sell the scent. The next 12 hours decide whether you keep wearing it.",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "scent_breakdown_rG4H3T": {
-      "type": "scent-breakdown",
-      "disabled": true,
-      "name": "Scent Breakdown",
-      "settings": {
-        "background_color": "#ffffff",
-        "padding_top": 72,
-        "padding_bottom": 40
-      }
-    },
-    "stacks_up_xtpACd": {
-      "type": "stacks-up",
+    "fmx_stacks_up": {
+      "type": "fmx-stacks-up",
       "blocks": {
-        "stack_U4VzGa": {
+        "ph_stack_1": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Fragrance concentration",
-            "stack_subheading": "More oil = longer-lasting scent"
+            "stack_heading": "Pheromone-infused",
+            "stack_subheading": "Pheromones in the formula",
+            "dupes_mark": "no"
           }
         },
-        "stack_MQpHMQ": {
+        "balm_stack_2": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Lasts 12+ hours on the skin",
-            "stack_subheading": "Lasts longer than most designer EDTs"
+            "stack_heading": "Smells like the perfume",
+            "stack_subheading": "Same scent as the UTIQUE perfume",
+            "dupes_mark": "no"
           }
         },
-        "stack_FWjJJn": {
+        "balm_stack_3": {
           "type": "stack",
           "settings": {
-            "stack_heading": "up to 90% less than the designer price",
-            "dupes_mark": "yes",
-            "stack_subheading": "Without compromising on quality"
+            "stack_heading": "Rich, melting texture",
+            "stack_subheading": "Luxurious feel on the skin",
+            "dupes_mark": "no"
           }
         },
-        "stack_HjWL3a": {
+        "balm_stack_4": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Exactly the same scent as the original",
-            "stack_subheading": "Created with the same fragrance accords"
+            "stack_heading": "Hydrates and softens",
+            "stack_subheading": "Smooths dry skin",
+            "dupes_mark": "yes"
           }
         },
-        "stack_JHWxX9": {
+        "balm_stack_5": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Ships within 1-2 days",
-            "stack_subheading": "No waiting in store"
+            "stack_heading": "Seductive scent",
+            "stack_subheading": "Stays close to the skin",
+            "dupes_mark": "no"
           }
         },
-        "stack_UUKJ8p": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Cruelty-free formula",
-            "stack_subheading": "Clean ingredients, safe for skin"
-          }
-        },
-        "stack_Va3wDh": {
+        "stack_P8fdyi": {
           "type": "stack",
           "settings": {
             "stack_heading": "60-day money-back guarantee",
-            "stack_subheading": "Love it or receive a full refund — no questions asked"
+            "stack_subheading": "Love it or get your money back, no questions asked",
+            "dupes_mark": "no"
           }
         }
       },
       "block_order": [
-        "stack_U4VzGa",
-        "stack_MQpHMQ",
-        "stack_FWjJJn",
-        "stack_HjWL3a",
-        "stack_JHWxX9",
-        "stack_UUKJ8p",
-        "stack_Va3wDh"
+        "ph_stack_1",
+        "balm_stack_2",
+        "balm_stack_3",
+        "balm_stack_4",
+        "balm_stack_5",
+        "stack_P8fdyi"
       ],
-      "name": "Stacks Up",
       "settings": {
-        "background_color": "#ffffff",
-        "title": "How Federico Mahora Compares",
-        "btn_text": "Browse Best Fragrances",
-        "btn_url": "shopify://collections/best-sellers",
-        "padding_top": 60,
-        "padding_bottom": 60
+        "color_scheme": "scheme-1",
+        "kicker": "UTIQUE vs. regular body lotions",
+        "title": "How UTIQUE compares",
+        "ours_label": "UTIQUE",
+        "ours_note": "Luxury body balm",
+        "theirs_label": "Body lotions",
+        "dupes_enable": true,
+        "dupes_label": "Other options",
+        "btn_text": "",
+        "btn_url": "",
+        "proof_1": "Ships within 1–2 days",
+        "proof_2": "Loved by 10,000+",
+        "yes_label": "Yes",
+        "no_label": "No",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
-    "image_and_text_CWYTKx": {
-      "type": "image-and-text",
+    "fmx_image_and_text": {
+      "type": "fmx-image-and-text",
       "blocks": {
-        "heading_C4wDpL": {
+        "heading_1": {
           "type": "heading",
           "settings": {
             "content": "No cheap imports. Made without harsh chemicals.",
             "heading_type": "h2",
             "font_size": 32,
-            "mobile_font_size": 24
+            "mobile_font_size": 24,
+            "text_color": "#000000"
           }
         },
-        "text_EadgxE": {
+        "text_2": {
           "type": "text",
           "settings": {
-            "content": "<p>Made without harsh chemicals, to the highest quality standards, with control over every step of the manufacturing process.<br/><br/>From the selection of premium raw materials to the careful filling of each bottle, we ensure that every product meets our rigorous quality and craftsmanship requirements.</p>",
+            "content": "<p>Made in EU facilities with ingredients and formulas that meet IFRA requirements.</p><ul><li>Phthalate-free</li><li>Paraben-free</li><li>Vegan</li><li>Cruelty-free</li><li>IFRA compliant</li><li>Developed to EU standards</li><li>No known endocrine disruptors</li></ul><p>We make our body balms to strict European cosmetic standards</p>",
             "mobile_content": "",
-            "font_size": 18
+            "font_size": 18,
+            "text_color": "#000000"
           }
         }
       },
       "block_order": [
-        "heading_C4wDpL",
-        "text_EadgxE"
+        "heading_1",
+        "text_2"
       ],
+      "disabled": true,
       "settings": {
-        "background_color": "#ffffff",
-        "image": "shopify://shop_images/FM_Website_52.webp",
+        "color_scheme": "scheme-1",
+        "video_start": 70,
         "rounded_image": true,
+        "eyebrow": "Made without harsh chemicals",
+        "layout": "split",
         "image_placement": "1",
         "mobile_image_placement": "under_heading",
-        "button_text": "",
-        "button_url": "",
-        "columns_gap": 40,
-        "rows_gap": 20,
+        "button_text": "Discover more",
+        "button_url": "/pages/about-us",
         "content_alignment": "center",
         "blocks_gap": 24,
         "padding_top": 72,
@@ -402,8 +650,8 @@
         "mobile_padding_bottom": 40
       }
     },
-    "massive_review_Hk9BGz": {
-      "type": "massive-review",
+    "fmx_reviews": {
+      "type": "fmx-reviews",
       "blocks": {
         "review_zAw7dR": {
           "type": "review",
@@ -852,388 +1100,189 @@
         "review_PiLjha",
         "review_AEQxcH"
       ],
-      "name": "Massive Review",
-      "settings": {
-        "background_color": "#ffffff",
-        "heading": "Loved by 10,000+ Customers",
-        "review_text": "10,000+",
-        "button_text": "See more reviews",
-        "button_link": "",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "special_offer_bogo_CFP4NP": {
-      "type": "special-offer-bogo",
-      "blocks": {
-        "perk_ka86VC": {
-          "type": "perk",
-          "settings": {
-            "text": "Lasts 12+ Hours"
-          }
-        },
-        "perk_dBbEYA": {
-          "type": "perk",
-          "settings": {
-            "text": "loved by 10,000+"
-          }
-        },
-        "perk_8Q6daz": {
-          "type": "perk",
-          "settings": {
-            "text": "60 day satisfaction guarantee"
-          }
-        }
-      },
-      "block_order": [
-        "perk_ka86VC",
-        "perk_dBbEYA",
-        "perk_8Q6daz"
-      ],
-      "disabled": true,
-      "name": "Special Offer",
-      "settings": {
-        "offer_text": "Special Offer",
-        "offer_title": "Buy More, Get More Free",
-        "offer_description": "Choose your perfect bundle and receive matching free bottles in the same size: 30ml, 50ml, or 100ml.",
-        "offer_sub_description": "Shop Scents that last all day.",
-        "offer_button_text": "Buy 4 for $44.00 Only",
-        "offer_button_link": "https://magyx.co/products/4-x-100ml-perfume-bottles",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "related-products": {
-      "type": "related-products",
       "disabled": true,
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "columns_mobile": "2",
         "color_scheme": "scheme-2",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": true,
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "magyx_statistics_3GrMac": {
-      "type": "tryscent-statistics",
-      "blocks": {
-        "stat_zHpLq3": {
-          "type": "stat",
-          "settings": {
-            "percentage": 99,
-            "text": "Said Federico Mahora smells luxurious without the luxury price tag."
-          }
-        },
-        "stat_ym9zVf": {
-          "type": "stat",
-          "settings": {
-            "percentage": 96,
-            "text": "of our customers love Federico Mahora as their new signature scent."
-          }
-        },
-        "stat_YMCTgd": {
-          "type": "stat",
-          "settings": {
-            "percentage": 93,
-            "text": "Customers said our scents rival luxury fragrances in quality."
-          }
-        }
-      },
-      "block_order": [
-        "stat_zHpLq3",
-        "stat_ym9zVf",
-        "stat_YMCTgd"
-      ],
-      "disabled": true,
-      "name": "FM Statistics",
-      "settings": {
-        "background_color": "#ffffff",
-        "heading": "10,000+ Federico Mahora Bottles Shipped Worldwide",
-        "disclaimer": "*RESULTS BASED ON 1,000+ POST-PURCHASE SURVEYS",
-        "padding_top": 12,
-        "padding_bottom": 72
-      }
-    },
-    "satisfaction_JKqcnA": {
-      "type": "satisfaction",
-      "blocks": {
-        "step_BQb34p": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 01",
-            "step_description": "Order your Federico Mahora fragrance."
-          }
-        },
-        "step_icybe6": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 02",
-            "step_description": "Receive it within 8-12 days."
-          }
-        },
-        "step_pQ6dMt": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 03",
-            "step_description": "Explore your scent for up to 60 days, risk-free."
-          }
-        },
-        "step_7wCD4n": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 04",
-            "step_description": "If it isn't the right match, contact us for a refund. No questions, no hassle."
-          }
-        }
-      },
-      "block_order": [
-        "step_BQb34p",
-        "step_icybe6",
-        "step_pQ6dMt",
-        "step_7wCD4n"
-      ],
-      "disabled": true,
-      "name": "FM Steps Timeline",
-      "settings": {
-        "satisfaction_title": "Your Satisfaction Guarantee"
-      }
-    },
-    "review_section_top_NPxmhB": {
-      "type": "review-section-top",
-      "disabled": true,
-      "name": "Review Section Top",
-      "settings": {}
-    },
-    "cupid-images-slider": {
-      "type": "cupid-images-slider",
-      "settings": {
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "background_color": "#ffffff"
-      }
-    },
-    "1755117642437d279b": {
-      "type": "apps",
-      "disabled": true,
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "1751863713a9594609": {
-      "type": "apps",
-      "custom_css": [],
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "image_with_text_peK6rF": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_FHWwF8": {
-          "type": "heading",
-          "settings": {
-            "heading": "Made without harsh chemicals",
-            "heading_size": "h1"
-          }
-        },
-        "text_AfJEV9": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Made without harsh chemicals, to the highest quality standards, which allows us to monitor and control every step of the manufacturing process. </p><p>From selecting high-quality raw materials to the careful bottling of each fragrance, we ensure that every product meets our strict requirements for quality and craftsmanship.</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_FHWwF8",
-        "text_AfJEV9"
-      ],
-      "disabled": true,
-      "name": "t:sections.image-with-text.presets.name",
-      "settings": {
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "image_behavior": "none",
-        "content_layout": "no-overlap",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "section_color_scheme": "",
-        "color_scheme": "",
-        "padding_top": 80,
-        "padding_bottom": 44
-      }
-    },
-    "faq-section": {
-      "type": "faq-section",
-      "blocks": {
-        "collapsible_row_DCpttL": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Do your fragrances smell the same as the designer inspiration?",
-            "icon": "none",
-            "row_content": "<p>Our fragrances are expertly crafted to capture the essence and character of popular designer scents. While we create inspired interpretations rather than exact copies, 98% of our customers say our<br/>fragrances are virtually identical to the original brands they love. Each fragrance is carefully developed to deliver the same luxurious experience at a fraction of the cost.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_3dNyaD": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How can I trust the quality at the price point you offer?",
-            "icon": "none",
-            "row_content": "<p>We cut out the middleman and brand markup, not the quality.<br/>Our fragrances are made without harsh chemicals, using high concentrations of premium fragrance oils, the same quality ingredients found in luxury brands. We're so confident in our products that we offer a 60-day money-back guarantee. Plus, thousands of 5-star reviews from happy customers speak to our consistent<br/>quality.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_p7jMRw": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How long will the scent last?",
-            "icon": "none",
-            "row_content": "<p>Our Eau de Parfum formulations contain high concentrations of quality fragrance oils, typically lasting 12+ hours on the skin. Longevity can vary based on skin type, application method, and individual body chemistry. For best results, apply to pulse points on clean, moisturized skin.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_TGd86r": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": " Are your products vegan friendly and cruelty free?",
-            "icon": "none",
-            "row_content": "<p>We only use <strong>vegan-friendly</strong> fragrance oils, and of course they are <strong>cruelty-free</strong>! We wouldn't have it any other way. Smell good, feel good, do good.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_GixNBx": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can I return/exchange if I don't like the scent?",
-            "icon": "none",
-            "row_content": "<p>Yes. We offer a 60-day money-back guarantee. If you're not<br/>completely satisfied with your fragrance, simply return it within 60 days for a<br/>full refund. You can even test the fragrance once or twice before deciding. No<br/>questions asked, no hassle.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_6xgRnc": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Are your fragrances safe for sensitive skin?",
-            "icon": "none",
-            "row_content": "<p>Our fragrances are formulated to high safety standards, but like all fragrances, they may contain allergens. We recommend patch testing before full use, especially if you have sensitive skin. All ingredients comply with international safety regulations for cosmetic products.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "collapsible_row_DCpttL",
-        "collapsible_row_3dNyaD",
-        "collapsible_row_p7jMRw",
-        "collapsible_row_TGd86r",
-        "collapsible_row_GixNBx",
-        "collapsible_row_6xgRnc"
-      ],
-      "disabled": true,
-      "settings": {
-        "caption": "",
-        "heading": "Frequently Asked Questions",
-        "heading_size": "h1",
-        "heading_alignment": "center",
-        "layout": "none",
-        "container_color_scheme": "",
-        "color_scheme": "",
-        "open_first_collapsible_row": false,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "magyx_guarantee_8hATfM": {
-      "type": "tryscent-guarantee",
-      "disabled": true,
-      "name": "Tryscent Guarantee",
-      "settings": {
-        "background_color": "#ffffff",
-        "title": "Federico Mahora Guarantee",
-        "description": "<p>At Federico Mahora, we believe in fragrances that make you feel amazing. That's why we offer a 60-day money-back guarantee—so you can shop with confidence.</p><p>If you're not completely in love with your scent, simply return it within 60 days for a full refund. No hassle, no stress—just a promise that you'll find a fragrance you truly adore.</p>",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "heading": "Loved by 10,000+ Customers",
+        "review_text": "10,000+ reviews",
+        "rating_value": "",
+        "verified_text": "Verified buyer",
+        "layout": "grid",
+        "initial_count": 6,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "button_text": "See more reviews",
+        "loading_text": "Loading reviews...",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "floating-atc": {
-      "type": "floating-atc",
+      "type": "fmx-floating-atc",
       "settings": {}
     },
-    "image_with_text_hmaWn4": {
-      "type": "image-with-text",
+    "ph_benefits": {
+      "type": "ph-benefits",
       "blocks": {
-        "heading_mbnxGk": {
-          "type": "heading",
+        "ph_benefit_1": {
+          "type": "benefit",
           "settings": {
-            "heading": "Made without harsh chemicals",
-            "heading_size": "h1"
+            "icon": "flame",
+            "title": "Pheromone-infused",
+            "text": "Pheromones in the formula give the scent an extra dimension."
           }
         },
-        "text_8j7QYX": {
-          "type": "text",
+        "ph_benefit_2": {
+          "type": "benefit",
           "settings": {
-            "text": "<p>Made without harsh chemicals, to the highest quality standards, which allows us to monitor and control every step of the manufacturing process. From selecting high-quality raw materials to the careful bottling of each fragrance, we ensure that every product meets our strict requirements for quality and craftsmanship.</p>",
-            "text_style": "body"
+            "icon": "layers",
+            "title": "Smells like the perfume",
+            "text": "The same scent as the UTIQUE perfume of the same name."
+          }
+        },
+        "ph_benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Hydrates and softens",
+            "text": "Softens and smooths dry skin."
+          }
+        },
+        "ph_benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Silky finish",
+            "text": "Melts in and leaves the skin silky smooth."
           }
         }
       },
       "block_order": [
-        "heading_mbnxGk",
-        "text_8j7QYX"
+        "ph_benefit_1",
+        "ph_benefit_2",
+        "ph_benefit_3",
+        "ph_benefit_4"
       ],
-      "disabled": true,
-      "custom_css": [],
-      "name": "t:sections.image-with-text.presets.name",
       "settings": {
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "image_behavior": "none",
-        "content_layout": "overlap",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "section_color_scheme": "",
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "eyebrow": "Pheromone-infused body balm",
+        "heading_1": "Pheromones in the formula.",
+        "heading_2": "The scent stays close to the skin.",
+        "image": "shopify://shop_images/utique-body-balm-mood-2.png",
+        "badge_top": "With",
+        "badge_main": "Pheromones",
+        "badge_bottom": "in the formula",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "ph_duo": {
+      "type": "ph-duo",
+      "blocks": {
+        "ph_item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Rich, melting texture"
+          }
+        },
+        "ph_item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "text": "Hydrates and softens"
+          }
+        },
+        "ph_item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "flame",
+            "text": "Pheromone-infused"
+          }
+        },
+        "ph_step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Warm in your hands.",
+            "text": "Take a small amount and warm it between your hands."
+          }
+        },
+        "ph_step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Massage in.",
+            "text": "Onto clean, dry skin, ideally right after a shower."
+          }
+        },
+        "ph_step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Finish with the perfume.",
+            "text": "The same scent in perfume form."
+          }
+        }
+      },
+      "block_order": [
+        "ph_item_1",
+        "ph_item_2",
+        "ph_item_3",
+        "ph_step_1",
+        "ph_step_2",
+        "ph_step_3"
+      ],
+      "settings": {
+        "background": "white",
+        "media_right": false,
+        "eyebrow": "The feeling on your skin",
+        "heading_1": "Rich balm.",
+        "heading_2": "Silky smooth skin.",
+        "image": "shopify://shop_images/utique-body-balm-texture-2.png",
+        "use_product_image": true,
+        "steps_title": "How to use it",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "ph_layering": {
+      "type": "ph-layering",
+      "settings": {
+        "background": "cream",
+        "eyebrow": "Scent layering",
+        "heading_1": "Balm first, perfume on top.",
+        "heading_2": "",
+        "heading_3": "The scent lasts longer.",
+        "text": "<p>The body balm smells like the UTIQUE perfume of the same name. Apply the balm and finish with the perfume to build the scent in two layers that last longer through the day.</p>",
+        "use_product_image": true,
+        "eq_a": "Body balm",
+        "eq_b": "Perfume",
+        "eq_result": "Scent in two layers",
+        "timeline_enable": true,
+        "timeline_title": "How the layers build the scent",
+        "bar_1_label": "Perfume alone",
+        "bar_1_note": "Fades during the day",
+        "bar_1_value": 50,
+        "bar_2_label": "Balm + perfume",
+        "bar_2_note": "Enhanced and prolonged",
+        "bar_2_value": 90,
+        "axis": "Morning, Lunch, Afternoon, Evening",
+        "footnote": "Illustration. How long the scent is noticeable varies with skin type and amount.",
+        "button_label": "Find the perfume",
+        "button_link": "shopify://collections/all",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     }
   },
   "order": [
     "main",
-    "you_may_like_qhFiPV",
-    "feature_highlights_F49xPK",
-    "cupid-video-reviews",
-    "manus_smell_journey_enxN4a",
-    "scent_breakdown_rG4H3T",
-    "stacks_up_xtpACd",
-    "image_and_text_CWYTKx",
-    "massive_review_Hk9BGz",
-    "special_offer_bogo_CFP4NP",
-    "related-products",
-    "magyx_statistics_3GrMac",
-    "satisfaction_JKqcnA",
-    "review_section_top_NPxmhB",
-    "cupid-images-slider",
-    "1755117642437d279b",
-    "1751863713a9594609",
-    "image_with_text_peK6rF",
-    "faq-section",
-    "magyx_guarantee_8hATfM",
-    "floating-atc",
-    "image_with_text_hmaWn4"
+    "ph_benefits",
+    "ph_duo",
+    "ph_layering",
+    "fmx_stacks_up",
+    "fmx_reviews",
+    "fmx_faq",
+    "fmx_product_rail",
+    "fmx_scent_notes",
+    "fmx_image_and_text",
+    "floating-atc"
   ]
 }
