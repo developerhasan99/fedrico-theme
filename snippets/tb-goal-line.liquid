@@ -16,8 +16,7 @@
   Logic in assets/tb-goal-line.js. Tapping the line opens the cart drawer. Colours follow the bar: text and track
   from its Secondary colour, the marker fill from the background behind the line.
 
-  Texts come from the section settings (English). Weglot does not translate text written by JS: with "Language of
-  the texts" set, the line stays off pages Weglot translated into another language; blank = no check.
+  Texts come from the section settings (English).
 
   Accepts:
   - section: {Object} the hosting offer-timebar section (required)
@@ -54,7 +53,6 @@
   # Colours. Here the classic bar is Primary = text, Secondary = background; the minimal bar takes both from its
   # colour scheme, found by id the way layout/theme.liquid does it (settings.color_schemes[...] comes back empty
   # here, which left the scroll-up copy without a background and the track without a colour).
-  assign tg_lang = st.goal_line_lang | strip | downcase
   if st.style == 'minimal'
     assign tg_sid = st.color_scheme | append: ''
     for tg_s in settings.color_schemes
@@ -79,14 +77,6 @@
   {%- endcomment -%}
   {%- capture tg_sel -%}#shopify-section-{{ section.id }}{%- endcapture -%}
   <style>
-    {%- if tg_lang != blank %}
-    /* Weglot translated the page into another language: the texts are not, so the line stays out. */
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang }}' i]) .tb-goal,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang }}' i]) .tb-goal-slot,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang }}' i]) .tb-goal-strip {
-      display: none;
-    }
-    {%- endif %}
     /* Minimal bar: the line hangs under the one-line bar, which keeps its 36px. */
     .premium .pm-timebar:has(.tb-goal-slot .tb-goal) {
       height: auto;

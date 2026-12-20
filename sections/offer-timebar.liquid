@@ -366,7 +366,7 @@
 
     const deadline = getCountdownDeadline();
 
-    // Countdown headings per Weglot language (falls back to "en")
+    // Countdown headings per language (falls back to "en")
     const countdownHeadings = {
       en: ["Days", "Hours", "Min", "Sec"],
       sv: ["Dag", "Tim", "Min", "Sek"],
@@ -394,14 +394,8 @@
         });
     }
 
-    const currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || 'en';
+    const currentLang = 'en';
     buildFlipdown(currentLang);
-
-    if (window.Weglot && typeof Weglot.on === 'function') {
-      Weglot.on('languageChanged', function (newLang) {
-        buildFlipdown(newLang);
-      });
-    }
   }
 
   // Works on first load and when the theme editor re-renders the section (switch turned back on):
@@ -525,12 +519,6 @@
         "id": "goal_line_markets",
         "label": "Markets",
         "info": "Market handles, comma separated. Empty = every market."
-      },
-      {
-        "type": "text",
-        "id": "goal_line_lang",
-        "label": "Language of the texts",
-        "info": "Weglot language code (e.g. en). The line stays off pages Weglot translated into another language. Empty = no check."
       },
       {
         "type": "text",
