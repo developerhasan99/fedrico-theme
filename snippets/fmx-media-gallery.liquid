@@ -13,7 +13,7 @@
   - marketing images = metaobject marketing_images: one fixed entry on the shower gel template, the
     entry "english" elsewhere. The body balm template reads body_balm_marketing_images and the
     candle template candle_marketing_images instead. The massage oil template shows the product's own
-    images (not only the first), then massage_oil_marketing_images.
+    images (not only the first), then massage_oil_marketing_images, identical in every market.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -56,6 +56,15 @@
       if marketing_images == blank
         assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['swedish'].images.value
       endif
+      # Neither entry: use the first one that has images, so every market still gets the same set.
+      if marketing_images == blank
+        for entry in shop.metaobjects['massage_oil_marketing_images'].values
+          if entry.images.value != blank
+            assign marketing_images = entry.images.value
+            break
+          endif
+        endfor
+      endif
     else
       assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
     endif
@@ -81,7 +90,7 @@
     endfor
   endif
 
-  # Massage oil: all the product's own images, without the per-country bundle_<country> copies.
+  # Massage oil: all the product's own images, the same in every market and language (alt text is ignored).
   if product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
     assign image_mode = 'own'
   endif
@@ -130,13 +139,7 @@
             if image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'own'
-              if forloop.first
-                assign show_image = true
-              else
-                unless img_alt contains 'bundle_'
-                  assign show_image = true
-                endunless
-              endif
+              assign show_image = true
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
@@ -220,13 +223,7 @@
             if image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'own'
-              if forloop.first
-                assign show_image = true
-              else
-                unless img_alt contains 'bundle_'
-                  assign show_image = true
-                endunless
-              endif
+              assign show_image = true
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
