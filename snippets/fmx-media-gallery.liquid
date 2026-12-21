@@ -12,7 +12,8 @@
   - tag 'own_gallery': no marketing images;
   - marketing images = metaobject marketing_images: one fixed entry on the shower gel template, the
     entry "english" elsewhere. The body balm template reads body_balm_marketing_images and the
-    candle template candle_marketing_images instead.
+    candle template candle_marketing_images instead. The massage oil template shows the product's own
+    images (not only the first), then massage_oil_marketing_images.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -50,6 +51,11 @@
       if marketing_images == blank
         assign marketing_images = shop.metaobjects['candle_marketing_images']['swedish'].images.value
       endif
+    elsif product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
+      assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['english'].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['swedish'].images.value
+      endif
     else
       assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
     endif
@@ -75,6 +81,11 @@
     endfor
   endif
 
+  # Massage oil: all the product's own images, without the per-country bundle_<country> copies.
+  if product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
+    assign image_mode = 'own'
+  endif
+
   assign slide_class = 'productSwiperImage swiper-slide'
   assign thumb_class = 'productThumbnail swiper-slide'
   assign slide_sizes = '(min-width: 990px) 50vw, 100vw'
@@ -83,7 +94,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' -%}
+    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
@@ -118,6 +129,14 @@
             assign img_alt = image.alt | downcase
             if image_mode == 'first' and forloop.first
               assign show_image = true
+            elsif image_mode == 'own'
+              if forloop.first
+                assign show_image = true
+              else
+                unless img_alt contains 'bundle_'
+                  assign show_image = true
+                endunless
+              endif
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
@@ -200,6 +219,14 @@
             assign img_alt = image.alt | downcase
             if image_mode == 'first' and forloop.first
               assign show_image = true
+            elsif image_mode == 'own'
+              if forloop.first
+                assign show_image = true
+              else
+                unless img_alt contains 'bundle_'
+                  assign show_image = true
+                endunless
+              endif
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'

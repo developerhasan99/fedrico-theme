@@ -75,6 +75,12 @@
     assign popular_size = '180'
     assign own_suffix = 'tsr-fm-utique-candle'
   endif
+  # UTIQUE massage oils too.
+  if product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
+    assign shower_gel = true
+    assign popular_size = '200'
+    assign own_suffix = 'tsr-fm-utique-massage-oil'
+  endif
   assign bonus_collection = picker_collection
   if bonus_collection == blank and shower_gel == false
     assign bonus_collection = collections['best-sellers']
