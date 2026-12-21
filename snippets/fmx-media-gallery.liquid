@@ -10,10 +10,10 @@
     marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - marketing images = metaobject marketing_images: one fixed entry on the shower gel template, the
-    entry "english" elsewhere. The body balm template reads body_balm_marketing_images and the
-    candle template candle_marketing_images instead. The massage oil template shows the product's own
-    images (not only the first), then massage_oil_marketing_images, identical in every market.
+  - marketing images = metaobject marketing_images, entry "english".
+  The four UTIQUE templates (shower gel, body balm, candle, massage oil) have their own rule, identical in
+  every market and language: all the product's own images in their Shopify order (1 main image, 2 scent
+  notes), then custom.fm_images, then the template's own marketing images. Never the perfume ads.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -25,48 +25,56 @@
 {%- comment -%} Masked products get the cleaned alt text and no magyx_math_ image, see NO-DESIGNERS.md. {%- endcomment -%}
 
 {% liquid
-  # Marketing images: the shower gel template shows one entry of the metaobject marketing_images, picked by
-  # its ID (the number at the end of the entry's admin URL), so the perfume images never show on shower gels.
-  # The body balm template reads its own metaobject body_balm_marketing_images (entry "english", else "swedish");
-  # without one, the gallery shows only the product's own image, never the perfume ads.
-  # The candle template does the same with candle_marketing_images.
-  # Any other template reads the "english" entry. Products tagged 'own_gallery' show only their own images.
+  # UTIQUE templates: which one is this? The template being viewed wins over the one assigned to the product.
+  assign utique_suffixes = 'tsr-fm-utique-shower-gel,tsr-fm-utique-body-balm,tsr-fm-utique-candle,tsr-fm-utique-massage-oil' | split: ','
+  assign utique_suffix = ''
+  if utique_suffixes contains template.suffix
+    assign utique_suffix = template.suffix
+  elsif utique_suffixes contains product.template_suffix
+    assign utique_suffix = product.template_suffix
+  endif
+
+  # Marketing images. Products tagged 'own_gallery' show only their own images.
+  # UTIQUE templates read their own metaobject (entry "english", else "swedish", else the first entry that has
+  # images), so every market gets the same set. Shower gels first use one entry of marketing_images, picked by
+  # its ID (the number at the end of the entry's admin URL).
+  # Any other template reads the "english" entry of marketing_images.
   assign shower_gel_entry_id = '765251191019'
   unless product.tags contains 'own_gallery'
-    if product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
-      for entry in shop.metaobjects['marketing_images'].values
-        assign entry_id = entry.system.id | append: '' | split: '/' | last
-        if entry_id == shower_gel_entry_id
-          assign marketing_images = entry.images.value
-          break
-        endif
-      endfor
-    elsif product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
-      assign marketing_images = shop.metaobjects['body_balm_marketing_images']['english'].images.value
+    if utique_suffix == ''
+      assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
+    else
+      case utique_suffix
+        when 'tsr-fm-utique-shower-gel'
+          assign mi_type = 'shower_gel_marketing_images'
+          for entry in shop.metaobjects['marketing_images'].values
+            assign entry_id = entry.system.id | append: '' | split: '/' | last
+            if entry_id == shower_gel_entry_id
+              assign marketing_images = entry.images.value
+              break
+            endif
+          endfor
+        when 'tsr-fm-utique-body-balm'
+          assign mi_type = 'body_balm_marketing_images'
+        when 'tsr-fm-utique-candle'
+          assign mi_type = 'candle_marketing_images'
+        when 'tsr-fm-utique-massage-oil'
+          assign mi_type = 'massage_oil_marketing_images'
+      endcase
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects['body_balm_marketing_images']['swedish'].images.value
+        assign marketing_images = shop.metaobjects[mi_type]['english'].images.value
       endif
-    elsif product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle'
-      assign marketing_images = shop.metaobjects['candle_marketing_images']['english'].images.value
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects['candle_marketing_images']['swedish'].images.value
+        assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
       endif
-    elsif product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
-      assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['english'].images.value
       if marketing_images == blank
-        assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['swedish'].images.value
-      endif
-      # Neither entry: use the first one that has images, so every market still gets the same set.
-      if marketing_images == blank
-        for entry in shop.metaobjects['massage_oil_marketing_images'].values
+        for entry in shop.metaobjects[mi_type].values
           if entry.images.value != blank
             assign marketing_images = entry.images.value
             break
           endif
         endfor
       endif
-    else
-      assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
     endif
   endunless
 
@@ -74,7 +82,12 @@
 
   # New theme photos (custom.fm_images, list of files) go first; the product's own photos and the marketing
   # images follow as before. The live theme never reads this field (theme A/B test keeps live photos).
+  # UTIQUE templates keep the main image and the scent notes first, so there they go after the product's photos.
   assign fm_images = product.metafields.custom.fm_images.value
+  if utique_suffix != ''
+    assign fm_images_after = fm_images
+    assign fm_images = nil
+  endif
 
   # Which product images make the gallery: the first image, the visitor's currency bundle image, or the USD bundle image
   assign image_mode = 'first'
@@ -90,8 +103,8 @@
     endfor
   endif
 
-  # Massage oil: all the product's own images, the same in every market and language (alt text is ignored).
-  if product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
+  # UTIQUE templates: all the product's own images, the same in every market and language (alt text is ignored).
+  if utique_suffix != ''
     assign image_mode = 'own'
   endif
 
@@ -103,7 +116,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil' -%}
+    {%- if utique_suffix == '' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
@@ -116,7 +129,7 @@
         {{ 'ts_l10n.baserat_pa_verifierade_kundbetyg_av_doft' | t }}
       </span>
     </div>
-    {%- endunless -%}
+    {%- endif -%}
     <div id="productSwiper-{{ gid }}" class="swiper">
       <div class="swiper-wrapper">
         {%- for fm_media in fm_images -%}
@@ -162,6 +175,19 @@
               {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
               class="{{ slide_class }}">
           {%- endif -%}
+        {%- endfor -%}
+        {%- for fm_media in fm_images_after -%}
+          {%- assign image = fm_media.preview_image -%}
+          {%- assign slide_index = slide_index | plus: 1 -%}
+          <img
+            src="{{ image | image_url: width: 1500 }}"
+            srcset="{{ image | image_url: width: 750 }} 750w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1500 }} 1500w"
+            sizes="{{ slide_sizes }}"
+            alt="{%- assign fmxg_alt = fm_media.alt | default: product.title | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+            height="{{ image.height }}"
+            width="{{ image.width }}"
+            {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            class="{{ slide_class }}">
         {%- endfor -%}
         {%- if marketing_images != blank -%}
           {%- for image in marketing_images -%}
@@ -244,6 +270,16 @@
               loading="lazy"
               class="{{ thumb_class }}">
           {%- endif -%}
+        {%- endfor -%}
+        {%- for fm_media in fm_images_after -%}
+          <img
+            id="slider-thumbnail-fm-after-{{ forloop.index0 }}"
+            src="{{ fm_media.preview_image | image_url: width: 200, height: 200 }}"
+            alt="{%- assign fmxg_alt = fm_media.alt | default: product.title | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+            height="150"
+            width="150"
+            loading="lazy"
+            class="{{ thumb_class }}">
         {%- endfor -%}
         {%- if marketing_images != blank -%}
           {%- for image in marketing_images -%}
