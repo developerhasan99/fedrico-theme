@@ -14,6 +14,7 @@
   The four UTIQUE templates (shower gel, body balm, candle, massage oil) have their own rule, identical in
   every market and language: all the product's own images in their Shopify order (1 main image, 2 scent
   notes), then custom.fm_images, then the template's own marketing images. Never the perfume ads.
+  The intense-pdp template opens with the product's first image; custom.fm_images come after it.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -85,6 +86,12 @@
   # UTIQUE templates keep the main image and the scent notes first, so there they go after the product's photos.
   assign fm_images = product.metafields.custom.fm_images.value
   if utique_suffix != ''
+    assign fm_images_after = fm_images
+    assign fm_images = nil
+  endif
+
+  # intense-pdp template: the product's first image always opens the gallery, the fm_images follow it.
+  if template.suffix == 'intense-pdp'
     assign fm_images_after = fm_images
     assign fm_images = nil
   endif

@@ -9,23 +9,47 @@
   cart drawer (chips: assets/ts-card-atc.js). Styles: assets/fmx-product-rail.css. Swiper 11 is loaded sitewide from
   layout/theme.liquid.
 {%- endcomment -%}
+{%- comment -%}
+  "Only products that use this page's template" (same_template_only): the rail shows only the products whose
+  template is the one being viewed (e.g. every product assigned to product.intense-pdp), read from the chosen
+  collection, or from all products when no collection is chosen. Up to 250 products are looked at.
+{%- endcomment -%}
 {%- liquid
   assign rail_limit = section.settings.products_count | default: 10
   assign rail_collection = section.settings.collection
+  assign rail_same_template = section.settings.same_template_only
+  if rail_same_template and rail_collection == blank
+    assign rail_collection = collections.all
+  endif
   assign rail_shown = 0
 -%}
 
 {%- capture rail_slides -%}
   {%- if rail_collection != blank -%}
-    {%- for rail_product in rail_collection.products limit: 50 -%}
-      {%- if rail_shown >= rail_limit -%}{%- break -%}{%- endif -%}
-      {%- if product != blank and rail_product.id == product.id -%}{%- continue -%}{%- endif -%}
-      {%- unless rail_product.available -%}{%- continue -%}{%- endunless -%}
-      {%- assign rail_shown = rail_shown | plus: 1 -%}
-      <div class="swiper-slide fmx-rail__slide ts-atc-item">
-        {%- render 'fmx-product-card', product: rail_product, atc: true, section_id: section.id -%}
-      </div>
-    {%- endfor -%}
+    {%- if rail_same_template -%}
+      {%- paginate rail_collection.products by 250 -%}
+        {%- for rail_product in rail_collection.products -%}
+          {%- if rail_shown >= rail_limit -%}{%- break -%}{%- endif -%}
+          {%- if rail_product.template_suffix != template.suffix -%}{%- continue -%}{%- endif -%}
+          {%- if product != blank and rail_product.id == product.id -%}{%- continue -%}{%- endif -%}
+          {%- unless rail_product.available -%}{%- continue -%}{%- endunless -%}
+          {%- assign rail_shown = rail_shown | plus: 1 -%}
+          <div class="swiper-slide fmx-rail__slide ts-atc-item">
+            {%- render 'fmx-product-card', product: rail_product, atc: true, section_id: section.id -%}
+          </div>
+        {%- endfor -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      {%- for rail_product in rail_collection.products limit: 50 -%}
+        {%- if rail_shown >= rail_limit -%}{%- break -%}{%- endif -%}
+        {%- if product != blank and rail_product.id == product.id -%}{%- continue -%}{%- endif -%}
+        {%- unless rail_product.available -%}{%- continue -%}{%- endunless -%}
+        {%- assign rail_shown = rail_shown | plus: 1 -%}
+        <div class="swiper-slide fmx-rail__slide ts-atc-item">
+          {%- render 'fmx-product-card', product: rail_product, atc: true, section_id: section.id -%}
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
 
@@ -140,6 +164,13 @@
       "type": "collection",
       "id": "collection",
       "label": "Collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "same_template_only",
+      "label": "Only products that use this page's template",
+      "info": "Shows only the products assigned to the same product template as this page. With no collection chosen, all products are searched.",
+      "default": false
     },
     {
       "type": "range",
