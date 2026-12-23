@@ -196,6 +196,31 @@
     width: 98px;
     height: 98px;
   }
+
+  /* assets/pm-pdp.css (loaded site-wide) turns the gallery into a stacked image grid from 990 and hides
+     the thumbnails. This gallery is a slider at every width, so undo those rules here. */
+  .premium .pm-pdp .pm-gallery.pm-gallery .swiper {
+    overflow: hidden;
+  }
+
+  .premium .pm-pdp .pm-gallery.pm-gallery .swiper-wrapper {
+    display: flex;
+    gap: 0;
+    width: 100%;
+  }
+
+  .premium .pm-pdp .pm-gallery.pm-gallery .swiper-slide {
+    flex-shrink: 0;
+  }
+
+  .premium .pm-pdp .pm-gallery.pm-gallery .swiper-slide:first-child,
+  .premium .pm-pdp .pm-gallery.pm-gallery .swiper-slide:last-child:nth-child(even) {
+    grid-column: auto;
+  }
+
+  .premium .pm-pdp .pm-gallery.pm-gallery .pm-gallery__side {
+    display: block;
+  }
 }
 
 @media (max-width: 989px) {
