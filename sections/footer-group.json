@@ -17,6 +17,8 @@
       "name": "Our Bestsellers",
       "settings": {
         "heading": "Our bestsellers",
+        "collection": "",
+        "limit": 20,
         "background_color": "#226139",
         "padding_top": 36,
         "padding_bottom": 36
@@ -50,7 +52,7 @@
           "type": "text",
           "settings": {
             "heading": "Contact",
-            "subtext": "<p>1209 Orange Street, Wilmington Delaware 19801, United States<br/><br/>Phone: +1 888 373 6114<br/>Email: hello@federicomahora.co</p>"
+            "subtext": "<p>Mommente IT Ltd, 1209 Orange Street, Wilmington Delaware 19801, United States<br/><br/>Phone: +1 888 373 6114<br/>Email: hello@federicomahora.co</p>"
           }
         }
       },
