@@ -539,13 +539,13 @@
   top: -9px;
   box-sizing: border-box;
   padding: 3px 6px;
-  border: 1px solid var(--pm-ink);
+  border: 1px solid var(--pm-sale);
   border-radius: 2px;
-  background: var(--pm-ink);
+  background: var(--pm-sale);
   color: var(--pm-white);
   font-size: var(--pm-fs-badge);
   line-height: 12px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.125em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -624,8 +624,17 @@
 
 .premium .pm-tier.is-selected,
 .premium .pm-tier.is-selected:hover {
-  border-color: var(--pm-black);
-  box-shadow: var(--pm-shadow-sm);
+  border-color: var(--pm-sale);
+  box-shadow: 0 0 0 1px var(--pm-sale);
+}
+
+.premium .pm-tier.is-selected .pm-tier__head {
+  border-radius: var(--pm-radius-sm) var(--pm-radius-sm) 0 0;
+  background: var(--pm-sale-soft);
+}
+
+.premium .pm-tier.is-selected .pm-tier__radio {
+  border-color: var(--pm-sale);
 }
 
 .premium .pm-tier__head {
@@ -658,7 +667,7 @@
   position: absolute;
   inset: 4px;
   border-radius: inherit;
-  background: var(--pm-ink);
+  background: var(--pm-sale);
 }
 
 .premium .pm-tier__main {
@@ -684,11 +693,11 @@
   display: inline-block;
   padding: 2px 6px;
   border-radius: 2px;
-  background: var(--pm-ink);
+  background: var(--pm-sale);
   color: var(--pm-white);
   font-size: 11px;
   line-height: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -761,7 +770,7 @@
 }
 
 .premium .pm-slots__status.is-complete {
-  color: var(--pm-ink);
+  color: var(--pm-good);
 }
 
 .premium .pm-slot {
@@ -875,6 +884,12 @@
 
 .premium .pm-subtotal__value {
   color: var(--pm-ink);
+}
+
+/* Discounted prices in sale red: only while the struck price next to them is shown (Alpine x-show) */
+.premium .pm-tier__compare:not([style*="none"]) + .pm-tier__price,
+.premium .pm-subtotal__compare:not([style*="none"]) + .pm-subtotal__value {
+  color: var(--pm-sale);
 }
 
 /* Designer value of the selected tier vs what it costs, under the subtotal */
