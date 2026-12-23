@@ -89,7 +89,7 @@
           </div>
           {%- if buys > 1 or base_currency == false -%}
             <div class="pm-vs__row" role="row" data-vs="buys-row"{% unless base_currency %} hidden{% endunless %}>
-              <span class="pm-vs__label" role="rowheader">What {% render 'pm-designer-price', usd_cents: usd %} buys</span>
+              <span class="pm-vs__label" role="rowheader"><span>What {% render 'pm-designer-price', usd_cents: usd %} buys</span></span>
               <div class="pm-vs__ours" role="cell"><span><span data-vs="buys">{{ buys }}</span> bottles</span></div>
               <div class="pm-vs__theirs" role="cell">1 bottle</div>
             </div>
