@@ -122,7 +122,16 @@
   {% endif %}
 
   {% comment %} Quantity breaker tiers; theme setting "Quantity breaker on product pages" (Buying). Off: no tier cards, tier t1 (single bottle) {% endcomment %}
-  {%- if settings.pm_qb_tiers -%}
+  {%- liquid
+    comment
+      force_tiers: true shows the cards whatever the theme setting says (template product.quantity-breakers-always)
+    endcomment
+    assign qb_tiers_on = settings.pm_qb_tiers
+    if force_tiers
+      assign qb_tiers_on = true
+    endif
+  -%}
+  {%- if qb_tiers_on -%}
   <div class="pm-bundle-head">
     <span class="pm-eyebrow pm-bundle-head__label">{{ 'premium.pdp.bundle_heading' | t }}</span>
     <p class="pm-bundle-head__sub">{{ 'premium.pdp.bundle_subheading' | t }}</p>
@@ -552,7 +561,7 @@
         { key: 't3', label: 'Buy 3 get 2 free', off: 8095, total: 5, badge: 'Recommended' }
       ],
       {% comment %} default tier = 5 bottles (recommended); single bottle when the tiers are switched off {% endcomment %}
-      selectedTierKey: {% if settings.pm_qb_tiers %}'t3'{% else %}'t1'{% endif %},
+      selectedTierKey: {% if qb_tiers_on %}'t3'{% else %}'t1'{% endif %},
 
       showModal: false,
       activeCategory: 'All',
