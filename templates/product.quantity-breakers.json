@@ -27,6 +27,14 @@
           "type": "inspired_by",
           "settings": {}
         },
+        "selling_points_pm": {
+          "type": "selling_points",
+          "settings": {
+            "benefit_1": "[oil] perfume oil for [hours] lasting effect",
+            "benefit_2": "95% scent similarity. Same oils from Grasse",
+            "benefit_3": "No phthalates, no parabens"
+          }
+        },
         "custom_liquid_dWtbAc": {
           "type": "custom_liquid",
           "settings": {
@@ -37,6 +45,19 @@
           "type": "custom_liquid",
           "settings": {
             "custom_liquid": "{% render 'quantity-breaker' %}"
+          }
+        },
+        "trust_row_pm": {
+          "type": "trust_row",
+          "settings": {
+            "show_shipping": true,
+            "guarantee_text": "<strong>60-day</strong> money-back guarantee"
+          }
+        },
+        "story_card_pm": {
+          "type": "story_card",
+          "settings": {
+            "heading": ""
           }
         },
         "atc_bundle_builder_aLJUaV": {
@@ -55,11 +76,11 @@
         },
         "money_back_cEqkRK": {
           "type": "money_back",
+          "disabled": true,
           "settings": {
             "title": "Try it for 60 days, risk-free.",
             "text": "Fewer than 0.5% of buyers use our money-back guarantee."
-          },
-          "disabled": true
+          }
         },
         "sample_upsell_nycnLL": {
           "type": "sample_upsell",
@@ -74,8 +95,8 @@
         },
         "dialect_notes_NHiwen": {
           "type": "dialect_notes",
-          "settings": {},
-          "disabled": true
+          "disabled": true,
+          "settings": {}
         },
         "reactive_variant_selector_JyFrkg": {
           "type": "reactive_variant_selector",
@@ -137,6 +158,15 @@
             "page": ""
           }
         },
+        "collapsible_tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & returns",
+            "icon": "none",
+            "content": "<p>Orders ship the next business day. Try it for 60 days, risk-free: fewer than 0.5% of buyers use our money-back guarantee.</p>",
+            "page": ""
+          }
+        },
         "collapsible_tab_ydfzCq": {
           "type": "collapsible_tab",
           "settings": {
@@ -151,36 +181,6 @@
           "disabled": true,
           "settings": {
             "share_label": "Share"
-          }
-        },
-        "selling_points_pm": {
-          "type": "selling_points",
-          "settings": {
-            "benefit_1": "[oil] perfume oil for [hours] lasting effect",
-            "benefit_2": "95% scent similarity. Same oils from Grasse",
-            "benefit_3": "No phthalates, no parabens"
-          }
-        },
-        "trust_row_pm": {
-          "type": "trust_row",
-          "settings": {
-            "show_shipping": true,
-            "guarantee_text": "<strong>60-day</strong> money-back guarantee"
-          }
-        },
-        "story_card_pm": {
-          "type": "story_card",
-          "settings": {
-            "heading": ""
-          }
-        },
-        "collapsible_tab_shipping": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Shipping & returns",
-            "icon": "none",
-            "content": "<p>Orders ship the next business day. Try it for 60 days, risk-free: fewer than 0.5% of buyers use our money-back guarantee.</p>",
-            "page": ""
           }
         }
       },
@@ -205,14 +205,15 @@
         "icon_with_text_rgXMXN",
         "people_purchased_cYxaYJ",
         "cta_review_g7n3R8",
-        "collapsible_tab_XYmgtQ",
         "expanded_notes_Hn9DV7",
+        "collapsible_tab_XYmgtQ",
         "collapsible_tab_shipping",
         "collapsible_tab_ydfzCq",
         "share"
       ],
       "custom_css": [],
       "settings": {
+        "layout": "editorial",
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_size": "large",
@@ -225,8 +226,7 @@
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 0,
-        "padding_bottom": 0,
-        "layout": "editorial"
+        "padding_bottom": 0
       }
     },
     "pairs_with_pdp": {
@@ -246,31 +246,36 @@
         "l1": {
           "type": "label",
           "settings": {
-            "label": "Lasts [hours]"
+            "label": "Lasts [hours]",
+            "link": ""
           }
         },
         "l2": {
           "type": "label",
           "settings": {
-            "label": "60-day money-back guarantee"
+            "label": "60-day money-back guarantee",
+            "link": ""
           }
         },
         "l3": {
           "type": "label",
           "settings": {
-            "label": "Ships next business day"
+            "label": "Ships next business day",
+            "link": ""
           }
         },
         "l4": {
           "type": "label",
           "settings": {
-            "label": "Made without harsh chemicals"
+            "label": "Made without harsh chemicals",
+            "link": ""
           }
         },
         "l5": {
           "type": "label",
           "settings": {
-            "label": "10,000+ happy customers"
+            "label": "10,000+ happy customers",
+            "link": ""
           }
         }
       },
@@ -295,6 +300,9 @@
       "settings": {
         "color_scheme": "scheme-4",
         "heading": "Scent notes",
+        "label_top": "",
+        "label_heart": "",
+        "label_base": "",
         "fallback_description": true,
         "show_attributes": true,
         "padding_top": 80,
@@ -308,49 +316,56 @@
           "type": "stack",
           "settings": {
             "stack_heading": "Fragrance concentration",
-            "stack_subheading": "More oil = longer-lasting scent"
+            "stack_subheading": "More oil = longer-lasting scent",
+            "dupes_mark": "no"
           }
         },
         "stack_MQpHMQ": {
           "type": "stack",
           "settings": {
             "stack_heading": "Lasts [hours] on the skin",
-            "stack_subheading": "Lasts longer than most designer EDTs"
+            "stack_subheading": "Lasts longer than most designer EDTs",
+            "dupes_mark": "no"
           }
         },
         "stack_FWjJJn": {
           "type": "stack",
           "settings": {
-            "stack_heading": "up to 90% less than the designer price", "dupes_mark": "yes",
-            "stack_subheading": "Without compromising on quality"
+            "stack_heading": "up to 90% less than the designer price",
+            "stack_subheading": "Without compromising on quality",
+            "dupes_mark": "yes"
           }
         },
         "stack_HjWL3a": {
           "type": "stack",
           "settings": {
             "stack_heading": "Exactly the same scent as the original",
-            "stack_subheading": "Created with the same fragrance accords"
+            "stack_subheading": "Created with the same fragrance accords",
+            "dupes_mark": "no"
           }
         },
         "stack_JHWxX9": {
           "type": "stack",
           "settings": {
             "stack_heading": "Ships within 1-2 days",
-            "stack_subheading": "No waiting in store"
+            "stack_subheading": "No waiting in store",
+            "dupes_mark": "no"
           }
         },
         "stack_UUKJ8p": {
           "type": "stack",
           "settings": {
             "stack_heading": "Cruelty-free formula",
-            "stack_subheading": "Clean ingredients, safe for skin"
+            "stack_subheading": "Clean ingredients, safe for skin",
+            "dupes_mark": "no"
           }
         },
         "stack_Va3wDh": {
           "type": "stack",
           "settings": {
             "stack_heading": "60-day money-back guarantee",
-            "stack_subheading": "Love it or receive a full refund, no questions asked"
+            "stack_subheading": "Love it or receive a full refund, no questions asked",
+            "dupes_mark": "no"
           }
         }
       },
@@ -372,10 +387,14 @@
         "ours_label": "Our Fragrances",
         "ours_note": "[oil] concentration",
         "theirs_label": "Designer Brands",
+        "dupes_enable": true,
+        "dupes_label": "Other dupes",
         "btn_text": "Browse Best Fragrances",
         "btn_url": "shopify://collections/bestsellers",
         "proof_1": "Lasts [hours]",
         "proof_2": "Loved by 10,000+",
+        "yes_label": "Yes",
+        "no_label": "No",
         "padding_top": 80,
         "padding_bottom": 80
       }
@@ -406,9 +425,12 @@
         "text_EadgxE"
       ],
       "settings": {
+        "color_scheme": "scheme-1",
         "background_color": "#ffffff",
         "image": "shopify://shop_images/FM_Website_52.webp",
         "rounded_image": false,
+        "eyebrow": "Made without harsh chemicals",
+        "layout": "card",
         "image_placement": "1",
         "mobile_image_placement": "on_top",
         "button_text": "Discover more",
@@ -420,10 +442,7 @@
         "padding_top": 72,
         "padding_bottom": 72,
         "mobile_padding_top": 40,
-        "mobile_padding_bottom": 40,
-        "color_scheme": "scheme-1",
-        "eyebrow": "Made without harsh chemicals",
-        "layout": "card"
+        "mobile_padding_bottom": 40
       }
     },
     "faq-section": {
@@ -435,6 +454,15 @@
             "heading": "Do your fragrances smell the same as the designer inspiration?",
             "icon": "none",
             "row_content": "<p>Our fragrances are expertly crafted to capture the essence and character of popular designer scents. While we create inspired interpretations rather than exact copies, 98% of our customers say our<br/>fragrances are virtually identical to the original brands they love. Each fragrance is carefully developed to deliver the same luxurious experience at a fraction of the cost.</p>",
+            "page": ""
+          }
+        },
+        "row_accessible": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Why are your perfumes so accessible?",
+            "icon": "none",
+            "row_content": "<p>We focus on the essentials: the perfume.<br/><br/>No luxurious bottles, no excessive packaging, no expensive stores or overpriced influencer partnerships to experience luxury without exceeding your budget.</p>",
             "page": ""
           }
         },
@@ -480,15 +508,6 @@
             "heading": "Are your fragrances safe for sensitive skin?",
             "icon": "none",
             "row_content": "<p>Our fragrances are formulated to high safety standards, but like all fragrances, they may contain allergens. We recommend patch testing before full use, especially if you have sensitive skin. All ingredients comply with international safety regulations for cosmetic products.</p>",
-            "page": ""
-          }
-        },
-        "row_accessible": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Why are your perfumes so accessible?",
-            "icon": "none",
-            "row_content": "<p>We focus on the essentials: the perfume.<br/><br/>No luxurious bottles, no excessive packaging, no expensive stores or overpriced influencer partnerships to experience luxury without exceeding your budget.</p>",
             "page": ""
           }
         }
@@ -974,10 +993,12 @@
         "background_color": "#ffffff",
         "heading": "Loved by 10,000+ Customers",
         "review_text": "4.9 · 10,000+ reviews",
+        "verified_text": "Verified buyer",
         "initial_count": 6,
         "columns_desktop": "2",
         "columns_mobile": "1",
         "button_text": "See more reviews",
+        "loading_text": "Loading reviews...",
         "button_link": "",
         "padding_top": 80,
         "padding_bottom": 80
@@ -1063,7 +1084,8 @@
         "ships": {
           "type": "ships_from",
           "settings": {
-            "icon": "truck"
+            "icon": "truck",
+            "text": ""
           }
         },
         "perks_yTdgqz": {
@@ -1105,6 +1127,7 @@
         "color_scheme": "scheme-1",
         "background_color": "#ffffff",
         "show_legacy_ships_from": false,
+        "ships_from_icon": "truck",
         "padding_top": 80,
         "padding_bottom": 80
       }
