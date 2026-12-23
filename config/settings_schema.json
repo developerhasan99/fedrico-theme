@@ -1853,7 +1853,7 @@
         "type": "checkbox",
         "id": "pm_qb_tiers",
         "label": "Quantity breaker on product pages",
-        "info": "The 1 / 2 (25% off) / 4 (30% off) / 6 (35% off) / 8 (40% off) bottle cards, opening on 4. Prices follow the automatic tier discounts. Off: product pages show the price and a plain Add to cart button.",
+        "info": "The 1 bottle / Buy 2 get 1 free (3 for $59.99) / Buy 3 get 2 free (5 for $94) cards, opening on 5. Prices follow the automatic discounts ($44.98 off from 3 items, $80.95 off from 5). Off: product pages show the price and a plain Add to cart button.",
         "default": false
       },
       {

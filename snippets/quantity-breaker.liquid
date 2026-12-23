@@ -498,7 +498,7 @@
   document.addEventListener('alpine:init', function () {
     var I18N = {
       perBottle: {{ 'premium.pdp.per_bottle' | t: price: '%p' | json }},
-      savePercent: {{ 'premium.pdp.save_percent' | t: percent: '%n' | json }},
+      saveAmount: {{ 'premium.pdp.save_amount' | t: amount: '%a' | json }},
       scentsOne: {{ 'premium.pdp.scents_in_bundle.one' | t: count: '%n' | json }},
       scentsOther: {{ 'premium.pdp.scents_in_bundle.other' | t: count: '%n' | json }},
       leftOne: {{ 'premium.pdp.left_to_choose.one' | t: count: '%n' | json }},
@@ -543,15 +543,15 @@
       selectedSize: {{ selected_size_key | json }},
       selectedVariantId: {{ selected_variant.id }},
 
-      {% comment %} total = bottles in the tier; pct = automatic tier discount (Black Friday 16.11.2026: 25% OFF from 2, 30% from 4, 35% from 6, 40% from 8 items, collection "New") {% endcomment %}
+      {% comment %} total = bottles in the tier; off = fixed amount off the whole tier in USD cents
+         (Admin automatic discounts: $44.98 off from 3 items, $80.95 off from 5 items).
+         At $34.99 a bottle: 3 = $59.99 ($20/bottle), 5 = $94.00 ($18.80/bottle) {% endcomment %}
       tiers: [
-        { key: 't1', label: {{ 'premium.pdp.tier_single' | t | json }}, pct: 0, total: 1, badge: '', note: {{ 'premium.pdp.tier_single_note' | t | json }} },
-        { key: 't2', label: '2 Bottles - 25% OFF', pct: 25, total: 2, badge: '' },
-        { key: 't3', label: '4 Bottles - 30% OFF', pct: 30, total: 4, badge: '' },
-        { key: 't4', label: '6 Bottles - 35% OFF', pct: 35, total: 6, badge: '' },
-        { key: 't5', label: '8 Bottles - 40% OFF', pct: 40, total: 8, badge: {{ 'premium.pdp.best_value' | t | json }} }
+        { key: 't1', label: {{ 'premium.pdp.tier_single' | t | json }}, off: 0, total: 1, badge: '', note: {{ 'premium.pdp.tier_single_note' | t | json }} },
+        { key: 't2', label: 'Buy 2 get 1 free', off: 4498, total: 3, badge: '' },
+        { key: 't3', label: 'Buy 3 get 2 free', off: 8095, total: 5, badge: 'Recommended' }
       ],
-      {% comment %} default tier = 4 bottles (30% OFF); single bottle when the tiers are switched off {% endcomment %}
+      {% comment %} default tier = 5 bottles (recommended); single bottle when the tiers are switched off {% endcomment %}
       selectedTierKey: {% if settings.pm_qb_tiers %}'t3'{% else %}'t1'{% endif %},
 
       showModal: false,
@@ -638,8 +638,13 @@
         return shown > this.currentPrice;
       },
 
-      {% comment %} Shopify takes the % off each bottle's line, rounded to the cent {% endcomment %}
-      tierPrice: function (t) { var u = this.unit.price; return t.total * (u - Math.round(u * (t.pct || 0) / 100)); },
+      {% comment %} Fixed amount off the tier (USD cents, converted at the store rate outside USD) {% endcomment %}
+      tierOff: function (t) {
+        var r = Number(window.Shopify && Shopify.currency && Shopify.currency.rate) || 1;
+        var usd = !(window.Shopify && Shopify.currency && Shopify.currency.active) || Shopify.currency.active === 'USD';
+        return Math.round((t.off || 0) * (usd ? 1 : r));
+      },
+      tierPrice: function (t) { return Math.max(0, t.total * this.unit.price - this.tierOff(t)); },
       tierCompare: function (t) { return t.total * this.unitCompare; },
       perBottle: function (t) { return Math.round(this.tierPrice(t) / t.total); },
       savingsPercent: function (t) {
@@ -651,7 +656,7 @@
 
       {% comment %} Text helpers (strings come from the locale files, rendered above) {% endcomment %}
       perBottleText: function (t) { return fill(I18N.perBottle, '%p', this.money(this.perBottle(t))); },
-      saveText: function (t) { return fill(I18N.savePercent, '%n', this.savingsPercent(t)); },
+      saveText: function (t) { return fill(I18N.saveAmount, '%a', this.money(this.tierCompare(t) - this.tierPrice(t))); },
       scentsInBundleText: function (t) { return fill(t.total === 1 ? I18N.scentsOne : I18N.scentsOther, '%n', t.total); },
       leftToChooseText: function () { return fill(this.remaining === 1 ? I18N.leftOne : I18N.leftOther, '%n', this.remaining); },
       chooseMoreText: function () { return fill(this.remaining === 1 ? I18N.chooseOne : I18N.chooseOther, '%n', this.remaining); },

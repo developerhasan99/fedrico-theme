@@ -3977,6 +3977,7 @@
       "tier_single_note": "Just one bottle",
       "tier_label": "Buy {{ pay }} Get {{ free }} Free",
       "save_percent": "Save {{ percent }}%",
+      "save_amount": "Save {{ amount }}",
       "per_bottle": "Only {{ price }} per bottle",
       "incl_vat": "incl. VAT",
       "scents_in_bundle": {
