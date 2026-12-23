@@ -323,7 +323,7 @@
                 {%- assign pm_ship_location = pm_ship_location | strip | split: ' ' | first -%}
                 <div class="pm-trust" {{ block.shopify_attributes }}>
                   {%- if block.settings.show_shipping -%}
-                    <div class="pm-trust__item"><span class="pm-dot" aria-hidden="true"></span><span>{{ 'premium.pdp.ships_next_day_html' | t: location: pm_ship_location }}</span></div>
+                    <div class="pm-trust__item"><span class="pm-dot" aria-hidden="true"></span><div>{{ 'premium.pdp.ships_next_day_html' | t: location: pm_ship_location }}{%- render 'fm-buybox-extras', product: product, part: 'eta' -%}</div></div>
                   {%- endif -%}
                   {%- if block.settings.guarantee_text != blank -%}
                     <div class="pm-trust__item">{% render 'pm-icon', icon: 'shield', size: 16, stroke: 1.5, class: 'pm-trust__icon' %}<span>{{ block.settings.guarantee_text }}</span></div>
@@ -680,7 +680,9 @@
                 </p>
               {%- when 'custom_liquid' -%}
                 {%- capture fm_cl -%}{{ block.settings.custom_liquid }}{%- endcapture -%}{{ fm_cl }}
-                {%- if fm_cl contains 'id="product-variant-id"' -%}{%- unless fm_bx_done -%}{%- render 'fm-buybox-extras', product: product, part: 'both' -%}{%- assign fm_bx_done = true -%}{%- endunless -%}{%- endif -%}
+                {%- comment -%} The trust row carries the ship line and dates; the extras under Add to cart render only without it {%- endcomment -%}
+                {%- assign fm_trust_rows = section.blocks | where: 'type', 'trust_row' -%}
+                {%- if fm_cl contains 'id="product-variant-id"' and fm_trust_rows.size == 0 -%}{%- unless fm_bx_done -%}{%- render 'fm-buybox-extras', product: product, part: 'both' -%}{%- assign fm_bx_done = true -%}{%- endunless -%}{%- endif -%}
               {%- when 'quantity_selector' -%}
                 <div
                   id="Quantity-Form-{{ section.id }}"

@@ -2,7 +2,7 @@
   scent-profiling: quick links (Full description / Clean label) plus, in the default mode,
   the longevity line, the scent description and the attribute icons.
   Params:
-    mode: 'nav' renders only the Full description link (editorial product page; the attributes move to
+    mode: 'nav' renders only the Scent notes link, which opens the Fragrance notes fold (editorial product page; the attributes move to
           the scent-notes band). Any other value (or none) renders everything as before.
 {% endcomment %}
 {%- liquid
@@ -29,7 +29,7 @@
   <a
     href="#expanded-notes"
     data-scroll-to-foldable="1"
-    class="pm-quicknav__link{% if profiling_mode != 'nav' %} text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 cursor-pointer{% endif %}">{{ 'premium.pdp.full_description' | t }}</a>
+    class="pm-quicknav__link{% if profiling_mode != 'nav' %} text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 cursor-pointer{% endif %}">{% if profiling_mode == 'nav' %}{{ 'premium.pdp.scent_notes' | t }}{% else %}{{ 'premium.pdp.full_description' | t }}{% endif %}</a>
   {%- if profiling_mode != 'nav' -%}
   <a
     href="#cleanLabel"

@@ -552,13 +552,14 @@
       selectedSize: {{ selected_size_key | json }},
       selectedVariantId: {{ selected_variant.id }},
 
-      {% comment %} total = bottles in the tier; off = fixed amount off the whole tier in USD cents
-         (Admin automatic discounts: $44.98 off from 3 items, $80.95 off from 5 items).
-         At $34.99 a bottle: 3 = $59.99 ($20/bottle), 5 = $94.00 ($18.80/bottle) {% endcomment %}
+      {% comment %} On-site Boxing Day: total = bottles in the tier, pay = bottles paid for; the cheapest ones are free, as in the cart.
+         The price comes from the Admin discount codes in promoCodes, added to the cart on submit. The codes do not
+         combine with each other or with the automatic 30%, so sending both lets Shopify apply the better one. {% endcomment %}
+      promoCodes: ['BOXINGDAY-1PLUS1', 'BOXINGDAY-2PLUS3'],
       tiers: [
-        { key: 't1', label: {{ 'premium.pdp.tier_single' | t | json }}, off: 0, total: 1, badge: '', note: {{ 'premium.pdp.tier_single_note' | t | json }} },
-        { key: 't2', label: 'Buy 2 get 1 free', off: 4498, total: 3, badge: '' },
-        { key: 't3', label: 'Buy 3 get 2 free', off: 8095, total: 5, badge: 'Recommended' }
+        { key: 't1', label: {{ 'premium.pdp.tier_single' | t | json }}, pay: 1, total: 1, badge: '', note: {{ 'premium.pdp.tier_single_note' | t | json }} },
+        { key: 't2', label: 'Buy 1 get 1 free', pay: 1, total: 2, badge: '' },
+        { key: 't3', label: 'Buy 2 get 3 free', pay: 2, total: 5, badge: 'Recommended' }
       ],
       {% comment %} default tier = 5 bottles (recommended); single bottle when the tiers are switched off {% endcomment %}
       selectedTierKey: {% if qb_tiers_on %}'t3'{% else %}'t1'{% endif %},
@@ -600,7 +601,7 @@
             tags: {{ bonus_product.tags | json }},
             variants: {
               {% for variant in bonus_product.variants %}
-                {{ variant.title | downcase | remove: ' ' | json }}: { id: {{ variant.id }}, title: {{ variant.title | json }}, available: {{ variant.available | json }} },
+                {{ variant.title | downcase | remove: ' ' | json }}: { id: {{ variant.id }}, title: {{ variant.title | json }}, price: {{ variant.price }}, compare: {{ variant.compare_at_price | default: 0 }}, available: {{ variant.available | json }} },
               {% endfor %}
             }
           },
@@ -647,14 +648,23 @@
         return shown > this.currentPrice;
       },
 
-      {% comment %} Fixed amount off the tier (USD cents, converted at the store rate outside USD) {% endcomment %}
-      tierOff: function (t) {
-        var r = Number(window.Shopify && Shopify.currency && Shopify.currency.rate) || 1;
-        var usd = !(window.Shopify && Shopify.currency && Shopify.currency.active) || Shopify.currency.active === 'USD';
-        return Math.round((t.off || 0) * (usd ? 1 : r));
+      {% comment %} One entry per bottle of the tier: this product, the picked scents, then this product's price for slots still empty {% endcomment %}
+      tierUnits: function (t) {
+        var units = [this.unit];
+        this.selectedProducts.slice(0, t.total - 1).forEach(function (p) { if (p.variant) units.push(p.variant); });
+        while (units.length < t.total) units.push(this.unit);
+        return units;
       },
-      tierPrice: function (t) { return Math.max(0, t.total * this.unit.price - this.tierOff(t)); },
-      tierCompare: function (t) { return t.total * this.unitCompare; },
+      tierPrice: function (t) {
+        return this.tierUnits(t)
+          .map(function (u) { return u.price; })
+          .sort(function (a, b) { return b - a; })
+          .slice(0, t.pay)
+          .reduce(function (sum, price) { return sum + price; }, 0);
+      },
+      tierCompare: function (t) {
+        return this.tierUnits(t).reduce(function (sum, u) { return sum + Math.max(u.price, u.compare); }, 0);
+      },
       perBottle: function (t) { return Math.round(this.tierPrice(t) / t.total); },
       savingsPercent: function (t) {
         var full = this.tierCompare(t);
@@ -772,6 +782,38 @@
         wrapper.toggleAttribute('hidden', !message);
       },
 
+      {% comment %} Puts the promo codes on the cart (codes already there stay), then submits again. If that fails nothing is
+         added, so the cart never costs more than the box showed {% endcomment %}
+      codesReady: false,
+      applyingCodes: false,
+      applyCodes: function (form) {
+        if (this.applyingCodes) return;
+        this.applyingCodes = true;
+        var that = this;
+        var ok = function (r) { if (!r.ok) throw new Error('cart ' + r.status); return r.json(); };
+        fetch(window.routes.cart_url + '.js', { cache: 'no-store' }).then(ok)
+          .then(function (cart) {
+            var kept = (cart.discount_codes || []).map(function (d) { return d.code; }).filter(function (code) {
+              return that.promoCodes.indexOf(String(code).toUpperCase()) === -1;
+            });
+            return fetch(window.routes.cart_update_url + '.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ discount: kept.concat(that.promoCodes).join(',') })
+            }).then(ok);
+          })
+          .then(function () {
+            that.applyingCodes = false;
+            that.codesReady = true;
+            form.requestSubmit();
+          })
+          .catch(function (e) {
+            console.error(e);
+            that.applyingCodes = false;
+            that.showError({{ 'sections.cart.cart_error' | t | json }});
+          });
+      },
+
       {% comment %} Runs on the submit event's capture phase, before product-form.js's
          own submit handler on the inner <form>: blocks the submit while the bundle
          isn't complete or a picked scent is sold out in the chosen size, and clears
@@ -793,6 +835,13 @@
           return;
         }
         this.showError('');
+        if (this.selectedTier.total > 1 && !this.codesReady) {
+          evt.preventDefault();
+          evt.stopPropagation();
+          this.applyCodes(evt.target);
+          return;
+        }
+        this.codesReady = false;
         var idInput = evt.target.querySelector('[name="id"]');
         if (idInput) idInput.disabled = true;
       }
