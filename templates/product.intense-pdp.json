@@ -56,7 +56,7 @@
             "default_join": false,
             "widget_template": "3",
             "template3_control_style": "checkbox",
-            "member_badge_image": "shopify://shop_images/MAGYX_VIP_Membership.webp",
+            "member_badge_image": "",
             "always_show_widget": true,
             "hide_discount_badge": true,
             "hide_price": true,
@@ -306,8 +306,8 @@
         "fuel03_pair_1": {
           "type": "fuel03_pair_scent",
           "settings": {
-            "page_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
-            "pair_product": "tryscent-no-366",
+            "page_product": "",
+            "pair_product": "",
             "pair_name": "Ginger Amber — No. 230",
             "reason": "Complete your fragrance wardrobe with a fresh, confident everyday scent.",
             "inspired_name": "Dior Sauvage"
@@ -316,8 +316,8 @@
         "fuel03_pair_2": {
           "type": "fuel03_pair_scent",
           "settings": {
-            "page_product": "pink-mirage",
-            "pair_product": "black-berry-vanilla-musk",
+            "page_product": "",
+            "pair_product": "",
             "pair_name": "Berry Vanilla — No. 132",
             "reason": "Love this floral scent? Add something warmer and richer for the evening.",
             "inspired_name": "YSL Black Opium"
@@ -326,8 +326,8 @@
         "fuel03_pair_3": {
           "type": "fuel03_pair_scent",
           "settings": {
-            "page_product": "magic-perfume-no-349m",
-            "pair_product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz",
+            "page_product": "",
+            "pair_product": "",
             "pair_name": "Pineapple Smoke — No. 288",
             "reason": "Balance this warm, powerful scent with something fresh and versatile for daytime.",
             "inspired_name": "Creed"
@@ -336,8 +336,8 @@
         "fuel03_pair_4": {
           "type": "fuel03_pair_scent",
           "settings": {
-            "page_product": "magic-perfume-no-206m",
-            "pair_product": "tryscent-no-366",
+            "page_product": "",
+            "pair_product": "",
             "pair_name": "Ginger Amber — No. 230",
             "reason": "Complement Fahrenheit's warm, spicy character with a fresh, versatile scent.",
             "inspired_name": "Dior Sauvage"
@@ -346,8 +346,8 @@
         "fuel03_pair_5": {
           "type": "fuel03_pair_scent",
           "settings": {
-            "page_product": "magic-perfume-no-360m",
-            "pair_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "page_product": "",
+            "pair_product": "",
             "pair_name": "Lavender Mint — No. 247",
             "reason": "Complete your fragrance wardrobe with a warmer, more seductive scent for the evening.",
             "inspired_name": "Jean Paul Gaultier Le Male"
@@ -357,7 +357,7 @@
           "type": "tsr_block",
           "disabled": true,
           "settings": {
-            "product": "bundle-6x50-79"
+            "product": ""
           }
         },
         "fuel04_offer_banner_1": {
