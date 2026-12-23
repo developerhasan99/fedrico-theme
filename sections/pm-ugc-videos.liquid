@@ -10,23 +10,16 @@
     {%- if clip != blank -%}
       {%- liquid
         comment
-          smallest mp4 that is still at least 480 high; the tallest one when none is
+          tallest mp4: Shopify's 480 rendition of a vertical clip is only 270px wide, the player is 380px
         endcomment
         assign picked = nil
-        assign tallest = nil
         for source in clip.sources
           if source.format == 'mp4'
-            if tallest == nil or source.height > tallest.height
-              assign tallest = source
-            endif
-            if source.height >= 480
-              if picked == nil or source.height < picked.height
-                assign picked = source
-              endif
+            if picked == nil or source.height > picked.height
+              assign picked = source
             endif
           endif
         endfor
-        assign picked = picked | default: tallest
         assign cover = block.settings.cover | default: clip.preview_image
       -%}
       <li class="pm-ugc__item" {{ block.shopify_attributes }}>

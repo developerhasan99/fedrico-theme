@@ -231,6 +231,63 @@
     },
     "ugc_videos_pdp": {
       "type": "pm-ugc-videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-sophias-8510c985.mp4"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-sammys-0e07fef5.mp4"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-jordanp-f15dabfe.mp4"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-meghans-b6657e90.mp4"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-maxw-9303be1a.mp4"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-laurend-e33a6a25.mp4"
+          }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-asmaae-e1533864.mp4"
+          }
+        },
+        "v8": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-jordanp-09c8de0d.mp4"
+          }
+        },
+        "v9": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-sarahf-940dba42.mp4"
+          }
+        }
+      },
+      "block_order": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
       "settings": {
         "heading": "Videos",
         "show_offer_bar": true,
