@@ -1,0 +1,160 @@
+{%- comment -%}
+  "<Our scent> vs <designer original>" table for the product page (port of the magyx.co comparison).
+  Data: custom.inspiration (name) + the "Inspired by <house>" tag, custom.inspired_by > image, custom.designer_price_usd
+  (50 ml original, USD). Products without custom.inspiration print nothing. The price rows show only when the original
+  costs more than our bottle and the product has one price. Other currencies: the rows start hidden and the script at the
+  bottom converts them with pmDesignerCents (assets/pm-designer-price.js).
+  Styles: assets/pm-s-vs-designer.css.
+{%- endcomment -%}
+{%- liquid
+  assign original = product.metafields.custom.inspiration.value | default: '' | strip
+  for tag in product.tags
+    if tag contains 'Inspired by '
+      assign house = tag | remove_first: 'Inspired by ' | strip
+      unless original contains house
+        assign original = original | prepend: ' ' | prepend: house
+      endunless
+      break
+    endif
+  endfor
+-%}
+{%- if product != blank and product.metafields.custom.inspiration != blank -%}
+  {%- liquid
+    assign variant = product.selected_or_first_available_variant
+    assign original_img = product.metafields.custom.inspired_by.value.image.value
+    assign size = '50 mL'
+    unless product.has_only_default_variant
+      assign size = ''
+    endunless
+
+    assign usd = 0
+    if product.metafields.custom.designer_price_usd != blank and product.price_varies == false
+      assign usd = product.metafields.custom.designer_price_usd.value | times: 100 | round
+    endif
+    assign base_currency = false
+    if cart.currency.iso_code == shop.currency
+      assign base_currency = true
+    endif
+    assign less = 0
+    assign buys = 0
+    if base_currency and usd > variant.price
+      assign less = variant.price | times: 100.0 | divided_by: usd | ceil | times: -1 | plus: 100
+      assign buys = usd | divided_by: variant.price
+    endif
+  -%}
+  {%- capture strength -%}{%- render 'fm-line', product: product, mode: 'text', text: section.settings.strength -%}{%- endcapture -%}
+  {%- capture line -%}{%- render 'fm-line', product: product, mode: 'text', text: '[line]' -%}{%- endcapture -%}
+  {%- assign strength = strength | strip -%}
+  {%- assign line = line | strip -%}
+
+  {{ 'pm-s-vs-designer.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .premium .pm-vs--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .premium .pm-vs--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="pm-vs pm-vs--{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width">
+      <h2 class="pm-h2 pm-vs__heading" id="pm-vs-{{ section.id }}">{{ product.title | escape }} vs {{ original | escape }}</h2>
+      <div class="pm-vs__table" role="table" aria-labelledby="pm-vs-{{ section.id }}">
+        <div class="pm-vs__row pm-vs__row--head" role="row">
+          <span class="pm-vs__label" role="rowheader">vs</span>
+          <div class="pm-vs__ours" role="cell">
+            {%- if product.featured_image != blank -%}
+              {{ product.featured_image | image_url: width: 520 | image_tag: loading: 'lazy', alt: product.title, widths: '260, 520', sizes: '260px' }}
+            {%- endif -%}
+            <strong>{{ product.title | escape }}</strong>
+            <span>{{ line }}{% if line != blank and size != blank %}, {% endif %}{{ size }}</span>
+          </div>
+          <div class="pm-vs__theirs{% if original_img == blank %} pm-vs__theirs--no-img{% endif %}" role="cell">
+            {%- if original_img != blank -%}
+              {{ original_img | image_url: width: 520 | image_tag: loading: 'lazy', alt: original, widths: '260, 520', sizes: '260px' }}
+            {%- endif -%}
+            <strong>{{ original | escape }}</strong>
+          </div>
+        </div>
+        {%- if less > 0 or base_currency == false and usd > 0 -%}
+          <div class="pm-vs__row pm-vs__row--price" role="row" data-vs="price"{% unless base_currency %} hidden{% endunless %}>
+            <span class="pm-vs__label" role="rowheader">Price</span>
+            <div class="pm-vs__ours" role="cell"><strong>{{ variant.price | money }}</strong><span><span data-vs="less">{{ less }}</span>% less</span></div>
+            <div class="pm-vs__theirs" role="cell"><strong>{% render 'pm-designer-price', usd_cents: usd %}</strong></div>
+          </div>
+          {%- if buys > 1 or base_currency == false -%}
+            <div class="pm-vs__row" role="row" data-vs="buys-row"{% unless base_currency %} hidden{% endunless %}>
+              <span class="pm-vs__label" role="rowheader">What {% render 'pm-designer-price', usd_cents: usd %} buys</span>
+              <div class="pm-vs__ours" role="cell"><span><span data-vs="buys">{{ buys }}</span> bottles</span></div>
+              <div class="pm-vs__theirs" role="cell">1 bottle</div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if section.settings.scent != blank -%}
+          <div class="pm-vs__row" role="row">
+            <span class="pm-vs__label" role="rowheader">Scent</span>
+            <div class="pm-vs__ours" role="cell">{{ section.settings.scent | escape }}</div>
+            <div class="pm-vs__theirs" role="cell">The original</div>
+          </div>
+        {%- endif -%}
+        {%- if strength != blank -%}
+          <div class="pm-vs__row" role="row">
+            <span class="pm-vs__label" role="rowheader">Strength</span>
+            <div class="pm-vs__ours" role="cell">{{ strength }}</div>
+            <div class="pm-vs__theirs" role="cell">Designer strength</div>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.returns != blank -%}
+          <div class="pm-vs__row" role="row">
+            <span class="pm-vs__label" role="rowheader">Returns</span>
+            <div class="pm-vs__ours" role="cell">{{ section.settings.returns | escape }}</div>
+            <div class="pm-vs__theirs" role="cell">Set by the store</div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if base_currency == false and usd > 0 -%}
+      <script>
+        (function (root) {
+          function fill() {
+            var theirs = window.pmDesignerCents ? pmDesignerCents({{ usd }}) : 0;
+            var ours = {{ variant.price }};
+            if (theirs <= ours) return;
+            var buys = Math.floor(theirs / ours);
+            root.querySelector('[data-vs="less"]').textContent = 100 - Math.ceil(ours * 100 / theirs);
+            root.querySelector('[data-vs="buys"]').textContent = buys;
+            root.querySelector('[data-vs="price"]').hidden = false;
+            root.querySelector('[data-vs="buys-row"]').hidden = buys < 2;
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+          else fill();
+        })(document.currentScript.parentElement);
+      </script>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Us vs designer",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Names, photos and prices come from the product. Empty a field below to hide its row." },
+    { "type": "text", "id": "scent", "label": "Scent", "default": "95% like the original" },
+    { "type": "text", "id": "strength", "label": "Strength", "default": "[oil] perfume oil", "info": "[oil] and [line] show the product's own values." },
+    { "type": "text", "id": "returns", "label": "Returns", "default": "Within 60 days" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 56 }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [{ "name": "Us vs designer" }]
+}
+{% endschema %}

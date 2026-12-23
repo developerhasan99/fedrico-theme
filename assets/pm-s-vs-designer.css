@@ -1,0 +1,191 @@
+/* pm-s-vs-designer.css: our scent vs the designer original (sections/pm-vs-designer.liquid), sizes from magyx.co.
+   Phones: two columns, the row label is a white pill on the seam. From 750: ours | label | theirs, max 960 centred. */
+.premium .pm-vs {
+  box-sizing: border-box;
+}
+
+.premium .pm-vs__heading {
+  margin: 0 0 18px;
+}
+
+.premium .pm-vs__table {
+  max-width: 960px;
+  margin: 0 auto;
+  overflow: clip;
+  border-radius: 14px;
+}
+
+.premium .pm-vs__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.premium .pm-vs__row[hidden] {
+  display: none;
+}
+
+.premium .pm-vs__row > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 36px 12px 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.premium .pm-vs__ours {
+  background: var(--pm-black);
+  color: var(--pm-white);
+  font-weight: 600;
+}
+
+.premium .pm-vs__theirs {
+  background: #eff1f1;
+  color: #3a3a3c;
+}
+
+.premium .pm-vs__row + .pm-vs__row .pm-vs__ours {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.premium .pm-vs__row + .pm-vs__row .pm-vs__theirs {
+  border-top: 1px solid #c7c9cb;
+}
+
+.premium .pm-vs__label {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--pm-white);
+  color: var(--pm-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.premium .pm-vs__row--head {
+  container-type: inline-size;
+}
+
+.premium .pm-vs__row--head > div {
+  justify-content: flex-start;
+  padding: 12px 12px 16px;
+}
+
+.premium .pm-vs__row--head > .pm-vs__theirs--no-img {
+  justify-content: center;
+}
+
+.premium .pm-vs__row--head img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: var(--pm-white);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.premium .pm-vs__row--head strong {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.premium .pm-vs__row--head div > span {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.premium .pm-vs__row--head .pm-vs__label {
+  top: calc(25cqi - 24px);
+  padding: 8px 11px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.premium .pm-vs__row--price > div {
+  justify-content: flex-start;
+}
+
+.premium .pm-vs__row--price strong {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.premium .pm-vs__row--price .pm-vs__theirs strong {
+  color: var(--pm-ink);
+}
+
+.premium .pm-vs__row--price .pm-vs__ours > span {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--pm-sale);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (min-width: 750px) {
+  .premium .pm-vs__row {
+    grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr);
+  }
+
+  .premium .pm-vs__label,
+  .premium .pm-vs__row--head .pm-vs__label {
+    position: static;
+    display: grid;
+    grid-area: 1 / 2;
+    align-self: stretch;
+    align-content: center;
+    justify-content: center;
+    padding: 3px 10px;
+    border-top: 1px solid var(--pm-line);
+    border-radius: 0;
+    font-size: 15px;
+    text-align: center;
+    white-space: normal;
+    transform: none;
+  }
+
+  .premium .pm-vs__row--head .pm-vs__label {
+    border-top: 0;
+    font-size: 28px;
+  }
+
+  .premium .pm-vs__ours {
+    grid-area: 1 / 1;
+  }
+
+  .premium .pm-vs__theirs {
+    grid-area: 1 / 3;
+  }
+
+  .premium .pm-vs__row > div {
+    padding: 18px 24px;
+    font-size: 17px;
+  }
+
+  .premium .pm-vs__row--head > div {
+    padding: 24px 24px 20px;
+  }
+
+  .premium .pm-vs__row--head img {
+    max-width: 260px;
+  }
+
+  .premium .pm-vs__row--head strong {
+    font-size: 18px;
+  }
+
+  .premium .pm-vs__row--price strong {
+    font-size: 48px;
+  }
+}
