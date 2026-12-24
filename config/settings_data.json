@@ -171,6 +171,16 @@
         "type": "shopify://apps/ribbon/blocks/ribbon-embed/01a23cea-d3f8-7e72-822f-5d890ab6ddd4",
         "disabled": false,
         "settings": {}
+      },
+      "6102629397121065177": {
+        "type": "shopify://apps/judge-me-email/blocks/popup/019e220f-b1fc-7988-a054-0ecf65d83ac0",
+        "disabled": false,
+        "settings": {}
+      },
+      "3989481766701913473": {
+        "type": "shopify://apps/judge-me-email/blocks/back_in_stock/019e220f-b1fc-7988-a054-0ecf65d83ac0",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
