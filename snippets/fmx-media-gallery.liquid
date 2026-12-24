@@ -15,7 +15,8 @@
   every market and language: all the product's own images in their Shopify order (1 main image, 2 scent
   notes), then custom.fm_images, then the template's own marketing images. Never the perfume ads.
   The intense-pdp template shows all the product's own images in their Shopify order (main image first),
-  then custom.fm_images, then the marketing images.
+  then custom.fm_images, then its own marketing images: metaobject intense_marketing_images, the entry for
+  the visitor's language (english, spanish, ...), falling back to "english".
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -76,6 +77,28 @@
             break
           endif
         endfor
+      endif
+    endif
+
+    # intense-pdp template only: the metaobject intense_marketing_images, one entry per language (handle =
+    # language name, e.g. english, spanish). The visitor's language picks the entry; an entry that is missing
+    # or has no images falls back to "english".
+    if template.suffix == 'intense-pdp'
+      assign intense_lang_map = 'en:english,es:spanish,sv:swedish,da:danish,de:german,fr:french,fi:finnish,no:norwegian,nb:norwegian,nl:dutch,it:italian,ko:korean' | split: ','
+      assign intense_entry = 'english'
+      assign intense_lang_key = request.locale.iso_code | split: '-' | first | append: ':'
+      for pair in intense_lang_map
+        if pair contains intense_lang_key
+          assign pair_start = pair | slice: 0, intense_lang_key.size
+          if pair_start == intense_lang_key
+            assign intense_entry = pair | remove_first: intense_lang_key
+            break
+          endif
+        endif
+      endfor
+      assign marketing_images = shop.metaobjects['intense_marketing_images'][intense_entry].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects['intense_marketing_images']['english'].images.value
       endif
     endif
   endunless
