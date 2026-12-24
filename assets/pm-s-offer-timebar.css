@@ -280,3 +280,8 @@
 .premium .pm-timebar--festive .pm-timebar__num{font-size:16px;line-height:22px;min-width:24px}
 .premium .pm-timebar--festive .pm-timebar__colon{font-size:14px;line-height:22px}
 }
+
+@media (max-width:749px){
+.premium .pm-timebar--festive .pm-timebar__offer{flex:0 0 auto;width:auto;min-width:0;gap:0}
+.premium .pm-timebar--festive .pm-timebar__ends{flex:0 0 auto}
+}
