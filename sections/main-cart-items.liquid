@@ -51,7 +51,7 @@
     <form action="{{ routes.cart_url }}" class="cart__contents critical-hidden" method="post" id="cart">
       <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
         <div class="js-contents">
-          {%- render 'pm-cart-goals' -%}
+          <div data-ribbon-bar data-ribbon-location="page"></div>
           {%- if cart != empty -%}
             <div id="subscribfy-widget-cart" data-exm-managed="1">
               {% render 'subscribfy-widget' %}
