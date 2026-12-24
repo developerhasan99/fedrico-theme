@@ -240,3 +240,20 @@
     display: none;
   }
 }
+
+/* FM urgency bar 24 Dec: high contrast, bigger offer, live countdown */
+.premium .pm-timebar--festive{background:#c8102e!important;color:#fff!important}
+.premium .pm-timebar--festive .pm-timebar__link{min-height:56px;color:#fff!important;gap:14px;flex-wrap:nowrap}
+.premium .pm-timebar--festive .pm-timebar__eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:#ffe08a!important;opacity:1}
+.premium .pm-timebar--festive .pm-timebar__rule{background:#fff;opacity:.6}
+.premium .pm-timebar--festive .pm-timebar__text{font-size:20px;line-height:24px;font-weight:800;letter-spacing:.02em;color:#fff!important}
+.premium .pm-timebar--festive .pm-timebar__ends-label{color:#fff!important;font-weight:600;opacity:1}
+.premium .pm-timebar--festive .pm-timebar__num{background:#fff!important;color:#c8102e!important;font-size:18px;line-height:22px;font-weight:800;min-width:30px}
+.premium .pm-timebar--festive .pm-timebar__lbl{color:#fff!important;opacity:.9}
+.premium .pm-timebar--festive .pm-timebar__colon{color:#fff!important}
+@media (max-width:749px){
+.premium .pm-timebar--festive .pm-timebar__link{min-height:48px;gap:8px;padding:0 8px}
+.premium .pm-timebar--festive .pm-timebar__eyebrow,.premium .pm-timebar--festive .pm-timebar__rule,.premium .pm-timebar--festive .pm-timebar__ends-label,.premium .pm-timebar--festive .pm-timebar__lbl{display:none}
+.premium .pm-timebar--festive .pm-timebar__text{font-size:16px;line-height:20px;white-space:nowrap}
+.premium .pm-timebar--festive .pm-timebar__num{font-size:15px;line-height:20px;min-width:24px;padding:1px 3px}
+}
