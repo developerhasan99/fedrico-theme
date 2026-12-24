@@ -265,3 +265,18 @@
 .premium .pm-timebar--festive .pm-timebar__num{font-size:13px;line-height:18px;min-width:20px;padding:1px 2px}
 .premium .pm-timebar--festive .pm-timebar__colon{margin:0 1px}
 }
+
+/* bigger text v3 */
+.premium .pm-timebar--festive .pm-timebar__link{min-height:68px}
+.premium .pm-timebar--festive .pm-timebar__eyebrow{font-size:17px}
+.premium .pm-timebar--festive .pm-timebar__text{font-size:28px;line-height:32px}
+.premium .pm-timebar--festive .pm-timebar__ends-label{font-size:15px}
+.premium .pm-timebar--festive .pm-timebar__num{font-size:24px;line-height:30px;min-width:40px}
+.premium .pm-timebar--festive .pm-timebar__lbl{font-size:10px;line-height:12px}
+.premium .pm-timebar--festive .pm-timebar__colon{font-size:22px;line-height:30px}
+@media (max-width:749px){
+.premium .pm-timebar--festive .pm-timebar__link{min-height:54px}
+.premium .pm-timebar--festive .pm-timebar__text{font-size:19px;line-height:24px}
+.premium .pm-timebar--festive .pm-timebar__num{font-size:16px;line-height:22px;min-width:24px}
+.premium .pm-timebar--festive .pm-timebar__colon{font-size:14px;line-height:22px}
+}
