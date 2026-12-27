@@ -317,7 +317,7 @@
     var dayEls = root.querySelectorAll('[data-pm-days]');
     if (!clock && !units.length) return;
     var configured = {{ section.settings.countdown_date | json }};
-    function nextMidnight() { var d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }
+    var nextMidnight = function(){var n=Date.now();var g={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(n)).forEach(function(x){g[x.type]=x.value});var s=(+g.hour%24)*3600+(+g.minute)*60+(+g.second);var l=43200-s;if(l<=0)l+=86400;return n+l*1000;}; // next 12:00 America/New_York, daily
     var deadline = configured ? new Date(configured).getTime() : NaN;
     if (isNaN(deadline)) { configured = null; deadline = nextMidnight(); }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -344,13 +344,7 @@
 <script>
   (function () {
   function initFlipdown() {
-    function getNextMidnightTimestamp() {
-      const nextMidnight = new Date();
-
-      nextMidnight.setHours(24, 0, 0, 0); // next day 00:00:00
-
-      return Math.floor(nextMidnight.getTime() / 1000);
-    }
+    function getNextMidnightTimestamp() { return Math.floor((function(){var n=Date.now();var g={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(n)).forEach(function(x){g[x.type]=x.value});var s=(+g.hour%24)*3600+(+g.minute)*60+(+g.second);var l=43200-s;if(l<=0)l+=86400;return n+l*1000;})() / 1000); } // next 12:00 ET
 
     function getCountdownDeadline() {
       const configuredDate = {{ section.settings.countdown_date | json }};
