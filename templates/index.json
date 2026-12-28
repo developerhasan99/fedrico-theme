@@ -53,6 +53,7 @@
         },
         "label_MXGigr": {
           "type": "label",
+          "disabled": true,
           "settings": {
             "label": "SAVE UP TO 62% WITH OUR BUNDLES",
             "link": ""
