@@ -109,10 +109,9 @@
         "payment_icon_qP37UR",
         "payment_icon_yexejk"
       ],
-      "disabled": true,
       "name": "Offer Timebar",
       "settings": {
-        "style": "festive",
+        "style": "classic",
         "color_scheme": "scheme-4",
         "primary_color": "#173e34",
         "secondary_color": "#dce9de",
