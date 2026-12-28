@@ -111,7 +111,7 @@
       ],
       "name": "Offer Timebar",
       "settings": {
-        "style": "classic",
+        "style": "minimal",
         "color_scheme": "scheme-4",
         "primary_color": "#173e34",
         "secondary_color": "#dce9de",
