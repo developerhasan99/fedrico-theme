@@ -109,6 +109,7 @@
         "payment_icon_qP37UR",
         "payment_icon_yexejk"
       ],
+      "disabled": true,
       "name": "Offer Timebar",
       "settings": {
         "style": "festive",
