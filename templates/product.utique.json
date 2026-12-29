@@ -235,31 +235,36 @@
         "v1": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-sophias-8510c985.mp4"
+            "video": "shopify://files/videos/fm-ugc-sophias-8510c985.mp4",
+            "quote": "I get so many compliments when I wear this"
           }
         },
         "v2": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-sammys-0e07fef5.mp4"
+            "video": "shopify://files/videos/fm-ugc-sammys-0e07fef5.mp4",
+            "quote": "People actually notice when I walk in"
           }
         },
         "v3": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-jordanp-f15dabfe.mp4"
+            "video": "shopify://files/videos/fm-ugc-jordanp-f15dabfe.mp4",
+            "quote": "Just got stopped on the street because of this perfume"
           }
         },
         "v4": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-meghans-b6657e90.mp4"
+            "video": "shopify://files/videos/fm-ugc-meghans-b6657e90.mp4",
+            "quote": "Smells so good that I really wanna keep it"
           }
         },
         "v5": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-maxw-9303be1a.mp4"
+            "video": "shopify://files/videos/fm-ugc-maxw-9303be1a.mp4",
+            "quote": "I genuinely love it"
           }
         },
         "v6": {
@@ -277,19 +282,23 @@
         "v8": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-jordanp-09c8de0d.mp4"
+            "video": "shopify://files/videos/fm-ugc-jordanp-09c8de0d.mp4",
+            "quote": "You can smell expensive every day without feeling guilty"
           }
         },
         "v9": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-sarahf-940dba42.mp4"
+            "video": "shopify://files/videos/fm-ugc-sarahf-940dba42.mp4",
+            "quote": "They smell just as good"
           }
         }
       },
       "block_order": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
       "settings": {
-        "heading": "Videos",
+        "heading": "People Notice Before You Say a Word",
+        "heading_accent": "And They Tell You",
+        "subline": "Walk in. Turn heads. Hear about it.",
         "show_offer_bar": true,
         "color_scheme": "scheme-1",
         "padding_top": 40,

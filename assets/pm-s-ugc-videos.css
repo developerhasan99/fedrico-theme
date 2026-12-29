@@ -5,23 +5,37 @@
   box-sizing: border-box;
 }
 
+/* Phones: heading, subline and buttons centred under each other */
 .premium .pm-ugc__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   margin: 0 0 16px;
+  text-align: center;
 }
 
 .premium .pm-ugc__heading {
-  min-width: 0;
   margin: 0;
+  text-wrap: balance;
+}
+
+.premium .pm-ugc__heading em {
+  display: block;
+  font-style: italic;
+  color: #b07742;
+}
+
+.premium .pm-ugc__subline {
+  margin: 8px 0 0;
+  font-size: var(--pm-fs-body);
+  line-height: var(--pm-lh-body);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--pm-ink);
 }
 
 .premium .pm-ugc__nav {
   display: flex;
-  flex: none;
+  justify-content: center;
   gap: 8px;
+  margin: 12px 0 0;
 }
 
 .premium .pm-ugc__btn {
@@ -96,6 +110,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Review quote on a dark fade at the bottom of the tile, under the play button */
+.premium .pm-ugc__quote {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 36px 8px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 45%, transparent);
+  color: var(--pm-white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .premium .pm-ugc__play {
@@ -189,6 +219,30 @@
 }
 
 @media (min-width: 750px) {
+  /* Heading in the middle, buttons at the right end; the two side columns stay equal */
+  .premium .pm-ugc__head {
+    display: grid;
+    grid-template-columns: minmax(148px, 1fr) auto minmax(148px, 1fr);
+    align-items: center;
+  }
+
+  .premium .pm-ugc__heading,
+  .premium .pm-ugc__subline {
+    grid-column: 2;
+  }
+
+  .premium .pm-ugc__nav {
+    grid-area: 1 / 3 / span 2;
+    justify-content: flex-end;
+    margin: 0;
+  }
+
+  .premium .pm-ugc__quote {
+    padding: 40px 12px 14px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
   .premium .pm-ugc__row {
     margin: 0;
     padding: 0 0 10px;
