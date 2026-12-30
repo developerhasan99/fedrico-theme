@@ -1,0 +1,1303 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "pm-lander-hero",
+      "blocks": {
+        "b1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/FM_Website_16.webp"
+          }
+        },
+        "b2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/FM_Website_14.webp"
+          }
+        },
+        "b3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/FM_Website_34.webp"
+          }
+        },
+        "b4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/FM_Website_32.webp"
+          }
+        },
+        "b5": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_13.webp"
+          }
+        },
+        "b6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/FM_Website_23.webp"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {
+        "rating": "4.9",
+        "eyebrow": "<strong>Federico Mahora</strong> - Mix and Match Collection",
+        "heading": "The Scents People Stop You to Ask About",
+        "intro": "<p>Scents crafted with premium ingredients from France and Switzerland. Perfected by a real perfume artist. Draw people in, spark compliments, and keep you feeling confident all day. Without the \"cheap\" dupe label.</p>",
+        "benefit_1": "Real Eau de parfum lasting for more than 12 hours",
+        "benefit_2": "Walk in confident, smell amazing, feel good.",
+        "benefit_3": "House of fragrance quality",
+        "size_line": "<strong>Eau de Parfum.</strong> <em>Size: 50 ml / 1.7 oz</em>",
+        "badge": "Buy Two, Get Three Free",
+        "guarantee": "<strong>60-day no-questions-asked</strong> money-back guarantee",
+        "builder_heading": "One-time deal"
+      }
+    },
+    "ugc": {
+      "type": "pm-ugc-videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-sophias-8510c985.mp4",
+            "quote": "I get so many compliments when I wear this"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-sammys-0e07fef5.mp4",
+            "quote": "People actually notice when I walk in"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-jordanp-f15dabfe.mp4",
+            "quote": "Just got stopped on the street because of this perfume"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-meghans-b6657e90.mp4",
+            "quote": "Smells so good that I really wanna keep it"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-maxw-9303be1a.mp4",
+            "quote": "I genuinely love it"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-laurend-e33a6a25.mp4"
+          }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-asmaae-e1533864.mp4"
+          }
+        },
+        "v8": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-jordanp-09c8de0d.mp4",
+            "quote": "You can smell expensive every day without feeling guilty"
+          }
+        },
+        "v9": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/fm-ugc-sarahf-940dba42.mp4",
+            "quote": "They smell just as good"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
+      "settings": {
+        "heading": "People Notice Before You Say a Word",
+        "heading_accent": "And They Tell You",
+        "subline": "Walk in. Turn heads. Hear about it.",
+        "show_offer_bar": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "drops": {
+      "type": "pm-lander-drops",
+      "blocks": {
+        "b7": {
+          "type": "dropdown",
+          "settings": {
+            "heading": "Federico Mahora vs your cologne and other dupes",
+            "content": "<p><strong>Your cologne:</strong> a large part of the price goes on the name, the campaign and the store. A typical eau de toilette carries 5 to 12% perfume oil.</p><p><strong>Other dupes:</strong> they smell close at first spray, then fade within a few hours.</p><p><strong>Federico Mahora:</strong> up to 24% perfume oil, sourced in France and Switzerland, with 95% scent similarity to the designer original.</p>"
+          }
+        },
+        "b8": {
+          "type": "dropdown",
+          "settings": {
+            "heading": "What does it smell like?",
+            "content": "<p>It is hard to smell through a screen, so here is where to start:</p><ul><li><strong>Warm and addictive:</strong> pink pepper, jasmine and vanilla (Coffee Noir)</li><li><strong>Smooth and luxurious:</strong> oud, sandalwood and tonka bean (Amber Rosewood)</li><li><strong>Clean and confident:</strong> grapefruit, ginger and incense (Incense Citrus)</li><li><strong>Bold and smoky:</strong> pineapple, birch and musk (Smoked Pineapple)</li></ul><p>Every scent in the builder lists its notes. If you are unsure how to choose the perfume there is <a href=\"#quiz\">our quiz</a>.</p>"
+          }
+        },
+        "b9": {
+          "type": "dropdown",
+          "settings": {
+            "heading": "When and how should I wear it?",
+            "content": "<p>Spray on clean, moisturized skin, on your pulse points: neck, wrists and inner elbows. You don’t have to worry about any hormone-messing chemicals cause we use none. Federico Mahora is pure fragrance. Let it dry instead of rubbing it in.</p>"
+          }
+        },
+        "b10": {
+          "type": "dropdown",
+          "settings": {
+            "heading": "How long does it last?",
+            "content": "<p>It depends on the line you pick:</p><ul><li><strong>PURE ROYAL:</strong> 24% perfume oil, up to 16 hours</li><li><strong>PURE:</strong> 20% perfume oil, about 10-12 hours</li><li><strong>Classic:</strong> 15% perfume oil, about 5-8 hours</li></ul><p>Skin type and how you apply it also make a difference.</p>"
+          }
+        },
+        "b11": {
+          "type": "dropdown",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>Orders ship the next business day. Try it for 60 days, risk-free: fewer than 0.5% of buyers use our money-back guarantee.</p>"
+          }
+        },
+        "b12": {
+          "type": "dropdown",
+          "settings": {
+            "heading": "Comparative advertising disclaimer",
+            "content": "<p>Please be aware that products mentioned throughout our site are a mere guide and in no circumstance should be mistaken for the actual high street, designer or Niche brand. Names and copyrights, used or unused, are properties of their respective manufacturers and/or designers. <br/><br/>These are simply inspirations, and are not ‘identical’ to any other fragrance or original.<br/><br/>Federico Mahora perfumes are not to be confused with originals and we have no affiliation with the manufacturers of these unnamed designer brands. <br/><br/>All ‘Trademarks’, used or unused, are property of their respective owners. We are not endorsed by, directly affiliated with, maintained, authorised, or sponsored by any trademark holder referenced or unreferenced herein. <br/><br/>The use of any product name is for identification and reference purposes only, and does not imply any association with the trademark holder.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ],
+      "settings": {}
+    },
+    "scents": {
+      "type": "pm-lander-scents",
+      "blocks": {
+        "f1": {
+          "type": "family",
+          "settings": {
+            "name": "Woody",
+            "text": "Cedar, sandalwood, vetiver",
+            "image": "shopify://shop_images/note_woody-notes.webp",
+            "position": 85,
+            "values": "Woody"
+          }
+        },
+        "f2": {
+          "type": "family",
+          "settings": {
+            "name": "Oriental",
+            "text": "Amber, resin, warm spice",
+            "image": "shopify://shop_images/note_amber.webp",
+            "position": 0,
+            "values": "Oriental,Musk"
+          }
+        },
+        "f3": {
+          "type": "family",
+          "settings": {
+            "name": "Floral",
+            "text": "Rose, jasmine, white petals",
+            "image": "shopify://shop_images/note_peony.webp",
+            "position": 50,
+            "values": "Floral"
+          }
+        },
+        "f4": {
+          "type": "family",
+          "settings": {
+            "name": "Fruity",
+            "text": "Peach, berries, ripe fruit",
+            "image": "shopify://shop_images/note_peach.webp",
+            "position": 90,
+            "values": "Fruity"
+          }
+        },
+        "f5": {
+          "type": "family",
+          "settings": {
+            "name": "Fresh & Citrus",
+            "text": "Citrus, green leaves, sea air",
+            "image": "shopify://shop_images/note_citrus.webp",
+            "position": 0,
+            "values": "Fresh,Citrus,Green,Aquatic/Marine"
+          }
+        },
+        "f6": {
+          "type": "family",
+          "settings": {
+            "name": "Spicy",
+            "text": "Cinnamon, pepper, tobacco",
+            "image": "shopify://shop_images/note_cinnamon.webp",
+            "position": 0,
+            "values": "Spicy,Smoky/Tobacco,Leather"
+          }
+        },
+        "f7": {
+          "type": "family",
+          "settings": {
+            "name": "Gourmand",
+            "text": "Vanilla, praline, coffee",
+            "image": "shopify://shop_images/note_vanilla.webp",
+            "position": 90,
+            "values": "Gourmand"
+          }
+        },
+        "o1": {
+          "type": "occasion",
+          "settings": {
+            "name": "Office",
+            "values": "Office/Work"
+          }
+        },
+        "o2": {
+          "type": "occasion",
+          "settings": {
+            "name": "Everyday",
+            "values": "Everyday,Casual,Travel"
+          }
+        },
+        "o3": {
+          "type": "occasion",
+          "settings": {
+            "name": "Date night",
+            "values": "Date,Evening"
+          }
+        },
+        "o4": {
+          "type": "occasion",
+          "settings": {
+            "name": "Party",
+            "values": "Party"
+          }
+        },
+        "o5": {
+          "type": "occasion",
+          "settings": {
+            "name": "Formal events",
+            "values": "Formal,Wedding"
+          }
+        },
+        "o6": {
+          "type": "occasion",
+          "settings": {
+            "name": "Beach & sport",
+            "values": "Beach,Sport/Active"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ],
+      "settings": {
+        "heading": "Everyone has a scent. Find <em>yours.</em>",
+        "collection": "bestsellers"
+      }
+    },
+    "benefits": {
+      "type": "pm-bs-benefits",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "heading": "Turn heads and boost your confidence with <em>just two sprays</em>",
+        "cta_label": "Build your bundle",
+        "cta_link": "#build",
+        "ticker_color_scheme": "scheme-3",
+        "ticker_separator": "•",
+        "ticker_speed": 30,
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "b_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Own your presence",
+            "text": "Show up sharp, put together and sure of yourself."
+          }
+        },
+        "b_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Turn heads everywhere",
+            "text": "The scent people stop you to ask about."
+          }
+        },
+        "b_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Stay fresh all day",
+            "text": "High perfume oil content, so you reapply less."
+          }
+        },
+        "b_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Skip designer markups",
+            "text": "Smell expensive every day, without the designer price."
+          }
+        },
+        "b_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_09.webp"
+          }
+        },
+        "b_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_14.webp"
+          }
+        },
+        "b_7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_12.webp"
+          }
+        },
+        "b_8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_19.webp"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5",
+        "b_6",
+        "b_7",
+        "b_8"
+      ]
+    },
+    "results": {
+      "type": "pm-lander-results",
+      "blocks": {
+        "b1": {
+          "type": "result",
+          "settings": {
+            "number": "98%",
+            "text": "say our fragrances are virtually identical to the originals they love"
+          }
+        },
+        "b2": {
+          "type": "result",
+          "settings": {
+            "number": "95%",
+            "text": "scent similarity to the designer original"
+          }
+        },
+        "b3": {
+          "type": "result",
+          "settings": {
+            "number": "<0.5%",
+            "text": "of buyers use the money-back guarantee"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Loved by customers. Backed by results.",
+        "text": "What happens after people try Federico Mahora."
+      }
+    },
+    "longevity": {
+      "type": "pm-lander-longevity",
+      "blocks": {
+        "b1": {
+          "type": "bar",
+          "settings": {
+            "name": "Designer eau de toilette",
+            "oil": "5 to 12% perfume oil",
+            "hours": "4 to 6 hrs",
+            "width": 38
+          }
+        },
+        "b2": {
+          "type": "bar",
+          "settings": {
+            "name": "Designer eau de parfum",
+            "oil": "15 to 20% perfume oil",
+            "hours": "6 to 8 hrs",
+            "width": 50
+          }
+        },
+        "b3": {
+          "type": "bar",
+          "settings": {
+            "name": "Federico Mahora PURE ROYAL",
+            "oil": "24% perfume oil",
+            "hours": "Up to 16 hrs",
+            "width": 100,
+            "ours": true
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "One spray. <em>More than twelve hours.</em>",
+        "text": "<p>PURE ROYAL, our strongest line, carries <strong>24% perfume oil</strong>. Spray it in the morning and it is still with you in the evening.</p>",
+        "label": "How long it lasts",
+        "footnote": "Typical ranges for designer fragrances. Individual products vary."
+      }
+    },
+    "formula": {
+      "type": "pm-lander-formula",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "icon": "globe",
+            "title": "Oils from France and Switzerland",
+            "text": "Sourced where fine perfumery comes from."
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "icon": "drop",
+            "title": "Up to 24% perfume oil",
+            "text": "Three strengths, so you choose how long it stays with you."
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "title": "No phthalates, no parabens",
+            "text": "Vegan-friendly and cruelty-free."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/FM_Website_32.webp",
+        "eyebrow": "The Federico Mahora formula",
+        "heading": "Built to last. Here's why.",
+        "text": "<p>A scent fades fast when there is little perfume oil in the bottle. We start with good oil and use more of it.</p>"
+      }
+    },
+    "price": {
+      "type": "pm-lander-price",
+      "blocks": {
+        "b1": {
+          "type": "cost",
+          "settings": {
+            "title": "Celebrity endorsements",
+            "note": "Left out"
+          }
+        },
+        "b2": {
+          "type": "cost",
+          "settings": {
+            "title": "Retail markups",
+            "note": "Left out"
+          }
+        },
+        "b3": {
+          "type": "cost",
+          "settings": {
+            "title": "Luxury packaging",
+            "note": "Left out"
+          }
+        },
+        "b4": {
+          "type": "cost",
+          "settings": {
+            "title": "Quality perfume oils",
+            "note": "What you pay for",
+            "included": true
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Why is it only [price] per bottle? <em>(No catch.)</em>",
+        "text": "When you buy a designer fragrance, most of the price isn't the perfume. Here is what we leave out:",
+        "closing": "<p>We cut the brand markup, not the quality. <strong>You pay for the perfume, not the marketing.</strong></p>"
+      }
+    },
+    "compare": {
+      "type": "pm-lander-compare",
+      "blocks": {
+        "b1": {
+          "type": "row",
+          "settings": {
+            "text": "Up to 24% perfume oil"
+          }
+        },
+        "b2": {
+          "type": "row",
+          "settings": {
+            "text": "Lasts more than 12 hours"
+          }
+        },
+        "b3": {
+          "type": "row",
+          "settings": {
+            "text": "Oils sourced in France and Switzerland"
+          }
+        },
+        "b4": {
+          "type": "row",
+          "settings": {
+            "text": "No phthalates, no parabens"
+          }
+        },
+        "b5": {
+          "type": "row",
+          "settings": {
+            "text": "Vegan-friendly and cruelty-free"
+          }
+        },
+        "b6": {
+          "type": "row",
+          "settings": {
+            "text": "Mix and match any scents"
+          }
+        },
+        "b7": {
+          "type": "row",
+          "settings": {
+            "text": "60-day money-back guarantee"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/FM_Website_10.webp",
+        "heading": "Why Federico Mahora?",
+        "ours": "Federico Mahora",
+        "theirs": "Your cologne and other dupes"
+      }
+    },
+    "photo_reviews": {
+      "type": "pm-bs-review-cards",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "rating_text": "Excellent 4.9",
+        "heading": "They already made the switch",
+        "subheading": "The reviews say it better than we can.",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_04.webp",
+            "headline": "Confidence Boost in a Bottle",
+            "quote": "Every time I wear Federico Mahora, I get compliments and it lasts longer",
+            "author": "Zoriana H. | 29",
+            "rating": 5,
+            "tag_1": "Compliments",
+            "tag_2": "Lasts longer"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_13.webp",
+            "headline": "Worth Every Penny",
+            "quote": "I used to spend $150+ on designer colognes. Federico Mahora smells just as good, for a fraction.",
+            "author": "Yana L. | 34",
+            "rating": 5,
+            "tag_1": "Great value",
+            "tag_2": "Designer alternative"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_08.webp",
+            "headline": "Smells Like Luxury",
+            "quote": "I wore this to a wedding, and three people asked what I was wearing. Instant win.",
+            "author": "Yedesma R. | 31",
+            "rating": 5,
+            "tag_1": "Compliments"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/FM_UGC_20.webp",
+            "headline": "My Go-To Daily Scent",
+            "quote": "Light, fresh, and lasts longer than I expected. Federico Mahora nailed it.",
+            "author": "Yana O. | 25",
+            "rating": 5,
+            "tag_1": "Everyday scent",
+            "tag_2": "Lasts longer"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "faq": {
+      "type": "pm-bs-faq",
+      "blocks": {
+        "q_same": {
+          "type": "question",
+          "settings": {
+            "question": "Do your fragrances smell the same as the designer inspiration?",
+            "answer": "<p>Our fragrances are expertly crafted to capture the essence and character of popular designer scents. While we create inspired interpretations rather than exact copies, 98% of our customers say our fragrances are virtually identical to the original brands they love. Each fragrance is carefully developed to deliver the same luxurious experience at a fraction of the cost.</p>"
+          }
+        },
+        "q_last": {
+          "type": "question",
+          "settings": {
+            "question": "How long will the scent last?",
+            "answer": "<p>It depends on the line. Classic: 15% perfume oil, about 5-8 hours. PURE: 20%, about 10-12 hours. PURE ROYAL: 24%, up to 16 hours. Longevity can vary based on skin type, application method, and individual body chemistry. For best results, apply to pulse points on clean, moisturized skin.</p>"
+          }
+        },
+        "q_mix": {
+          "type": "question",
+          "settings": {
+            "question": "Can I mix and match scents in a bundle?",
+            "answer": "<p>Yes. Pick any scents you like, in any combination, and add the same scent more than once if you want. With Buy 1 get 1 free you choose 2 bottles, with Buy 2 get 3 free you choose 5. The lowest-priced bottles are the free ones.</p>"
+          }
+        },
+        "q_return": {
+          "type": "question",
+          "settings": {
+            "question": "What if I pick a scent I don't love?",
+            "answer": "<p>We offer a 60-day money-back guarantee. If you're not completely satisfied with your fragrance, simply return it within 60 days for a full refund. You can even test the fragrance once or twice before deciding. No questions asked, no hassle.</p>"
+          }
+        },
+        "q_ship": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to process orders and ship?",
+            "answer": "<p>Orders ship the next business day.</p>"
+          }
+        },
+        "q_quality": {
+          "type": "question",
+          "settings": {
+            "question": "How can I trust the quality at this price?",
+            "answer": "<p>We cut out the middleman and brand markup, not the quality. Our fragrances are made without harsh chemicals, using high concentrations of premium fragrance oils, the same quality ingredients found in luxury brands. We're so confident in our products that we offer a 60-day money-back guarantee.</p>"
+          }
+        },
+        "q_vegan": {
+          "type": "question",
+          "settings": {
+            "question": "Are your products vegan friendly and cruelty free?",
+            "answer": "<p>We only use <strong>vegan-friendly</strong> fragrance oils, and of course they are <strong>cruelty-free</strong>. We wouldn't have it any other way.</p>"
+          }
+        },
+        "q_skin": {
+          "type": "question",
+          "settings": {
+            "question": "Are your fragrances safe for sensitive skin?",
+            "answer": "<p>Our fragrances are formulated to high safety standards, but like all fragrances, they may contain allergens. We recommend patch testing before full use, especially if you have sensitive skin. All ingredients comply with international safety regulations for cosmetic products.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_same",
+        "q_last",
+        "q_mix",
+        "q_return",
+        "q_ship",
+        "q_quality",
+        "q_vegan",
+        "q_skin"
+      ],
+      "settings": {
+        "color_scheme": "scheme-5",
+        "title": "Frequently asked questions",
+        "closing_text": "<p>More questions? <a href=\"/policies/contact-information\">Contact us</a>.</p>",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "guarantee": {
+      "type": "pm-lander-guarantee",
+      "settings": {
+        "heading": "<em>Try it risk-free</em> for 60 days",
+        "button": "Try it risk-free",
+        "text": "<p>Still not convinced? That's fine. We take the risk when you order today.</p><p>Wear it to work, on a date or around your friends. If you don't love it, return it within 60 days for a full refund, no questions asked.</p>"
+      }
+    },
+    "reviews": {
+      "type": "massive-review",
+      "blocks": {
+        "review_zAw7dR": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I really like this brand and the fragrance are amazing..\"</p>",
+            "author": "Lilian M.",
+            "date": "1 day ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_yEDVJD": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Easy process throw payment and trust worthy website\"</p>",
+            "author": "Robinson K.",
+            "date": "2 days ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_yCzQxH": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Supergood alternativ, lasting long and is the same like the more expansive perfumes. Highly recommend to test you will not be disappointed.\"</p>",
+            "author": "Maria M",
+            "date": "2 days ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_XfwcAY": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I had the opportunity to try their perfumes, they have a great price, a wide range of fragrances but above all their perfumes are persistent and long-lasting highly recommended!\"</p>",
+            "author": "Clara P.",
+            "date": "3 days ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_8jw9Px": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"High quality product for only $39.99! The perfume smells exactly like the original and it last for hours!<br/>Recommended\"</p>",
+            "author": "Adele S.",
+            "date": "2 Weeks ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_UPwGBF": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I bought one perfume inspired by mademoiselle , and it’s fantastic . It last long on the skin and the smell it’s absolutely identical.\"</p>",
+            "author": "Jenniffer W.",
+            "date": "3 Weeks ago",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_icFmQQ": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"the perfume is mega-true, beautiful scent, I fell in love with it\"</p>",
+            "author": "Tiana N.",
+            "date": "3 Weeks ago",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_RnXXg9": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I love it. I love it, one of my favourite!\"</p>",
+            "author": "Michael T.",
+            "date": "2 Weeks ago",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_aThE8h": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Best of the BEST!\"</p>",
+            "author": "Alex W.",
+            "date": "3 Weeks ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_YXwWcc": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I loooove these perfumes! Each one I received smells divinely good. Some, I would say, are better than the original.\"</p>",
+            "author": "Christine N.",
+            "date": "3 Months ago",
+            "rating": 4,
+            "show_verified_badge": false,
+            "product": ""
+          }
+        },
+        "review_nQ6MLV": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Woow this is my second order I love it\"</p>",
+            "author": "Lionel M.",
+            "date": "3 Weeks ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_y8tq9b": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Quick service, Great products\"</p>",
+            "author": "Lidis A.",
+            "date": "2 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_wbXdLy": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"It smells very good, but it doesn't last as long as it should.\"</p>",
+            "author": "Terence M.",
+            "date": "2 months ago",
+            "rating": 5,
+            "show_verified_badge": false,
+            "product": ""
+          }
+        },
+        "review_bjRzPy": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"It smells very good, I'm fascinated by it.\"</p>",
+            "author": "Castillo B.",
+            "date": "3 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_639hbA": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Very good! I am going to recommend this yo all my friend\"</p>",
+            "author": "Kamila G.",
+            "date": "3 Months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_G3HzBj": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I love your perfumes\"</p>",
+            "author": "Robinson D.",
+            "date": "4 months ago",
+            "rating": 4,
+            "show_verified_badge": false,
+            "product": ""
+          }
+        },
+        "review_KK6jhW": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"The smell was consistant while wearing it for a long while. No complains there\"</p>",
+            "author": "Michael R.",
+            "date": "4 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_HjyT3p": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Very high quality!!\"</p>",
+            "author": "Alvarez P.",
+            "date": "4 months ago",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_6Bhttk": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"These smells amazing , good price fast delivery.\"</p>",
+            "author": "Anne E.",
+            "date": "4 months ago",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_8FxpJj": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Good Order and really good Delivery service\"</p>",
+            "author": "Lucy R",
+            "date": "4 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_JRzxRP": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I am satisfied with Federico Mahora. The perfume smells very similar to the original and holds well. The packaging is neat and the bottle is beautiful. Overall, it's an excellent option if you want a quality perfume at a reasonable price.\"</p>",
+            "author": "Alina M",
+            "date": "5 months ago",
+            "rating": 5,
+            "show_verified_badge": false,
+            "product": ""
+          }
+        },
+        "review_9T4pt3": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Their products are good quality at a very affordable price.\"</p>",
+            "author": "Amanda G",
+            "date": "5 months ago",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_aietxq": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Superb fragrances, excellent products, no problem.\"</p>",
+            "author": "Alex S.",
+            "date": "6 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_YtFw34": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"The product arrived well packaged. The perfume wasn't broken, hadn't leaked and was in good condition. The perfume is perfect and didn't smell bad. I love it, high quality.\"</p>",
+            "author": "Roxanne S",
+            "date": "5 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_WnPpEf": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"From service to product, the experience was phenomenal. I will happily buy again anytime.\"</p>",
+            "author": "Benjamin M",
+            "date": "5 months ago",
+            "rating": 5,
+            "show_verified_badge": false,
+            "product": ""
+          }
+        },
+        "review_jRgbTk": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Excellent product! Super affordable alternative to brand name perfumes. The fragrance lasts a long time and you get your money's worth.\"</p>",
+            "author": "EM",
+            "date": "4 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_GbhyC3": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Oh my God, I loved it. Wow! Exactly like the original and it lasts all day!\"</p>",
+            "author": "Marianne",
+            "date": "4 months ago",
+            "rating": 4,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_C3bd9b": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"The fragrance of this product is super rich and I love how beautiful the bottle and its design are. I would really use it again.\"</p>",
+            "author": "Eliannys Y",
+            "date": "7 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_NYCPwJ": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I like it! I appreciate this fragrance. Good smell.\"</p>",
+            "author": "Metrine M",
+            "date": "7 months ago",
+            "rating": 5,
+            "show_verified_badge": false,
+            "product": ""
+          }
+        },
+        "review_EniFK9": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Excellent product, smells fantastically good. I always have people asking me about my fragrance and what I use.\"</p>",
+            "author": "Damario R",
+            "date": "7 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_r8Gi8i": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Super brand and excellent products!\"</p>",
+            "author": "Juliana B",
+            "date": "4 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_LRkiUH": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"After a small delay, I finally received my Federico Mahora perfumes and they are exactly as they should be! I can hardly believe how much they match the originals. for reference, I received\"Ylang Ylang Rose Jasmine\" and\"Aldehydes Rose Sandalwood\", these are really beautiful fragrances.\"</p>",
+            "author": "Gabriella K",
+            "date": "7 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_Vb9HW7": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"Very good brand, I love the packaging and the aroma.\"</p>",
+            "author": "Rosa B",
+            "date": "7 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_JdiNyt": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I'm a big fan of cologne, so I'm picky about clones, but Federico Mahora completely convinced me. I ordered the Sauvage clone from the homepage and immediately recognized the scent when spraying it. I now own 4 Federico Mahora perfumes in total and I love them all. I have 3 more on the way thanks to their bundle deals. If you want something that works on a small budget and offers designer performance, I can't recommend them enough.\"</p>",
+            "author": "Sean P",
+            "date": "4 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_bNVhH6": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I am very satisfied with the perfume from this brand, they have such a beautiful perfume like the original and cheaper, I will definitely buy again.\"</p>",
+            "author": "Angel",
+            "date": "8 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_PiLjha": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"This summer, I received a sample of Creed Aventus as a gift and really liked it, but I couldn't buy the original, so I looked for dupes. I found Federico Mahora and ordered\"Pineapple Smoke Vanilla\", it arrived in about a week and smells really good, as close to my original sample, very satisfied with the product, especially for the price.\"</p>",
+            "author": "Hwan H",
+            "date": "8 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        },
+        "review_AEQxcH": {
+          "type": "review",
+          "settings": {
+            "content": "<p>\"I tried their 7.5 ml samples and to my great surprise, I loved them. I placed a 2nd order, but this time I took the larger bottles. I must say I received my orders on time and they delivered the fragrances I love!\"</p>",
+            "author": "Lauri E",
+            "date": "8 months ago",
+            "rating": 5,
+            "show_verified_badge": true,
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_zAw7dR",
+        "review_yEDVJD",
+        "review_yCzQxH",
+        "review_XfwcAY",
+        "review_8jw9Px",
+        "review_UPwGBF",
+        "review_icFmQQ",
+        "review_RnXXg9",
+        "review_aThE8h",
+        "review_YXwWcc",
+        "review_nQ6MLV",
+        "review_y8tq9b",
+        "review_wbXdLy",
+        "review_bjRzPy",
+        "review_639hbA",
+        "review_G3HzBj",
+        "review_KK6jhW",
+        "review_HjyT3p",
+        "review_6Bhttk",
+        "review_8FxpJj",
+        "review_JRzxRP",
+        "review_9T4pt3",
+        "review_aietxq",
+        "review_YtFw34",
+        "review_WnPpEf",
+        "review_jRgbTk",
+        "review_GbhyC3",
+        "review_C3bd9b",
+        "review_NYCPwJ",
+        "review_EniFK9",
+        "review_r8Gi8i",
+        "review_LRkiUH",
+        "review_Vb9HW7",
+        "review_JdiNyt",
+        "review_bNVhH6",
+        "review_PiLjha",
+        "review_AEQxcH"
+      ],
+      "name": "Massive Review",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "background_color": "#ffffff",
+        "heading": "Loved by 10,000+ Customers",
+        "review_text": "4.9 · 10,000+ reviews",
+        "verified_text": "Verified buyer",
+        "initial_count": 6,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "button_text": "See more reviews",
+        "loading_text": "Loading reviews...",
+        "button_link": "",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "floating-atc": {
+      "type": "floating-atc",
+      "settings": {
+        "title": "Your bundle"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ugc",
+    "drops",
+    "scents",
+    "benefits",
+    "results",
+    "longevity",
+    "formula",
+    "price",
+    "compare",
+    "photo_reviews",
+    "faq",
+    "guarantee",
+    "reviews",
+    "floating-atc"
+  ]
+}

@@ -1,0 +1,130 @@
+{%- comment -%}
+  Bundle lander hero (template product.bundle-lander): own gallery, custom title and copy, bundle builder.
+  The product the template runs on is only the first scent in the builder; the visitor can swap it.
+{%- endcomment -%}
+{{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+{{ 'pm-lander.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'pm-pdp.js' | asset_url }}" defer="defer"></script>
+{%- assign images = section.blocks | where: 'type', 'image' -%}
+{%- capture check -%}<svg class="pm-benefits__icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M6.5 11.3l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+
+<div class="pm-pdp pm-lh">
+  <div class="product grid">
+    <div class="grid__item product__media-wrapper">
+      <div class="pm-lh__gallery" data-pm-gallery>
+        <div class="pm-lh__stage">
+          <div class="pm-lh__track" data-track tabindex="0" role="group" aria-label="{{ section.settings.heading | strip_html | escape }}">
+            {%- for block in images -%}
+              <div class="pm-lh__slide" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 1100 }}"
+                    srcset="{{ block.settings.image | image_url: width: 750 }} 750w, {{ block.settings.image | image_url: width: 1100 }} 1100w, {{ block.settings.image | image_url: width: 1500 }} 1500w"
+                    sizes="(min-width: 990px) 50vw, 100vw"
+                    alt="{{ block.settings.image.alt | escape }}"
+                    width="{{ block.settings.image.width }}"
+                    height="{{ block.settings.image.height }}"
+                    {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+          {%- if section.settings.badge != blank -%}
+            <div class="pm-gallery__offer"><span>{{ section.settings.badge }}</span></div>
+          {%- endif -%}
+        </div>
+        <div class="pm-lh__thumbs">
+          {%- for block in images -%}
+            <button type="button" class="pm-lh__thumb" data-thumb aria-label="{{ forloop.index }} / {{ images.size }}"{% if forloop.first %} aria-current="true"{% endif %}>
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 160, height: 160, crop: 'center' }}" alt="" width="80" height="80" loading="lazy">
+              {%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="product__info-wrapper grid__item">
+      <section id="ProductInfo-{{ section.id }}" class="product__info-container">
+        {%- capture count -%}{%- render 'pm-review-count' -%}{%- endcapture -%}
+        {%- assign count = count | strip -%}
+        <a class="pm-lh__rating" href="#reviews">
+          {%- render 'pm-stars', rating: section.settings.rating, size: 14 -%}
+          <span>{{ 'premium.pdp.excellent' | t }} {{ section.settings.rating }}{% if count != blank %} · {{ count }} reviews{% endif %}</span>
+        </a>
+        <p class="pm-lh__brand">{{ section.settings.eyebrow }}</p>
+        <h1 class="pm-lh__title">{{ section.settings.heading }}</h1>
+        <div class="pm-lh__intro">{{ section.settings.intro }}</div>
+        <ul class="pm-benefits">
+          {%- for i in (1..3) -%}
+            {%- assign key = 'benefit_' | append: i -%}
+            {%- if section.settings[key] != blank -%}
+              <li class="pm-benefits__item">{{ check }}<span>{{ section.settings[key] }}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.size_line != blank -%}<p class="pm-lh__size">{{ section.settings.size_line }}</p>{%- endif -%}
+
+        <div id="build" class="pm-lh__build">
+          {%- render 'quantity-breaker', force_tiers: true, open_first: true, heading: section.settings.builder_heading -%}
+        </div>
+
+        <div class="pm-trust">
+          {%- capture location -%}{% render 'ships-from-location' %}{%- endcapture -%}
+          {%- assign location = location | strip | split: ' ' | first -%}
+          <div class="pm-trust__item"><span class="pm-dot" aria-hidden="true"></span><div>{{ 'premium.pdp.ships_next_day_html' | t: location: location }}</div></div>
+          <div class="pm-trust__item">{% render 'pm-icon', icon: 'shield', size: 16, stroke: 1.5, class: 'pm-trust__icon' %}<span>{{ section.settings.guarantee }}</span></div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-pm-gallery]').forEach(function (root) {
+    var track = root.querySelector('[data-track]');
+    var thumbs = Array.from(root.querySelectorAll('[data-thumb]'));
+    thumbs.forEach(function (thumb, i) {
+      thumb.addEventListener('click', function () { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', function () {
+      var now = Math.round(track.scrollLeft / track.clientWidth);
+      thumbs.forEach(function (thumb, i) { thumb.toggleAttribute('aria-current', i === now); });
+    }, { passive: true });
+  });
+  {%- comment -%} Every "#build" button on the page scrolls to the builder, clear of the sticky header {%- endcomment -%}
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href$="#build"]');
+    var target = document.getElementById('build');
+    if (!link || !target) return;
+    e.preventDefault();
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Lander: hero",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "rating", "label": "Rating", "default": "4.9" },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Line above the title" },
+    { "type": "inline_richtext", "id": "heading", "label": "Title" },
+    { "type": "richtext", "id": "intro", "label": "Short description" },
+    { "type": "text", "id": "benefit_1", "label": "Benefit 1" },
+    { "type": "text", "id": "benefit_2", "label": "Benefit 2" },
+    { "type": "text", "id": "benefit_3", "label": "Benefit 3" },
+    { "type": "inline_richtext", "id": "size_line", "label": "Size line" },
+    { "type": "inline_richtext", "id": "badge", "label": "Badge on the photo" },
+    { "type": "text", "id": "builder_heading", "label": "Heading above the offers" },
+    { "type": "inline_richtext", "id": "guarantee", "label": "Guarantee under the button" }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Photo", "settings": [{ "type": "image_picker", "id": "image", "label": "Photo" }] }
+  ]
+}
+{% endschema %}

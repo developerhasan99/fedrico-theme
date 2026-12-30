@@ -1,0 +1,54 @@
+<div class="pm-l pm-l--dark pm-lv">
+  {%- if section.settings.image != blank -%}
+    <img
+      class="pm-lv__bg"
+      src="{{ section.settings.image | image_url: width: 1100 }}"
+      alt=""
+      width="{{ section.settings.image.width }}"
+      height="{{ section.settings.image.height }}"
+      loading="lazy">
+  {%- endif -%}
+  <div class="page-width">
+    <div class="pm-lv__inner">
+      <h2 class="pm-l__title">{{ section.settings.heading }}</h2>
+      <table class="pm-lv__table">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="pm-lv__ours">{{ section.settings.ours }}</th>
+            <th scope="col" class="pm-lv__theirs">{{ section.settings.theirs }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.text }}</th>
+              <td class="pm-lv__ours"><span class="pm-lv__mark pm-lv__mark--yes">{% render 'pm-icon', icon: 'check', size: 14, stroke: 2.5 %}<span class="visually-hidden">Yes</span></span></td>
+              <td class="pm-lv__theirs"><span class="pm-lv__mark pm-lv__mark--no">{% render 'pm-icon', icon: 'close', size: 14, stroke: 2.5 %}<span class="visually-hidden">No</span></span></td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <a href="#build" class="pm-btn pm-btn--light pm-lv__btn">{{ section.settings.button }}</a>
+      <p class="pm-lc__note">{% render 'pm-icon', icon: 'shield', size: 16, stroke: 1.5 %}<span>{{ section.settings.note }}</span></p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lander: comparison",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "ours", "label": "Our column" },
+    { "type": "text", "id": "theirs", "label": "Their column" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Build your bundle" },
+    { "type": "text", "id": "note", "label": "Line under the button", "default": "60-day money-back guarantee" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [{ "type": "text", "id": "text", "label": "Text" }] }
+  ]
+}
+{% endschema %}

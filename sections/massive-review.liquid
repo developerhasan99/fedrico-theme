@@ -8,7 +8,7 @@
 
   # Redesigned product pages: the typed 10,000+ becomes the live Judge.me total
   assign pm_suffix = template.suffix | default: '' | prepend: '|' | append: '|'
-  if template.name == 'product' and '|quantity-breakers|quantity-breakers-always|utique|' contains pm_suffix
+  if template.name == 'product' and '|quantity-breakers|quantity-breakers-always|utique|bundle-lander|' contains pm_suffix
     capture pm_count
       render 'pm-review-count'
     endcapture

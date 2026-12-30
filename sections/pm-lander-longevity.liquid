@@ -1,0 +1,43 @@
+<div class="pm-l pm-l--shaded pm-ll">
+  <div class="pm-l__narrow">
+    <h2 class="pm-l__title">{{ section.settings.heading }}</h2>
+    <div class="pm-l__sub">{{ section.settings.text }}</div>
+    <div class="pm-ll__card">
+      <p class="pm-ll__label">{{ section.settings.label }}</p>
+      {%- for block in section.blocks -%}
+        <div class="pm-ll__row{% if block.settings.ours %} is-ours{% endif %}" {{ block.shopify_attributes }}>
+          <div class="pm-ll__meta">
+            <span><strong>{{ block.settings.name }}</strong><small>{{ block.settings.oil }}</small></span>
+            <span class="pm-ll__hours">{{ block.settings.hours }}</span>
+          </div>
+          <div class="pm-ll__bar"><span style="width: {{ block.settings.width }}%"></span></div>
+        </div>
+      {%- endfor -%}
+      {%- if section.settings.footnote != blank -%}<p class="pm-ll__foot">{{ section.settings.footnote }}</p>{%- endif -%}
+    </div>
+    <a href="#build" class="pm-btn pm-btn--primary pm-ll__btn">{{ section.settings.button }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lander: longevity",
+  "tag": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "label", "label": "Chart title" },
+    { "type": "text", "id": "footnote", "label": "Note under the chart" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Build your bundle" }
+  ],
+  "blocks": [
+    { "type": "bar", "name": "Bar", "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "oil", "label": "Oil" },
+      { "type": "text", "id": "hours", "label": "Hours" },
+      { "type": "range", "id": "width", "min": 5, "max": 100, "step": 1, "unit": "%", "label": "Bar length", "default": 50 },
+      { "type": "checkbox", "id": "ours", "label": "Our bar", "default": false }
+    ] }
+  ]
+}
+{% endschema %}

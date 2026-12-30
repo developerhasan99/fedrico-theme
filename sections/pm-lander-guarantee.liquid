@@ -1,0 +1,20 @@
+<div class="pm-l pm-l--shaded pm-lg">
+  <div class="pm-l__narrow">
+    <span class="pm-lg__icon">{% render 'pm-icon', icon: 'shield', size: 30, stroke: 1.5 %}</span>
+    <h2 class="pm-l__title">{{ section.settings.heading }}</h2>
+    <div class="pm-l__sub">{{ section.settings.text }}</div>
+    <a href="#build" class="pm-btn pm-btn--primary pm-ll__btn">{{ section.settings.button }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lander: guarantee",
+  "tag": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Try it risk-free" }
+  ]
+}
+{% endschema %}

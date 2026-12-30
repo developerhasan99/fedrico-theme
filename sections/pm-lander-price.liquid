@@ -1,0 +1,37 @@
+{%- comment -%} [price] = per bottle in the best tier of the builder (Buy 2 get 3 free: pay 2 of 5) {%- endcomment -%}
+{%- assign bottle = product.selected_or_first_available_variant.price | times: 2 | divided_by: 5.0 | round | money -%}
+<div class="pm-l pm-l--dark pm-lp">
+  <div class="pm-l__narrow">
+    <h2 class="pm-l__title">{{ section.settings.heading | replace: '[price]', bottle }}</h2>
+    <p class="pm-l__sub">{{ section.settings.text }}</p>
+    <ul class="pm-lp__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="{% if block.settings.included %}is-in{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.included -%}{% render 'pm-icon', icon: 'check', size: 18, stroke: 2 %}{%- else -%}{% render 'pm-icon', icon: 'close', size: 18, stroke: 2 %}{%- endif -%}
+          <strong>{{ block.settings.title }}</strong>
+          <span>{{ block.settings.note }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="pm-lp__closing">{{ section.settings.closing }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lander: why this price",
+  "tag": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "[price] = price per bottle in Buy 2 get 3 free" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "richtext", "id": "closing", "label": "Closing text" }
+  ],
+  "blocks": [
+    { "type": "cost", "name": "Cost", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "note", "label": "Right side" },
+      { "type": "checkbox", "id": "included", "label": "You pay for this", "default": false }
+    ] }
+  ]
+}
+{% endschema %}

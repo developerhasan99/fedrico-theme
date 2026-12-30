@@ -1,0 +1,53 @@
+<div class="pm-l pm-lf">
+  <div class="page-width">
+    <div class="pm-lf__card">
+      {%- if section.settings.image != blank -%}
+        <img
+          class="pm-lf__img"
+          src="{{ section.settings.image | image_url: width: 1100 }}"
+          srcset="{{ section.settings.image | image_url: width: 750 }} 750w, {{ section.settings.image | image_url: width: 1100 }} 1100w"
+          sizes="(min-width: 990px) 50vw, 100vw"
+          alt="{{ section.settings.image.alt | escape }}"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          loading="lazy">
+      {%- endif -%}
+      <div class="pm-lf__body">
+        <p class="pm-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="pm-l__title">{{ section.settings.heading }}</h2>
+        <div class="pm-l__sub">{{ section.settings.text }}</div>
+        <ul class="pm-lf__list" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <span class="pm-lf__icon">{% render 'pm-icon', icon: block.settings.icon, size: 20, stroke: 1.5 %}</span>
+              <div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lander: formula",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "drop", "options": [
+        { "value": "drop", "label": "Drop" }, { "value": "clock", "label": "Clock" }, { "value": "leaf", "label": "Leaf" },
+        { "value": "globe", "label": "Globe" }, { "value": "shield", "label": "Shield" }, { "value": "sparkle", "label": "Sparkle" }
+      ] },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] }
+  ]
+}
+{% endschema %}

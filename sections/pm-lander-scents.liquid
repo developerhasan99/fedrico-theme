@@ -1,0 +1,200 @@
+{%- comment -%}
+  Scent finder: pick an occasion and / or a scent family, see the perfumes that fit.
+  Family = custom.fragrance_family, occasion = custom.occasion. A block groups one or more of those values.
+  Lists the same products as the bundle builder (first 50 of the collection), so every scent shown can be added.
+{%- endcomment -%}
+{%- liquid
+  assign families = section.blocks | where: 'type', 'family'
+  assign occasions = section.blocks | where: 'type', 'occasion'
+  assign pairs = ''
+  assign titles = '|'
+-%}
+{%- capture items -%}
+  {%- for scent in section.settings.collection.products -%}
+    {%- liquid
+      assign title_key = scent.title | prepend: '|' | append: '|'
+      if scent.available == false or titles contains title_key
+        continue
+      endif
+      assign family_value = scent.metafields.custom.fragrance_family.value | downcase | prepend: ',' | append: ','
+      assign occasion_value = scent.metafields.custom.occasion.value | downcase | prepend: ',' | append: ','
+      assign f = ''
+      assign o = ''
+      for block in families
+        assign values = block.settings.values | downcase | prepend: ',' | append: ','
+        if values contains family_value
+          assign f = forloop.index0
+          assign family_name = block.settings.name
+        endif
+      endfor
+      for block in occasions
+        assign values = block.settings.values | downcase | prepend: ',' | append: ','
+        if values contains occasion_value
+          assign o = forloop.index0
+          assign occasion_name = block.settings.name
+        endif
+      endfor
+      if f == '' or o == ''
+        continue
+      endif
+      assign titles = titles | append: scent.title | append: '|'
+      assign pairs = pairs | append: '<' | append: f | append: '-' | append: o | append: '>'
+    -%}
+    <li class="pm-ls__item" data-f="{{ f }}" data-o="{{ o }}" x-data="{ get p() { return $store.qb.availableProducts.find((x) => x.id === {{ scent.id }}) }, get n() { return $store.qb.selectedProducts.filter((x) => x.id === {{ scent.id }}).length } }">
+      {%- if scent.featured_image != blank -%}
+        <img src="{{ scent.featured_image | image_url: width: 176 }}" alt="" width="88" height="88" loading="lazy">
+      {%- endif -%}
+      <div class="pm-ls__info">
+        <strong>{{ scent.title }}</strong>
+        {%- if scent.metafields.custom.inspiration != blank -%}
+          <span>{{ 'premium.card.inspired_by' | t: name: scent.metafields.custom.inspiration }}</span>
+        {%- endif -%}
+        <span class="pm-ls__fit">{{ family_name }} · {{ occasion_name }}</span>
+      </div>
+      <button
+        type="button"
+        class="pm-ls__add"
+        aria-label="{{ section.settings.add_label | escape }}: {{ scent.title | escape }}"
+        :aria-pressed="n > 0 ? 'true' : 'false'"
+        :disabled="n === 0 && (!p || !$store.qb.pickAvailable(p) || $store.qb.isComplete)"
+        @click="$store.qb.pickingFirst = false; n > 0 ? $store.qb.unpickProduct(p) : $store.qb.pickProduct(p)"
+        x-text="n > 0 ? {{ section.settings.added_label | json | escape }} : ($store.qb.isComplete ? {{ section.settings.full_label | json | escape }} : {{ section.settings.add_label | json | escape }})">{{ section.settings.add_label }}</button>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div id="quiz" class="pm-l pm-ls" data-pm-scents>
+  <div class="page-width">
+    <div class="pm-ls__head">
+      <h2 class="pm-l__title">{{ section.settings.heading }}</h2>
+      <a href="#build" class="pm-btn pm-btn--primary pm-ls__cta">{{ section.settings.button }}</a>
+    </div>
+
+    <p class="pm-ls__label" id="pm-ls-occasion">{{ section.settings.occasion_label }}</p>
+    <div class="pm-ls__tabs" role="group" aria-labelledby="pm-ls-occasion">
+      <button type="button" class="pm-ls__tab" data-occasion="" aria-pressed="true">{{ section.settings.any_label }}</button>
+      {%- for block in occasions -%}
+        <button type="button" class="pm-ls__tab" data-occasion="{{ forloop.index0 }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.name }}</button>
+      {%- endfor -%}
+    </div>
+
+    <p class="pm-ls__label" id="pm-ls-family">{{ section.settings.family_label }}</p>
+    <div class="pm-ls__families" role="group" aria-labelledby="pm-ls-family">
+      {%- for block in families -%}
+        {%- liquid
+          assign f = forloop.index0
+          assign best = ''
+          assign best_count = 0
+          assign second = ''
+          assign second_count = 0
+          for occasion in occasions
+            assign pair = '<' | append: f | append: '-' | append: forloop.index0 | append: '>'
+            assign with_pair = pairs | replace: pair, '' | size
+            assign count = pairs.size | minus: with_pair | divided_by: pair.size
+            if count > best_count
+              assign second = best
+              assign second_count = best_count
+              assign best = occasion.settings.name
+              assign best_count = count
+            elsif count > second_count
+              assign second = occasion.settings.name
+              assign second_count = count
+            endif
+          endfor
+        -%}
+        <button type="button" class="pm-ls__family" data-family="{{ f }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 900 }}" alt="" width="900" height="509" loading="lazy" style="object-position: {{ block.settings.position }}% 50%">
+          {%- endif -%}
+          <span class="pm-ls__family-text">
+            <strong>{{ block.settings.name }}</strong>
+            <span>{{ block.settings.text }}</span>
+            {%- if best != blank -%}<span class="pm-ls__best">{{ best }}{% if second != blank %}, {{ second }}{% endif %}</span>{%- endif -%}
+          </span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <p class="pm-ls__result" data-result aria-live="polite"></p>
+    <ul class="pm-ls__list">{{ items }}</ul>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-pm-scents]').forEach(function (root) {
+    var occasions = Array.from(root.querySelectorAll('[data-occasion]'));
+    var families = Array.from(root.querySelectorAll('[data-family]'));
+    var items = Array.from(root.querySelectorAll('[data-f]'));
+    var occasion = '';
+    var family = '0';
+    function show() {
+      var count = 0;
+      items.forEach(function (item) {
+        item.hidden = (occasion && item.dataset.o !== occasion) || (family && item.dataset.f !== family) ? true : false;
+        if (!item.hidden) count += 1;
+      });
+      occasions.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.occasion === occasion); });
+      families.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.family === family);
+        b.disabled = !items.some(function (i) { return i.dataset.f === b.dataset.family && (!occasion || i.dataset.o === occasion); });
+      });
+      var names = [];
+      if (occasion) names.push(occasions.find(function (b) { return b.dataset.occasion === occasion; }).textContent);
+      if (family) names.push(families[Number(family)].querySelector('strong').textContent);
+      root.querySelector('[data-result]').textContent = names.join(' + ') + ': ' + count + (count === 1 ? ' perfume' : ' perfumes');
+    }
+    occasions.forEach(function (b) {
+      b.addEventListener('click', function () {
+        occasion = b.dataset.occasion;
+        family = occasion ? '' : '0';
+        show();
+      });
+    });
+    families.forEach(function (b) {
+      b.addEventListener('click', function () {
+        family = occasion && family === b.dataset.family ? '' : b.dataset.family;
+        show();
+      });
+    });
+    show();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Lander: scent finder",
+  "tag": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Build your bundle" },
+    { "type": "collection", "id": "collection", "label": "Scents from", "info": "Use the same collection as the bundle builder (Bestsellers)." },
+    { "type": "text", "id": "occasion_label", "label": "Occasion label", "default": "Where will you wear it?" },
+    { "type": "text", "id": "any_label", "label": "All occasions button", "default": "Any occasion" },
+    { "type": "text", "id": "family_label", "label": "Family label", "default": "Pick a scent family" },
+    { "type": "text", "id": "add_label", "label": "Add button", "default": "Add" },
+    { "type": "text", "id": "added_label", "label": "Add button when added", "default": "Added" },
+    { "type": "text", "id": "full_label", "label": "Add button when the bundle is full", "default": "Bundle full" }
+  ],
+  "blocks": [
+    {
+      "type": "family",
+      "name": "Scent family",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "text", "label": "Smells of" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "range", "id": "position", "min": 0, "max": 100, "step": 5, "unit": "%", "label": "Photo position, left to right", "default": 50 },
+        { "type": "text", "id": "values", "label": "Product families", "info": "Values of the product field Fragrance family, separated by commas without spaces." }
+      ]
+    },
+    {
+      "type": "occasion",
+      "name": "Occasion",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "values", "label": "Product occasions", "info": "Values of the product field Occasion, separated by commas without spaces." }
+      ]
+    }
+  ]
+}
+{% endschema %}

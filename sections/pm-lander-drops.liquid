@@ -1,0 +1,25 @@
+<div class="pm-l">
+  <div class="pm-l__narrow pm-pdp">
+    <div class="pm-accordion">
+      {%- for block in section.blocks -%}
+        <details class="pm-accordion__item" {{ block.shopify_attributes }}>
+          <summary><h2 class="pm-accordion__title">{{ block.settings.heading }}</h2></summary>
+          <div class="pm-accordion__content rte">{{ block.settings.content }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lander: drop-downs",
+  "tag": "section",
+  "blocks": [
+    { "type": "dropdown", "name": "Drop-down", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "richtext", "id": "content", "label": "Text" }
+    ] }
+  ]
+}
+{% endschema %}

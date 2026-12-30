@@ -32,7 +32,7 @@
         class="pm-float__thumb"
         loading="lazy">
       <div class="pm-float__text">
-        <p class="pm-float__title">{{ product.title }}</p>
+        <p class="pm-float__title">{{ section.settings.title | default: product.title }}</p>
         <p class="pm-float__price current-price">{{ selected_variant.price | money }}</p>
       </div>
     </div>
@@ -107,7 +107,9 @@
   {
     "name": "Floating ATC",
     "tag": "section",
-    "settings": [],
+    "settings": [
+      { "type": "text", "id": "title", "label": "Title", "info": "Empty = product title" }
+    ],
     "presets": [
       {
         "name": "Floating ATC"

@@ -133,7 +133,7 @@
   -%}
   {%- if qb_tiers_on -%}
   <div class="pm-bundle-head">
-    <span class="pm-eyebrow pm-bundle-head__label">{{ 'premium.pdp.bundle_heading' | t }}</span>
+    <span class="pm-eyebrow pm-bundle-head__label">{% if heading != blank %}{{ heading }}{% else %}{{ 'premium.pdp.bundle_heading' | t }}{% endif %}</span>
     <p class="pm-bundle-head__sub">{{ 'premium.pdp.bundle_subheading' | t }}</p>
   </div>
 
@@ -190,7 +190,7 @@
 
         {% comment %} Expanded body: bundle slots (1 pre-selected + the rest chosen by the customer); single bottle has no panel {% endcomment %}
         <div
-          x-show="$store.qb.selectedTierKey === tier.key && tier.total > 1"
+          x-show="$store.qb.selectedTierKey === tier.key && (tier.total > 1 || $store.qb.openFirst)"
           x-cloak
           class="pm-slots">
           <template x-for="(slot, i) in $store.qb.slotList(tier)" :key="i">
@@ -199,8 +199,8 @@
               <button
                 type="button"
                 class="pm-slot__card"
-                :disabled="slot.preselected"
-                @click="$store.qb.openModal()">
+                :disabled="slot.preselected && !$store.qb.openFirst"
+                @click="$store.qb.openModal(slot.preselected)">
                 <template x-if="slot.product">
                   <img
                     :src="slot.product.image"
@@ -227,7 +227,7 @@
                 </span>
 
                 <span class="pm-slot__free" x-show="slot.free">Free</span>
-                <span class="pm-slot__chevron" x-show="!slot.preselected">{% render 'pm-icon', icon: 'chevron-down', size: 14, stroke: 1.5 %}</span>
+                <span class="pm-slot__chevron" x-show="!slot.preselected || $store.qb.openFirst">{% render 'pm-icon', icon: 'chevron-down', size: 14, stroke: 1.5 %}</span>
               </button>
             </div>
           </template>
@@ -365,8 +365,9 @@
 
       <div class="pm-modal__head">
         <h2 class="pm-h3 pm-modal__title" id="pm-modal-title-{{ section.id }}">
-          <span x-show="$store.qb.remaining === 0">{{ 'premium.pdp.selection_complete' | t }}</span>
-          <span x-show="$store.qb.remaining > 0" x-text="$store.qb.chooseMoreText()"></span>
+          <span x-show="$store.qb.pickingFirst" x-text="$store.qb.labels.chooseScent"></span>
+          <span x-show="!$store.qb.pickingFirst && $store.qb.remaining === 0">{{ 'premium.pdp.selection_complete' | t }}</span>
+          <span x-show="!$store.qb.pickingFirst && $store.qb.remaining > 0" x-text="$store.qb.chooseMoreText()"></span>
         </h2>
         <p class="pm-modal__sub">
           <span x-text="$store.qb.scentsInBundleText($store.qb.selectedTier)"></span>
@@ -589,6 +590,9 @@
       selectedTierKey: {% if qb_tiers_on %}'t3'{% else %}'t1'{% endif %},
 
       showModal: false,
+      {% comment %} open_first: true (bundle lander) lets the visitor swap the first scent as well {% endcomment %}
+      openFirst: {{ open_first | default: false | json }},
+      pickingFirst: false,
       activeCategory: 'All',
       searchText: '',
       selectedProducts: [],
@@ -765,14 +769,19 @@
         return out;
       },
 
-      openModal: function () { this.showModal = true; },
+      openModal: function (first) {
+        this.pickingFirst = !!first;
+        this.showModal = true;
+      },
 
       countOf: function (id) {
+        if (this.pickingFirst) return 0;
         return this.selectedProducts.filter(function (p) { return p.id === id; }).length;
       },
 
       {% comment %} Adds one bottle of this fragrance (repeats allowed); closes the modal when the bundle is full {% endcomment %}
       pickProduct: function (product) {
+        if (this.pickingFirst) return this.setFirst(product);
         if (this.selectedProducts.length >= this.bundleLength) return;
         if (!this.pickAvailable(product)) return;
 
@@ -782,6 +791,19 @@
         this.selectedProducts.push(picked);
 
         if (this.selectedProducts.length >= this.bundleLength) this.showModal = false;
+      },
+
+      {% comment %} Lander only: the picked scent becomes slot 0, the bottle the form submits as items[0] {% endcomment %}
+      setFirst: function (product) {
+        if (!this.pickAvailable(product)) return;
+        var variants = {};
+        Object.keys(product.variants).forEach(function (key) {
+          variants[key] = Object.assign({ label: product.variants[key].title }, product.variants[key]);
+        });
+        this.mainProduct = product;
+        this.variants = variants;
+        this.selectSize(this.selectedSize);
+        this.showModal = false;
       },
 
       {% comment %} Removes the last bottle of this fragrance {% endcomment %}

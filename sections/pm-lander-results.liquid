@@ -1,0 +1,31 @@
+<div class="pm-l pm-lr">
+  <div class="pm-l__narrow">
+    <h2 class="pm-l__title">{{ section.settings.heading }}</h2>
+    <p class="pm-l__sub">{{ section.settings.text }}</p>
+    <dl class="pm-lr__list">
+      {%- for block in section.blocks -%}
+        <div class="pm-lr__row" {{ block.shopify_attributes }}>
+          <dt>{{ block.settings.number }}</dt>
+          <dd>{{ block.settings.text }}</dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Lander: results",
+  "tag": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    { "type": "result", "name": "Result", "settings": [
+      { "type": "text", "id": "number", "label": "Number" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] }
+  ]
+}
+{% endschema %}
