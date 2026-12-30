@@ -109,6 +109,7 @@
   </div>
 
   <div class="pm-card__body">
+    {%- render 'pm-card-rating', product: product -%}
     <h3 class="pm-card__title">{{ product.title | escape }}</h3>
     <span class="pm-card__rule" aria-hidden="true"></span>
     {%- if pm_show_insp -%}

@@ -600,3 +600,50 @@
     margin-top: 16px;
   }
 }
+
+/* 11. Judge.me stars above the title (snippets/pm-card-rating.liquid; port of the tryscent.eu
+       mgx-card-rating): five stars filled to the rating in gold on line, then the muted "(count)".
+       Scoped to --product so the megamenu card's own .pm-card__rating (pm-stars) is untouched. */
+.premium .pm-card--product .pm-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--pm-muted);
+}
+
+.premium .pm-card--product .pm-card__stars {
+  --pm-rating-pct: 0%;
+  display: inline-block;
+  font-family: Times, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.premium .pm-card--product .pm-card__stars::before {
+  content: "\2605\2605\2605\2605\2605";
+  background: linear-gradient(90deg, var(--pm-gold) var(--pm-rating-pct), var(--pm-line) var(--pm-rating-pct));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .premium .pm-card--product .pm-card__stars::before {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (min-width: 990px) {
+  .premium .pm-card--product .pm-card__rating {
+    font-size: 12px;
+  }
+
+  .premium .pm-card--product .pm-card__stars {
+    font-size: 14px;
+  }
+}
