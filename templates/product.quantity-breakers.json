@@ -1075,7 +1075,6 @@
         "review_PiLjha",
         "review_AEQxcH"
       ],
-      "disabled": true,
       "name": "Massive Review",
       "settings": {
         "color_scheme": "scheme-1",
@@ -1151,6 +1150,12 @@
         "padding_bottom": 80
       }
     },
+    "1755117642437d279b": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
     "you_may_like_qhFiPV": {
       "type": "you-may-like",
       "name": "You May Like",
@@ -1220,27 +1225,6 @@
         "ships_from_icon": "truck",
         "padding_top": 80,
         "padding_bottom": 80
-      }
-    },
-    "1755117642437d279b": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_all_reviews_page_yCyNi4": {
-          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "max_width": 1200,
-            "review_source": "all",
-            "show_all_reviews_in_same_tab": false,
-            "show_first": "product",
-            "empty_state": "empty_widget"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_all_reviews_page_yCyNi4"
-      ],
-      "settings": {
-        "include_margins": true
       }
     },
     "floating-atc": {
