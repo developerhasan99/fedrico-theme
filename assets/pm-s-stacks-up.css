@@ -1,6 +1,6 @@
 /* pm-s-stacks-up.css (WP-C2): monochrome comparison table.
    375: full width, rows 48px, 13px text. 1440: max 860 centred, rows 56px, 14px text.
-   Hairline rows, "Ours" header cell ink with white eyebrow text, checks = pm-icon check in ink, crosses muted,
+   Hairline rows, "Ours" header cell ink with white eyebrow text, checks = pm-icon check in green, crosses red,
    CTA = pm-btn--primary 48px radius 4. */
 .premium .pm-compare {
   box-sizing: border-box;
@@ -64,11 +64,11 @@
 }
 
 .premium .pm-compare__cell--yes {
-  color: var(--pm-ink);
+  color: var(--pm-good);
 }
 
 .premium .pm-compare__cell--no {
-  color: var(--pm-muted);
+  color: var(--pm-sale);
 }
 
 .premium .pm-compare__cell--ours {

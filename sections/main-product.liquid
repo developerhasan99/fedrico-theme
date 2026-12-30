@@ -87,6 +87,33 @@
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper{% unless pm_editorial %} pb-6{% endunless %}">
         {% render 'product-media-gallery', variant_images: variant_images %}
+        {%- if pm_editorial and product.metafields.custom.inspiration != blank -%}
+          {%- assign pm_insp_blocks = section.blocks | where: 'type', 'inspired_by' -%}
+          {%- for block in pm_insp_blocks limit: 1 -%}
+            {%- liquid
+              assign pm_designer_img = product.metafields.custom.inspired_by.value.image.value
+              assign pm_insp_usd = 0
+              if product.metafields.custom.designer_price_usd != blank
+                assign pm_insp_usd = product.metafields.custom.designer_price_usd.value | times: 100 | round
+              endif
+            -%}
+            {%- capture pm_inspiration_name -%}{{ product.metafields.custom.inspiration }}{%- endcapture -%}
+            <div class="pm-inspired" {{ block.shopify_attributes }}>
+              {%- if pm_designer_img != blank -%}
+                {{ pm_designer_img | image_url: width: 160 | image_tag: width: 80, height: 80, loading: 'eager', alt: pm_inspiration_name, class: 'pm-inspired__img' }}
+              {%- endif -%}
+              <span class="pm-inspired__text">
+                <span class="pm-inspired__name">{{ 'premium.card.inspired_by' | t: name: pm_inspiration_name }}</span>
+                {%- if pm_insp_usd > 0 -%}
+                  <span class="pm-inspired__designer">
+                    <span>{{ 'premium.designer.label' | t }}</span>
+                    {% render 'pm-designer-price', usd_cents: pm_insp_usd, strike: true %}
+                  </span>
+                {%- endif -%}
+              </span>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
       </div>
       <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <section
@@ -99,43 +126,9 @@
               {%- when '@app' -%}
                 {% render block %}
               {% when 'inspired_by' %}
-                  {% if product.metafields.custom.inspiration != blank %}
-                    {%- if pm_editorial -%}
-                      {%- capture pm_inspiration_name -%}{{ product.metafields.custom.inspiration }}{%- endcapture -%}
-                      {%- assign pm_designer_img = product.metafields.custom.inspired_by.value.image.value -%}
-                      {%- liquid
-                        assign pm_insp_usd = 0
-                        if product.metafields.custom.designer_price_usd != blank
-                          assign pm_insp_usd = product.metafields.custom.designer_price_usd.value | times: 100 | round
-                        endif
-                      -%}
-                      {%- capture pm_insp_designer -%}
-                        {%- if pm_insp_usd > 0 -%}
-                          <span class="pm-inspired__designer">
-                            <span class="pm-inspired__designer-label">{{ 'premium.designer.label' | t }}</span>
-                            {%- render 'pm-designer-price', usd_cents: pm_insp_usd, strike: true -%}
-                          </span>
-                        {%- endif -%}
-                      {%- endcapture -%}
-                      {%- if pm_designer_img != blank -%}
-                        {%- comment -%} Designer bottle (custom.inspired_by -> inspiration metaobject) next to the name {%- endcomment -%}
-                        <div class="pm-inspired" {{ block.shopify_attributes }}>
-                          <span class="pm-inspired__media">
-                            {{ pm_designer_img | image_url: width: 160 | image_tag: width: 80, height: 80, loading: 'eager', alt: pm_inspiration_name, class: 'pm-inspired__img' }}
-                          </span>
-                          <span class="pm-inspired__text">
-                            <span class="pm-inspired__label">{{ 'bundle.inspired_by' | t }}</span>
-                            <span class="pm-inspired__name">{{ pm_inspiration_name }}</span>
-                            {{- pm_insp_designer -}}
-                          </span>
-                        </div>
-                      {%- else -%}
-                        <p class="pm-subtitle" {{ block.shopify_attributes }}>{{ 'premium.card.inspired_by' | t: name: pm_inspiration_name }}</p>
-                        {%- if pm_insp_usd > 0 -%}<p class="pm-inspired__solo">{{ pm_insp_designer }}</p>{%- endif -%}
-                      {%- endif -%}
-                    {%- else -%}
-                      <p class="text-base tracking-normal leading-snug my-0 line-clamp-1 text-gray-500">Inspired by {{ product.metafields.custom.inspiration }}</p>
-                    {%- endif -%}
+                  {%- comment -%} Editorial layout prints this block under the gallery, see above {%- endcomment -%}
+                  {% if product.metafields.custom.inspiration != blank and pm_editorial == false %}
+                    <p class="text-base tracking-normal leading-snug my-0 line-clamp-1 text-gray-500">Inspired by {{ product.metafields.custom.inspiration }}</p>
                   {% endif %}
               {% when 'scent_intensity' %}
                 {% if product.metafields.custom.scent_intensity != blank %}
@@ -288,8 +281,8 @@
               {%- when 'selling_points' -%}
                 {%- if pm_editorial -%}
                   {%- comment -%}
-                    Claim lines from the block settings (same three lines as magyx.co), then the short description
-                    from the product field custom.short_description. The product's selling_points field is not used here.
+                    Claim lines from the block settings (same three lines as magyx.co). The short description
+                    follows in snippets/scent-profiling.liquid. The product's selling_points field is not used here.
                   {%- endcomment -%}
                   {%- capture pm_check -%}<svg class="pm-benefits__icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M6.6 11.4l2.9 2.9 5.9-5.9" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
                   <div {{ block.shopify_attributes }}>
@@ -303,10 +296,6 @@
                         {%- endif -%}
                       {%- endfor -%}
                     </ul>
-                    {%- assign pm_sdesc = product.metafields.custom.short_description.value | strip -%}
-                    {%- if pm_sdesc != blank -%}
-                      <p class="pm-sdesc">{{ pm_sdesc | escape | newline_to_br }}</p>
-                    {%- endif -%}
                   </div>
                 {%- else -%}
                   <ul class="list-none p-0">
@@ -323,12 +312,17 @@
                 {%- assign pm_ship_location = pm_ship_location | strip | split: ' ' | first -%}
                 <div class="pm-trust" {{ block.shopify_attributes }}>
                   {%- if block.settings.show_shipping -%}
-                    <div class="pm-trust__item"><span class="pm-dot" aria-hidden="true"></span><div>{{ 'premium.pdp.ships_next_day_html' | t: location: pm_ship_location }}{%- render 'fm-buybox-extras', product: product, part: 'eta' -%}</div></div>
+                    <div class="pm-trust__item"><span class="pm-dot" aria-hidden="true"></span><div>{{ 'premium.pdp.ships_next_day_html' | t: location: pm_ship_location }}</div></div>
+                    {%- capture pm_eta -%}{%- render 'fm-buybox-extras', product: product, part: 'eta' -%}{%- endcapture -%}
+                    {%- if pm_eta contains 'fm-ship-eta' -%}
+                      <div class="pm-trust__item">{% render 'pm-icon', icon: 'truck', size: 16, stroke: 1.5, class: 'pm-trust__icon' %}<div>{{ pm_eta }}</div></div>
+                    {%- endif -%}
                   {%- endif -%}
                   {%- if block.settings.guarantee_text != blank -%}
                     <div class="pm-trust__item">{% render 'pm-icon', icon: 'shield', size: 16, stroke: 1.5, class: 'pm-trust__icon' %}<span>{{ block.settings.guarantee_text }}</span></div>
                   {%- endif -%}
                 </div>
+                {%- if pm_editorial -%}<div class="pm-ugc-slot"></div>{%- endif -%}
               {%- when 'story_card' -%}
                 {%- assign pm_story = product.metafields.custom.scent_description -%}
                 {%- if pm_story != blank -%}
@@ -490,7 +484,19 @@
                         <span class="pm-rating__label">{{ 'premium.pdp.excellent' | t }} {{ block.settings.rating }}</span>
                         <span class="pm-rating__sep" aria-hidden="true">|</span>
                       {%- endif -%}
-                      <a class="pm-rating__link" href="#reviews">{{ block.settings.text }}</a>
+                      {%- liquid
+                        # Live store total, kept in sync by Judge.me; the block text is the fallback
+                        assign pm_reviews_text = block.settings.text
+                        assign pm_reviews = shop.metafields.judgeme.all_reviews_count | plus: 0
+                        if pm_reviews > 0
+                          capture pm_reviews_number
+                            render 'pm-review-count'
+                          endcapture
+                          assign pm_reviews_number = pm_reviews_number | strip
+                          assign pm_reviews_text = 'premium.pdp.reviews_count' | t: count: pm_reviews | replace: pm_reviews, pm_reviews_number
+                        endif
+                      -%}
+                      <a class="pm-rating__link" href="#reviews">{{ pm_reviews_text }}</a>
                     </span>
                   </div>
                 {%- else -%}
@@ -1207,7 +1213,7 @@
                   {% render 'expanded-notes', premium: pm_editorial %}
                 {%- when 'collapsible_tab' -%}
                   {%- if pm_editorial -%}
-                  <details id="Details-{{ block.id }}-{{ section.id }}" class="pm-accordion__item quick-add-hidden" {{ block.shopify_attributes }}>
+                  <details id="Details-{{ block.id }}-{{ section.id }}" class="pm-accordion__item quick-add-hidden"{% if product.description != blank and block.settings.content contains product.description %} data-pm-description{% endif %} {{ block.shopify_attributes }}>
                     <summary aria-controls="ProductAccordion-{{ block.id }}-{{ section.id }}">
                       <h2 class="pm-accordion__title">{{ block.settings.heading | default: block.settings.page.title | escape }}</h2>
                     </summary>
@@ -1238,6 +1244,25 @@
                     </details>
                   </div>
                   {%- endif -%}
+                {%- when 'faq' -%}
+                  <details id="Details-{{ block.id }}-{{ section.id }}" class="pm-accordion__item quick-add-hidden" {{ block.shopify_attributes }}>
+                    <summary>
+                      <h2 class="pm-accordion__title">{{ block.settings.heading | escape }}</h2>
+                    </summary>
+                    <div class="pm-accordion__content pm-faq-fold rte">
+                      {%- assign pm_faq = block.settings.content | split: '<h3>' -%}
+                      {%- for pm_row in pm_faq -%}
+                        {%- assign pm_qa = pm_row | split: '</h3>' -%}
+                        {%- if pm_qa.size > 1 -%}
+                          <details>
+                            <summary><h3 class="pm-accordion__title">{{ pm_qa[0] }}</h3></summary>
+                            <div>{%- render 'fm-line', product: product, mode: 'text', text: pm_qa[1] -%}</div>
+                          </details>
+                        {%- endif -%}
+                      {%- endfor -%}
+                      {{ block.settings.closing_text }}
+                    </div>
+                  </details>
                 {%- when 'product_statistics' -%}
                   {% render 'product-statistics', block: block %}
                 {%- when 'press_quotes' -%}
@@ -2202,6 +2227,16 @@
           "label": "Button label",
           "default": "Buy Sample"
         }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Row title", "default": "Frequently asked questions" },
+        { "type": "richtext", "id": "content", "label": "Questions and answers", "info": "Question = Heading 3, answer = the text under it. [hours] and [oil] show the product's own values." },
+        { "type": "richtext", "id": "closing_text", "label": "Text under the questions" }
       ]
     },
     {

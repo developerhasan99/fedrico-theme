@@ -109,6 +109,12 @@
   </pm-ugc>
 
   <script>
+    (function (ugc) {
+      // Shown in the buy box, above the drop-downs (slot printed by the trust_row block of main-product); no slot: stays here
+      var slot = document.querySelector('.pm-ugc-slot');
+      if (slot) slot.replaceChildren(ugc);
+    })(document.currentScript.previousElementSibling);
+
     (function () {
       if (customElements.get('pm-ugc')) return;
       customElements.define('pm-ugc', class extends HTMLElement {

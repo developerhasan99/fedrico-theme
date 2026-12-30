@@ -182,6 +182,14 @@
             "content": "<p>Orders ship the next business day. Try it for 60 days, risk-free: fewer than 0.5% of buyers use our money-back guarantee.</p>",
             "page": ""
           }
+        },
+        "faq_pdp": {
+          "type": "faq",
+          "settings": {
+            "heading": "Frequently asked questions",
+            "content": "<h3>Do your fragrances smell the same as the designer inspiration?</h3><p>Our fragrances are expertly crafted to capture the essence and character of popular designer scents. While we create inspired interpretations rather than exact copies, 98% of our customers say our fragrances are virtually identical to the original brands they love. Each fragrance is carefully developed to deliver the same luxurious experience at a fraction of the cost.</p><h3>Why are your perfumes so accessible?</h3><p>We focus on the essentials: the perfume.<br/><br/>No luxurious bottles, no excessive packaging, no expensive stores or overpriced influencer partnerships to experience luxury without exceeding your budget.</p><h3>How can I trust the quality at the price point you offer?</h3><p>We cut out the middleman and brand markup, not the quality.<br/>Our fragrances are made without harsh chemicals, using high concentrations of premium fragrance oils, the same quality ingredients found in luxury brands. We're so confident in our products that we offer a 60-day money-back guarantee. Plus, thousands of 5-star reviews from happy customers speak to our consistent quality.</p><h3>How long will the scent last?</h3><p>Our Eau de Parfum formulations contain high concentrations of quality fragrance oils, typically lasting [hours] on the skin. Longevity can vary based on skin type, application method, and individual body chemistry. For best results, apply to pulse points on clean, moisturized skin.</p><h3>Are your products vegan friendly and cruelty free?</h3><p>We only use <strong>vegan-friendly</strong> fragrance oils, and of course they are <strong>cruelty-free</strong>! We wouldn't have it any other way. Smell good, feel good, do good.</p><h3>Can I return/exchange if I don't like the scent?</h3><p>Yes. We offer a 60-day money-back guarantee. If you're not completely satisfied with your fragrance, simply return it within 60 days for a full refund. You can even test the fragrance once or twice before deciding. No questions asked, no hassle.</p><h3>Are your fragrances safe for sensitive skin?</h3><p>Our fragrances are formulated to high safety standards, but like all fragrances, they may contain allergens. We recommend patch testing before full use, especially if you have sensitive skin. All ingredients comply with international safety regulations for cosmetic products.</p>",
+            "closing_text": "<p>More questions? <a href=\"/policies/contact-information\">Contact us</a>.</p>"
+          }
         }
       },
       "block_order": [
@@ -208,6 +216,7 @@
         "collapsible_tab_XYmgtQ",
         "expanded_notes_Hn9DV7",
         "collapsible_tab_shipping",
+        "faq_pdp",
         "collapsible_tab_ydfzCq",
         "share"
       ],
@@ -294,12 +303,22 @@
           }
         }
       },
-      "block_order": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
       "settings": {
         "heading": "People Notice Before You Say a Word",
         "heading_accent": "And They Tell You",
         "subline": "Walk in. Turn heads. Hear about it.",
-        "show_offer_bar": true,
+        "show_offer_bar": false,
         "color_scheme": "scheme-1",
         "padding_top": 40,
         "padding_bottom": 0
@@ -308,7 +327,7 @@
     "vs_designer_pdp": {
       "type": "pm-vs-designer",
       "settings": {
-        "scent": "95% like the original",
+        "scent": "Lasts [hours]",
         "strength": "[oil] perfume oil",
         "returns": "Within 60 days",
         "color_scheme": "scheme-1",
@@ -444,15 +463,15 @@
       "settings": {
         "color_scheme": "scheme-1",
         "background_color": "#ffffff",
-        "kicker": "Ours vs. Original",
+        "kicker": "",
         "title": "How Federico Mahora Compares",
         "ours_label": "Our Fragrances",
         "ours_note": "[oil] concentration",
         "theirs_label": "Designer Brands",
-        "btn_text": "Browse Best Fragrances",
+        "btn_text": "",
         "btn_url": "shopify://collections/bestsellers",
-        "proof_1": "Lasts [hours]",
-        "proof_2": "Loved by 10,000+",
+        "proof_1": "",
+        "proof_2": "",
         "padding_top": 80,
         "padding_bottom": 80
       }
@@ -501,98 +520,6 @@
         "color_scheme": "scheme-1",
         "eyebrow": "Made without harsh chemicals",
         "layout": "card"
-      }
-    },
-    "faq-section": {
-      "type": "faq-section",
-      "blocks": {
-        "collapsible_row_DCpttL": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Do your fragrances smell the same as the designer inspiration?",
-            "icon": "none",
-            "row_content": "<p>Our fragrances are expertly crafted to capture the essence and character of popular designer scents. While we create inspired interpretations rather than exact copies, 98% of our customers say our<br/>fragrances are virtually identical to the original brands they love. Each fragrance is carefully developed to deliver the same luxurious experience at a fraction of the cost.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_3dNyaD": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How can I trust the quality at the price point you offer?",
-            "icon": "none",
-            "row_content": "<p>We cut out the middleman and brand markup, not the quality.<br/>Our fragrances are made without harsh chemicals, using high concentrations of premium fragrance oils, the same quality ingredients found in luxury brands. We're so confident in our products that we offer a 60-day money-back guarantee. Plus, thousands of 5-star reviews from happy customers speak to our consistent<br/>quality.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_p7jMRw": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How long will the scent last?",
-            "icon": "none",
-            "row_content": "<p>Our Eau de Parfum formulations contain high concentrations of quality fragrance oils, typically lasting [hours] on the skin. Longevity can vary based on skin type, application method, and individual body chemistry. For best results, apply to pulse points on clean, moisturized skin.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_TGd86r": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Are your products vegan friendly and cruelty free?",
-            "icon": "none",
-            "row_content": "<p>We only use <strong>vegan-friendly</strong> fragrance oils, and of course they are <strong>cruelty-free</strong>! We wouldn't have it any other way. Smell good, feel good, do good.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_GixNBx": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can I return/exchange if I don't like the scent?",
-            "icon": "none",
-            "row_content": "<p>Yes. We offer a 60-day money-back guarantee. If you're not<br/>completely satisfied with your fragrance, simply return it within 60 days for a<br/>full refund. You can even test the fragrance once or twice before deciding. No<br/>questions asked, no hassle.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_6xgRnc": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Are your fragrances safe for sensitive skin?",
-            "icon": "none",
-            "row_content": "<p>Our fragrances are formulated to high safety standards, but like all fragrances, they may contain allergens. We recommend patch testing before full use, especially if you have sensitive skin. All ingredients comply with international safety regulations for cosmetic products.</p>",
-            "page": ""
-          }
-        },
-        "row_accessible": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Why are your perfumes so accessible?",
-            "icon": "none",
-            "row_content": "<p>We focus on the essentials: the perfume.<br/><br/>No luxurious bottles, no excessive packaging, no expensive stores or overpriced influencer partnerships to experience luxury without exceeding your budget.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "collapsible_row_DCpttL",
-        "row_accessible",
-        "collapsible_row_3dNyaD",
-        "collapsible_row_p7jMRw",
-        "collapsible_row_TGd86r",
-        "collapsible_row_GixNBx",
-        "collapsible_row_6xgRnc"
-      ],
-      "settings": {
-        "caption": "",
-        "heading": "Frequently asked questions",
-        "heading_size": "h1",
-        "heading_alignment": "center",
-        "closing_text": "<p>More questions? <a href=\"/policies/contact-information\">Contact us</a>.</p>",
-        "layout": "row",
-        "container_color_scheme": "scheme-1",
-        "color_scheme": "scheme-5",
-        "open_first_collapsible_row": false,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 80,
-        "padding_bottom": 80
       }
     },
     "massive_review_Hk9BGz": {
@@ -1442,10 +1369,9 @@
     "ugc_videos_pdp",
     "vs_designer_pdp",
     "marquee_labels_pdp",
-    "pdp_scent_notes",
     "stacks_up_xtpACd",
+    "pdp_scent_notes",
     "image_and_text_CWYTKx",
-    "faq-section",
     "massive_review_Hk9BGz",
     "image_with_text_hmaWn4",
     "you_may_like_qhFiPV",

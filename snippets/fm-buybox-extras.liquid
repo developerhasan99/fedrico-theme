@@ -78,7 +78,7 @@
   {%- capture mgx_from -%}{%- render 'ships-from-location' -%}{%- endcapture -%}
   {%- comment -%} part 'eta' (trust row): the delivery dates only, the row already names the warehouse {%- endcomment -%}
   {%- if part == 'eta' -%}{%- assign mgx_from = '' -%}{%- assign fs = '' -%}{%- endif -%}
-  <p class="fm-ship-eta" data-from="{{ mgx_from | strip | escape }}" data-tz="{% if cc == 'US' %}America/New_York{% else %}Europe/London{% endif %}" data-fmt="{{ fmt }}" data-fs="{{ fs | escape }}" style="{% if part == 'eta' %}margin:2px 0 0;font-size:inherit;line-height:inherit;min-height:1em{% else %}margin:10px 0 0;font-size:14px;line-height:1.4;min-height:1.4em{% endif %}"></p>
+  <p class="fm-ship-eta" data-from="{{ mgx_from | strip | escape }}" data-tz="{% if cc == 'US' %}America/New_York{% else %}Europe/London{% endif %}" data-fmt="{{ fmt }}" data-fs="{{ fs | escape }}" style="{% if part == 'eta' %}margin:0;font-size:inherit;line-height:inherit;min-height:16px{% else %}margin:10px 0 0;font-size:14px;line-height:1.4;min-height:1.4em{% endif %}"></p>
   <script>
   (function(){
     var els=document.querySelectorAll('.fm-ship-eta:not([data-done])');

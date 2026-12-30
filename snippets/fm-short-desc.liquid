@@ -1,0 +1,79 @@
+{%- comment -%}
+  fm-short-desc: short scent description as plain text (not escaped; the caller escapes or uses json).
+  Params: product; line: 'first' returns only the first sentence.
+  Source: custom.short_description when filled, otherwise the notes and "Character" already listed in the
+  product description, e.g. "Mandarin, wild berries and amber. A mysterious, sensual, nocturnal scent."
+  Products without listed notes get the first sentence of their first paragraph.
+{%- endcomment -%}
+{%- liquid
+  assign sd_first = ''
+  assign sd_rest = ''
+  assign sd_field = product.metafields.custom.short_description.value | strip
+  if sd_field != blank
+    assign sd_first = sd_field | newline_to_br | split: '<br />' | first | strip
+    assign sd_rest = sd_field | strip_newlines | remove_first: sd_first | strip
+  else
+    assign sd_top = ''
+    assign sd_heart = ''
+    assign sd_base = ''
+    assign sd_character = ''
+    assign sd_html = product.description | replace: '<p', '<br' | replace: '<li', '<br' | replace: '</p>', '<br>' | replace: '</li>', '<br>'
+    assign sd_lines = sd_html | split: '<br'
+    for sd_line in sd_lines
+      assign sd_text = sd_line | prepend: '<br' | strip_html | strip
+      assign sd_key = sd_text | split: ':' | first | downcase | remove: ' notes' | strip
+      assign sd_value = sd_text | split: ':' | last | strip
+      if sd_key == 'top' or sd_key == 'head'
+        assign sd_top = sd_top | default: sd_value
+      elsif sd_key == 'heart' or sd_key == 'middle'
+        assign sd_heart = sd_heart | default: sd_value
+      elsif sd_key == 'base'
+        assign sd_base = sd_base | default: sd_value
+      elsif sd_key == 'character' or sd_key == 'type'
+        assign sd_character = sd_character | default: sd_value
+      endif
+    endfor
+
+    if sd_top != blank and sd_heart != blank and sd_base != blank
+      assign sd_top = sd_top | split: ',' | first | strip | downcase
+      assign sd_heart = sd_heart | split: ',' | first | strip | downcase
+      assign sd_base = sd_base | split: ',' | first | strip | downcase
+      assign sd_first = sd_top
+      if sd_heart != sd_top and sd_heart != sd_base
+        assign sd_first = sd_first | append: ', ' | append: sd_heart
+      endif
+      if sd_base != sd_top
+        assign sd_first = sd_first | append: ' and ' | append: sd_base
+      endif
+      assign sd_names = 'Bulgarian,Italian,Madagascar,Mediterranean,Sichuan,Sicilian,Bourbon' | split: ','
+      for sd_name in sd_names
+        assign sd_lower = sd_name | downcase
+        assign sd_first = sd_first | replace: sd_lower, sd_name
+      endfor
+      assign sd_initial = sd_first | slice: 0 | upcase
+      assign sd_first = sd_first | slice: 1, 200 | prepend: sd_initial | append: '.'
+      if sd_character != blank
+        assign sd_character = sd_character | downcase
+        assign sd_character = sd_character | replace: 'mediterranean', 'Mediterranean'
+        assign sd_initial = sd_character | slice: 0
+        assign sd_article = 'A '
+        if 'aeiou' contains sd_initial
+          assign sd_article = 'An '
+        endif
+        assign sd_rest = sd_character | prepend: sd_article | append: ' scent.'
+      endif
+    else
+      assign sd_first = product.description | split: '</p>' | first | strip_html | strip | split: '. ' | first | strip
+      assign sd_last = sd_first | slice: -1
+      if sd_first != blank and sd_last != '.'
+        assign sd_first = sd_first | append: '.'
+      endif
+    endif
+  endif
+
+  echo sd_first
+  if line != 'first' and sd_rest != blank
+    echo ' '
+    echo sd_rest
+  endif
+-%}

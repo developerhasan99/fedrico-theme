@@ -154,23 +154,23 @@
           <span class="pm-tier__radio" aria-hidden="true"></span>
 
           <span class="pm-tier__main">
-            <span class="pm-tier__row">
-              <span class="pm-tier__label" x-text="tier.label"></span>
-              <span
-                x-show="$store.qb.savingsPercent(tier) > 0"
-                x-cloak
-                class="pm-tier__save"
-                x-text="$store.qb.saveText(tier)"></span>
+            <span class="pm-tier__label" x-text="tier.label"></span>
+            <span class="pm-tier__note" x-show="tier.total === 1" x-text="tier.note"></span>
+            <span class="pm-tier__deal" x-show="tier.total > 1">
+              <span class="pm-tier__per" x-text="$store.qb.perBottleText(tier)"></span>
+              <span class="pm-tier__save" x-text="$store.qb.saveText(tier)"></span>
             </span>
-            <span
-              class="pm-tier__note"
-              x-show="tier.total > 1 || tier.note"
-              x-text="tier.total > 1 ? $store.qb.perBottleText(tier) : tier.note"></span>
           </span>
 
           <span class="pm-tier__prices">
+            <span class="pm-tier__price" x-text="$store.qb.money($store.qb.tierPrice(tier))"></span>
+            <span
+              class="pm-tier__compare"
+              x-show="$store.qb.tierCompare(tier) > $store.qb.tierPrice(tier)"
+              x-cloak
+              x-text="$store.qb.money($store.qb.tierCompare(tier))"></span>
             {%- if main_designer_usd > 0 -%}
-              {% comment %} Single bottle: struck designer price above the bottle price (only when no compare price takes that line) {% endcomment %}
+              {% comment %} Single bottle: struck designer price under the bottle price (only when no compare price takes that line) {% endcomment %}
               <span
                 class="pm-tier__designer"
                 x-show="tier.total === 1 && $store.qb.tierCompare(tier) <= $store.qb.tierPrice(tier)"
@@ -179,12 +179,6 @@
                 {%- render 'pm-designer-price', usd_cents: main_designer_usd, strike: true -%}
               </span>
             {%- endif -%}
-            <span
-              class="pm-tier__compare"
-              x-show="$store.qb.tierCompare(tier) > $store.qb.tierPrice(tier)"
-              x-cloak
-              x-text="$store.qb.money($store.qb.tierCompare(tier))"></span>
-            <span class="pm-tier__price" x-text="$store.qb.money($store.qb.tierPrice(tier))"></span>
           </span>
         </div>
 
@@ -199,63 +193,54 @@
           x-show="$store.qb.selectedTierKey === tier.key && tier.total > 1"
           x-cloak
           class="pm-slots">
-          <p class="pm-slots__status" :class="{ 'is-complete': $store.qb.remaining === 0 }">
-            <span x-text="$store.qb.scentsInBundleText(tier)"></span>
-            <span aria-hidden="true">&middot;</span>
-            <span x-show="$store.qb.remaining > 0" x-text="$store.qb.leftToChooseText()"></span>
-            <span x-show="$store.qb.remaining === 0">{{ 'premium.pdp.complete' | t }}</span>
-          </p>
-
           <template x-for="(slot, i) in $store.qb.slotList(tier)" :key="i">
-            <div class="pm-slot" :class="{ 'is-filled': slot.product, 'is-unavailable': slot.product && slot.product.unavailable }">
-              <template x-if="slot.product">
-                <img
-                  :src="slot.product.image"
-                  :alt="slot.product.name"
-                  width="48"
-                  height="48"
-                  class="pm-slot__thumb">
-              </template>
-              <template x-if="!slot.product">
-                <span class="pm-slot__empty" aria-hidden="true">{% render 'pm-icon', icon: 'plus', size: 16, stroke: 1.5 %}</span>
-              </template>
-
-              <span class="pm-slot__body">
+            <div class="pm-slot" :class="{ 'is-unavailable': slot.product && slot.product.unavailable }">
+              <span class="pm-slot__no"><span>Scent</span> <b x-text="i + 1"></b></span>
+              <button
+                type="button"
+                class="pm-slot__card"
+                :disabled="slot.preselected"
+                @click="$store.qb.openModal()">
                 <template x-if="slot.product">
-                  <span>
-                    <span class="pm-slot__name" x-text="slot.product.name"></span>
-                    <span
-                      class="pm-slot__meta"
-                      x-show="slot.product.unavailable"
-                      x-text="$store.qb.soldOutInSizeText()"></span>
-                    <span
-                      class="pm-slot__meta pm-dmeta"
-                      x-show="!slot.product.unavailable && slot.product.inspiration_name">
-                      <template x-if="slot.product.designer_image">
-                        <span class="pm-dthumb" aria-hidden="true"><img :src="slot.product.designer_image" alt="" width="48" height="48" class="pm-dthumb__img"></span>
-                      </template>
-                      <span class="pm-dmeta__text" x-text="$store.qb.inspiredByText(slot.product.inspiration_name)"></span>
-                    </span>
-                  </span>
+                  <img
+                    :src="slot.product.image"
+                    alt=""
+                    width="48"
+                    height="48"
+                    class="pm-slot__thumb">
                 </template>
                 <template x-if="!slot.product">
-                  <span class="pm-slot__name">{{ 'premium.pdp.choose_scent' | t }}</span>
+                  <span class="pm-slot__empty" aria-hidden="true">{% render 'pm-icon', icon: 'plus', size: 16, stroke: 1.5 %}</span>
                 </template>
-              </span>
 
-              <span
-                x-show="slot.preselected"
-                class="pm-slot__pre">{{ 'premium.pdp.preselected' | t }}</span>
-              <button
-                x-show="!slot.preselected"
-                type="button"
-                @click="$store.qb.openModal()"
-                class="pm-btn pm-btn--mini"
-                :class="slot.product ? 'pm-btn--secondary' : 'pm-btn--primary'"
-                x-text="slot.product ? $store.qb.labels.change : $store.qb.labels.select"></button>
+                <span class="pm-slot__body">
+                  <span class="pm-slot__name" x-text="slot.product ? slot.product.name : $store.qb.labels.chooseScent"></span>
+                  <span
+                    class="pm-slot__meta"
+                    x-show="slot.product && slot.product.unavailable"
+                    x-text="$store.qb.soldOutInSizeText()"></span>
+                  <span
+                    class="pm-slot__meta"
+                    x-show="slot.product && !slot.product.unavailable && slot.product.inspiration_name">
+                    <span x-text="$store.qb.inspiredByText('')"></span><b x-text="slot.product ? slot.product.inspiration_name : ''"></b>
+                  </span>
+                </span>
+
+                <span class="pm-slot__free" x-show="slot.free">Free</span>
+                <span class="pm-slot__chevron" x-show="!slot.preselected">{% render 'pm-icon', icon: 'chevron-down', size: 14, stroke: 1.5 %}</span>
+              </button>
             </div>
           </template>
         </div>
+
+        {% comment %} Cart rewards this tier unlocks on its own {% endcomment %}
+        <template x-for="bonus in $store.qb.bonuses(tier)" :key="bonus.id">
+          <div class="pm-bonus">
+            <template x-if="bonus.image"><img class="pm-bonus__img" :src="bonus.image" alt="" width="36" height="36"></template>
+            <span class="pm-bonus__label" x-text="'+ FREE ' + bonus.label"></span>
+            <s class="pm-bonus__value" x-show="bonus.value > 0" x-text="$store.qb.money(bonus.value)"></s>
+          </div>
+        </template>
       </div>
     </template>
   </div>
@@ -263,13 +248,20 @@
 
   {% comment %} Subtotal: lives outside the button (the loading state hides everything inside it); not .current-price on purpose {% endcomment %}
   <p class="pm-subtotal">
-    <span class="pm-subtotal__label">{{ 'premium.pdp.subtotal' | t }}</span>
+    <span class="pm-subtotal__label">{{ 'premium.pdp.subtotal' | t }}:</span>
     <span
       class="pm-subtotal__compare"
       x-show="$store.qb.currentCompare > $store.qb.currentPrice"
       x-cloak
       x-text="$store.qb.money($store.qb.currentCompare)"></span>
     <span class="pm-subtotal__value" x-text="$store.qb.money($store.qb.currentPrice)">{{ selected_variant.price | money }}</span>
+    <span
+      class="pm-subtotal__save"
+      x-show="$store.qb.currentCompare > $store.qb.currentPrice"
+      x-cloak>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg>
+      <span x-text="$store.qb.savingText()"></span>
+    </span>
   </p>
 
   {% comment %} Designer value of every bottle in the selected tier (this product + picked scents) vs what the tier costs; hidden unless every bottle has a designer price {% endcomment %}
@@ -335,6 +327,7 @@
           x-text="$store.qb.chooseMoreText()"></span>
 
         <span x-show="$store.qb.isComplete" x-text="$store.qb.unitAvailable ? $store.qb.labels.addToCart : $store.qb.labels.soldOut">{{ add_to_cart_label }}</span>
+        <span class="pm-atc__guarantee">{% render 'pm-icon', icon: 'shield', size: 14, stroke: 1.5 %}<span>{{ 'premium.pdp.guarantee_html' | t }}</span></span>
 
         {%- render 'loading-spinner' -%}
       </button>
@@ -441,6 +434,7 @@
                     </template>
                     <span class="pm-dmeta__text" x-text="$store.qb.inspiredByText(product.inspiration_name)"></span>
                   </span>
+                  <span class="pm-pick__desc" x-show="product.short_desc" x-text="product.short_desc"></span>
                   <div class="pm-pick__tags">
                     <span
                       x-show="product.tags.some(tag => tag.toLowerCase() === 'bestseller')"
@@ -506,12 +500,10 @@
   {%- capture main_inspiration -%}{% if product.metafields.custom.inspiration != blank %}{{ product.metafields.custom.inspiration }}{% endif %}{%- endcapture -%}
   document.addEventListener('alpine:init', function () {
     var I18N = {
-      perBottle: {{ 'premium.pdp.per_bottle' | t: price: '%p' | json }},
+      perBottle: '%p per bottle',
       saveAmount: {{ 'premium.pdp.save_amount' | t: amount: '%a' | json }},
       scentsOne: {{ 'premium.pdp.scents_in_bundle.one' | t: count: '%n' | json }},
       scentsOther: {{ 'premium.pdp.scents_in_bundle.other' | t: count: '%n' | json }},
-      leftOne: {{ 'premium.pdp.left_to_choose.one' | t: count: '%n' | json }},
-      leftOther: {{ 'premium.pdp.left_to_choose.other' | t: count: '%n' | json }},
       chooseOne: {{ 'premium.pdp.choose_n_more.one' | t: count: '%n' | json }},
       chooseOther: {{ 'premium.pdp.choose_n_more.other' | t: count: '%n' | json }},
       sizeLabel: {{ 'premium.pdp.size_label' | t: size: '%s' | json }},
@@ -531,10 +523,42 @@
       return ((Number(cents) || 0) / 100).toFixed(2);
     }
 
+    {% comment %} Rewards come from the Ribbon cart app (#ribbon-config), so the builder promises exactly what the cart gives.
+       The theme only adds the photo and value of the gift products. {% endcomment %}
+    var GIFTS = {
+      {%- assign qb_gifts = 'pm_goal_1_product,pm_goal_2_product,pm_goal_3_product' | split: ',' -%}
+      {%- for key in qb_gifts -%}
+        {%- assign gift = settings[key] -%}
+        {%- if gift != blank %}
+      {{ gift.selected_or_first_available_variant.id | json }}: {
+        label: {{ gift.title | remove: '(Free Gift)' | strip | json }},
+        image: {{ gift.featured_image | image_url: width: 96, height: 96 | json }},
+        value: {{ gift.selected_or_first_available_variant.compare_at_price | default: 0 }}
+      },
+        {%- endif -%}
+      {%- endfor %}
+    };
+
+    function readRewards() {
+      try {
+        var cfg = JSON.parse(document.getElementById('ribbon-config').textContent);
+        if (!cfg.enabled) return [];
+        var ctx = window.RibbonContext || {};
+        return cfg.tiers.map(function (r) {
+          var own = r.thresholds && r.thresholds[ctx.currency];
+          var gift = r.reward.type === 'gift' ? GIFTS[String(r.reward.variantId).split('/').pop()] : null;
+          if (r.reward.type === 'free_shipping') gift = { label: 'Shipping', image: '', value: 0 };
+          return gift && Object.assign({ id: r.id, cents: Math.round((own || r.threshold * (ctx.rate || 1)) * 100) }, gift);
+        }).filter(Boolean);
+      } catch (e) {
+        return [];
+      }
+    }
+
     Alpine.store('qb', {
+      rewards: readRewards(),
       labels: {
-        change: {{ 'premium.general.change' | t | json }},
-        select: {{ 'premium.general.select' | t | json }},
+        chooseScent: {{ 'premium.pdp.choose_scent' | t | json }},
         addToCart: {{ add_to_cart_label | json }},
         soldOut: {{ sold_out_label | json }}
       },
@@ -559,7 +583,7 @@
       tiers: [
         { key: 't1', label: {{ 'premium.pdp.tier_single' | t | json }}, pay: 1, total: 1, badge: '', note: {{ 'premium.pdp.tier_single_note' | t | json }} },
         { key: 't2', label: 'Buy 1 get 1 free', pay: 1, total: 2, badge: '' },
-        { key: 't3', label: 'Buy 2 get 3 free', pay: 2, total: 5, badge: 'Recommended' }
+        { key: 't3', label: 'Buy 2 get 3 free', pay: 2, total: 5, badge: {{ 'premium.pdp.best_value' | t | json }} }
       ],
       {% comment %} default tier = 5 bottles (recommended); single bottle when the tiers are switched off {% endcomment %}
       selectedTierKey: {% if qb_tiers_on %}'t3'{% else %}'t1'{% endif %},
@@ -583,6 +607,7 @@
         {% for bonus_product in bonus_collection.products %}
           {%- capture bonus_family -%}{{ bonus_product.metafields.custom.fragrance_family }}{%- endcapture -%}
           {%- capture bonus_inspiration -%}{% if bonus_product.metafields.custom.inspiration != blank %}{{ bonus_product.metafields.custom.inspiration }}{% endif %}{%- endcapture -%}
+          {%- capture bonus_short_desc -%}{%- render 'fm-short-desc', product: bonus_product -%}{%- endcapture -%}
           {%- assign bonus_designer = bonus_product.metafields.custom.inspired_by.value.image.value -%}
           {%- liquid
             assign bonus_designer_usd = 0
@@ -598,6 +623,7 @@
             designer_image: {% if bonus_designer != blank %}{{ bonus_designer | image_url: width: 96 | json }}{% else %}''{% endif %},
             designer: {{ bonus_designer_usd }},
             occasion: {{ bonus_family | strip | json }},
+            short_desc: {{ bonus_short_desc | strip | json }},
             tags: {{ bonus_product.tags | json }},
             variants: {
               {% for variant in bonus_product.variants %}
@@ -675,9 +701,15 @@
 
       {% comment %} Text helpers (strings come from the locale files, rendered above) {% endcomment %}
       perBottleText: function (t) { return fill(I18N.perBottle, '%p', this.money(this.perBottle(t))); },
+      savingText: function () {
+        return "You're saving " + this.money(this.currentCompare - this.currentPrice) + ' (' + this.savingsPercent(this.selectedTier) + '%)';
+      },
+      bonuses: function (t) {
+        var price = this.tierPrice(t);
+        return this.rewards.filter(function (r) { return price >= r.cents; });
+      },
       saveText: function (t) { return fill(I18N.saveAmount, '%a', this.money(this.tierCompare(t) - this.tierPrice(t))); },
       scentsInBundleText: function (t) { return fill(t.total === 1 ? I18N.scentsOne : I18N.scentsOther, '%n', t.total); },
-      leftToChooseText: function () { return fill(this.remaining === 1 ? I18N.leftOne : I18N.leftOther, '%n', this.remaining); },
       chooseMoreText: function () { return fill(this.remaining === 1 ? I18N.chooseOne : I18N.chooseOther, '%n', this.remaining); },
       sizeLabelText: function () { return fill(I18N.sizeLabel, '%s', this.selectedSizeLabel); },
       inspiredByText: function (name) { return fill(I18N.inspiredBy, '%n', name); },
@@ -725,6 +757,11 @@
         for (var i = 0; i < need; i++) {
           out.push({ product: this.selectedProducts[i] || null, preselected: false });
         }
+        {% comment %} The cheapest bottles are the free ones, as in the cart; at equal prices the later slots {% endcomment %}
+        var unit = this.unit;
+        out.map(function (slot, n) { return { slot: slot, n: n, price: ((slot.product && slot.product.variant) || unit).price }; })
+          .sort(function (a, b) { return b.price - a.price || a.n - b.n; })
+          .forEach(function (x, rank) { x.slot.free = rank >= tier.pay; });
         return out;
       },
 

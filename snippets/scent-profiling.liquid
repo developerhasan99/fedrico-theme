@@ -2,8 +2,8 @@
   scent-profiling: quick links (Full description / Clean label) plus, in the default mode,
   the longevity line, the scent description and the attribute icons.
   Params:
-    mode: 'nav' renders only the Scent notes link, which opens the Fragrance notes fold (editorial product page; the attributes move to
-          the scent-notes band). Any other value (or none) renders everything as before.
+    mode: 'nav' renders the first line of the short description with a Learn more link, which opens the Fragrance notes and
+          Description folds and scrolls to them (editorial product page; the attributes move to the scent-notes band). Any other value (or none) renders everything as before.
 {% endcomment %}
 {%- liquid
   assign profiling_mode = mode | default: 'full'
@@ -25,19 +25,30 @@
   </p>
 {% endif %}
 {%- endif -%}
-<div class="product-quick-nav {% if profiling_mode == 'nav' %}pm-quicknav{% else %}flex flex-wrap items-center gap-6 mt-6 mb-6{% endif %}">
+{%- if profiling_mode == 'nav' -%}
+{%- capture short_desc -%}{%- render 'fm-short-desc', product: product, line: 'first' -%}{%- endcapture -%}
+<p class="pm-sdesc">{{ short_desc | escape }} <a href="#expanded-notes" class="pm-sdesc__more" data-pm-learn-more>{{ 'premium.pdp.learn_more' | t }}</a></p>
+<script>
+  document.querySelector('[data-pm-learn-more]').addEventListener('click', function (event) {
+    var folds = document.querySelectorAll('#expanded-notes, [data-pm-description]');
+    if (!folds.length) return;
+    event.preventDefault();
+    folds.forEach(function (fold) { fold.open = true; });
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    folds[0].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+</script>
+{%- else -%}
+<div class="product-quick-nav flex flex-wrap items-center gap-6 mt-6 mb-6">
   <a
     href="#expanded-notes"
     data-scroll-to-foldable="1"
-    class="pm-quicknav__link{% if profiling_mode != 'nav' %} text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 cursor-pointer{% endif %}">{% if profiling_mode == 'nav' %}{{ 'premium.pdp.scent_notes' | t }}{% else %}{{ 'premium.pdp.full_description' | t }}{% endif %}</a>
-  {%- if profiling_mode != 'nav' -%}
+    class="pm-quicknav__link text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 cursor-pointer">{{ 'premium.pdp.full_description' | t }}</a>
   <a
     href="#cleanLabel"
     data-scroll-to-anchor="clean-label-section"
-    class="pm-quicknav__link{% if profiling_mode != 'nav' %} text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 cursor-pointer{% endif %}">{{ 'premium.pdp.clean_label' | t }}</a>
-  {%- endif -%}
+    class="pm-quicknav__link text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 cursor-pointer">{{ 'premium.pdp.clean_label' | t }}</a>
 </div>
-{%- if profiling_mode != 'nav' -%}
 <div class="scent-attributes flex gap-6 md:gap-12">
   {% if product.metafields.custom.fragrance_family != blank %}
     <figure class="flex flex-col items-center text-center m-0">
@@ -253,7 +264,6 @@
     </figure>
   {% endif %}
 </div>
-{%- endif -%}
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const foldableSummary = document.querySelector('#expanded-notes summary');
@@ -268,3 +278,4 @@
     }
   });
 </script>
+{%- endif -%}

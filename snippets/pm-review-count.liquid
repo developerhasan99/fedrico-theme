@@ -1,0 +1,10 @@
+{%- comment -%} Live Judge.me store review total, formatted "3,610"; prints nothing when the count is missing {%- endcomment -%}
+{%- liquid
+  assign total = shop.metafields.judgeme.all_reviews_count | plus: 0
+  if total > 999
+    assign rest = total | modulo: 1000 | prepend: '00' | slice: -3, 3
+    echo total | divided_by: 1000 | append: ',' | append: rest
+  elsif total > 0
+    echo total
+  endif
+-%}

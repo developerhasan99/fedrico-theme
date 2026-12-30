@@ -42,8 +42,10 @@
       assign buys = usd | divided_by: variant.price
     endif
   -%}
+  {%- capture scent -%}{%- render 'fm-line', product: product, mode: 'text', text: section.settings.scent -%}{%- endcapture -%}
   {%- capture strength -%}{%- render 'fm-line', product: product, mode: 'text', text: section.settings.strength -%}{%- endcapture -%}
   {%- capture line -%}{%- render 'fm-line', product: product, mode: 'text', text: '[line]' -%}{%- endcapture -%}
+  {%- assign scent = scent | strip -%}
   {%- assign strength = strength | strip -%}
   {%- assign line = line | strip -%}
 
@@ -95,18 +97,18 @@
             </div>
           {%- endif -%}
         {%- endif -%}
-        {%- if section.settings.scent != blank -%}
+        {%- if scent != blank -%}
           <div class="pm-vs__row" role="row">
             <span class="pm-vs__label" role="rowheader">Scent</span>
-            <div class="pm-vs__ours" role="cell">{{ section.settings.scent | escape }}</div>
-            <div class="pm-vs__theirs" role="cell">The original</div>
+            <div class="pm-vs__ours" role="cell">{{ scent | escape }}</div>
+            <div class="pm-vs__theirs" role="cell">Lasts 3-4 hours</div>
           </div>
         {%- endif -%}
         {%- if strength != blank -%}
           <div class="pm-vs__row" role="row">
             <span class="pm-vs__label" role="rowheader">Strength</span>
             <div class="pm-vs__ours" role="cell">{{ strength }}</div>
-            <div class="pm-vs__theirs" role="cell">watered down EDT</div>
+            <div class="pm-vs__theirs" role="cell">Watered down 10-15% toilet water</div>
           </div>
         {%- endif -%}
         {%- if section.settings.returns != blank -%}
@@ -146,7 +148,7 @@
   "class": "section",
   "settings": [
     { "type": "paragraph", "content": "Names, photos and prices come from the product. Empty a field below to hide its row." },
-    { "type": "text", "id": "scent", "label": "Scent", "default": "95% like the original" },
+    { "type": "text", "id": "scent", "label": "Scent", "default": "Lasts [hours]", "info": "[hours] shows the longevity of the product's own oil %." },
     { "type": "text", "id": "strength", "label": "Strength", "default": "[oil] perfume oil", "info": "[oil] and [line] show the product's own values." },
     { "type": "text", "id": "returns", "label": "Returns", "default": "Within 60 days" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },

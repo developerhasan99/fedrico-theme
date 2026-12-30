@@ -1,5 +1,5 @@
 {% comment %}
-  product-media-gallery: Swiper slider with thumbnails (classic) or the editorial stack
+  product-media-gallery: Swiper slider with thumbnails (classic) or full-width with dots under the image
   when the calling section has `layout: editorial` (main-product on product.quantity-breakers).
   Callers without a section (templates/product.quick-add.liquid) get ids from product.id.
   Image set logic (local_image currency images, bundle_usd fallback, shared marketing images) is unchanged.
@@ -36,7 +36,6 @@
 
   if pm_editorial
     assign slide_class = 'productSwiperImage swiper-slide'
-    assign thumb_class = 'productThumbnail swiper-slide'
   else
     assign slide_class = 'productSwiperImage swiper-slide md:rounded-lg'
     assign thumb_class = 'productThumbnail swiper-slide slide max-w-16 md:max-w-24 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer'
@@ -64,6 +63,12 @@
       </div>
     {%- endcapture -%}
     {%- render 'fm-line', product: product, context: 'pdp', class: pm_tag_class, fallback: pm_scent_badge -%}
+    {%- comment -%} Offer badge: only where the 2+3 tier is sold (same condition as sections/pm-ugc-videos.liquid) {%- endcomment -%}
+    {%- if pm_editorial -%}
+      {%- if settings.pm_qb_tiers or product.template_suffix == 'quantity-breakers-always' -%}
+        <div class="pm-gallery__offer"><span>Buy Two,<br>Get Three<br>Free</span></div>
+      {%- endif -%}
+    {%- endif -%}
     <div id="productSwiper-{{ gid }}" class="swiper {% unless pm_editorial or product.template_suffix == 'draft-three' %}md:w-[calc(100%-144px)]{% endunless %}">
       <div class="swiper-wrapper">
         {%- for image in product.images -%}
@@ -166,8 +171,11 @@
       </div>
     {% endunless %}
   </div>
-  <div{% if pm_editorial %} class="pm-gallery__side"{% endif %}>
-    <div id="productThumbnails-{{ gid }}" class="swiper {% if pm_editorial %}pm-gallery__thumbs{% else %}mt-4{% endif %}">
+  {%- if pm_editorial -%}
+    {%- if slide_index > 1 -%}<div id="productDots-{{ gid }}" class="pm-gallery__dots"></div>{%- endif -%}
+  {%- else -%}
+  <div>
+    <div id="productThumbnails-{{ gid }}" class="swiper mt-4">
       <div class="swiper-wrapper">
         {%- for image in product.images -%}
           {%- liquid
@@ -208,29 +216,29 @@
       </div>
     </div>
   </div>
+  {%- endif -%}
 
   <script>
-    // Swiper slider for product images with thumbnail sync.
-    // Editorial layout: Swiper only below 990px; from 990 the CSS grid stack takes over
-    // (no init at load, destroy(true, true) when the viewport crosses up, re-init when it crosses down).
+    // Swiper slider for product images: dots (editorial) or thumbnail sync (classic).
     (function () {
       var editorial = {{ pm_editorial | json }};
-      var gallery = document.getElementById('pm-gallery-{{ gid }}');
-      var mainSwiper = null;
-      var thumbsSwiper = null;
 
-      function build() {
-        if (mainSwiper || typeof Swiper === 'undefined') return;
+      function initProductGallerySwiper() {
+        if (typeof Swiper === 'undefined') return;
 
-        thumbsSwiper = new Swiper('#productThumbnails-{{ gid }}', editorial ? {
-          slidesPerView: 'auto',
-          spaceBetween: 4,
-          freeMode: true,
-          watchSlidesProgress: true,
-          watchOverflow: true,
-          direction: 'vertical',
-          slideToClickedSlide: true
-        } : {
+        if (editorial) {
+          new Swiper('#productSwiper-{{ gid }}', {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            observer: true,
+            observeParents: true,
+            watchOverflow: true,
+            pagination: { el: '#productDots-{{ gid }}', clickable: true, bulletElement: 'button' }
+          });
+          return;
+        }
+
+        var thumbsSwiper = new Swiper('#productThumbnails-{{ gid }}', {
           slidesPerView: 5,
           spaceBetween: 8,
           freeMode: true,
@@ -245,13 +253,7 @@
           }
         });
 
-        mainSwiper = new Swiper('#productSwiper-{{ gid }}', editorial ? {
-          slidesPerView: 1,
-          spaceBetween: 0,
-          observer: true,
-          observeParents: true,
-          thumbs: { swiper: thumbsSwiper }
-        } : {
+        new Swiper('#productSwiper-{{ gid }}', {
           slidesPerView: 1,
           spaceBetween: 10,
           observer: true,
@@ -267,23 +269,6 @@
             800: { slidesPerView: 1, spaceBetween: 20 }
           }
         });
-
-        if (gallery) gallery.classList.remove('is-stacked');
-      }
-
-      function destroy() {
-        if (mainSwiper) { mainSwiper.destroy(true, true); mainSwiper = null; }
-        if (thumbsSwiper) { thumbsSwiper.destroy(true, true); thumbsSwiper = null; }
-        if (gallery) gallery.classList.add('is-stacked');
-      }
-
-      function initProductGallerySwiper() {
-        if (!editorial || !window.matchMedia) { build(); return; }
-        var mq = window.matchMedia('(min-width: 990px)');
-        function apply() { if (mq.matches) destroy(); else build(); }
-        apply();
-        if (mq.addEventListener) mq.addEventListener('change', apply);
-        else if (mq.addListener) mq.addListener(apply);
       }
 
       if (document.readyState === 'loading') {

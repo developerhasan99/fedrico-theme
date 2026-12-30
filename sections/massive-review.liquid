@@ -3,6 +3,21 @@
   assign initial_count = section.settings.initial_count | default: 20
   assign cols_desktop = section.settings.columns_desktop | default: '3'
   assign cols_mobile = section.settings.columns_mobile | default: '2'
+  assign heading = section.settings.heading
+  assign review_text = section.settings.review_text
+
+  # Redesigned product pages: the typed 10,000+ becomes the live Judge.me total
+  assign pm_suffix = template.suffix | default: '' | prepend: '|' | append: '|'
+  if template.name == 'product' and '|quantity-breakers|quantity-breakers-always|utique|' contains pm_suffix
+    capture pm_count
+      render 'pm-review-count'
+    endcapture
+    assign pm_count = pm_count | strip
+    if pm_count != blank
+      assign heading = heading | replace: '10,000+', pm_count
+      assign review_text = review_text | replace: '10,000+', pm_count
+    endif
+  endif
 -%}
 {%- style -%}
   .premium .pm-reviews--{{ section.id }} {
@@ -24,11 +39,11 @@
   class="pm-reviews pm-reviews--{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width">
     <div class="pm-reviews__head">
-      <h2 class="pm-h2 pm-reviews__heading">{{ section.settings.heading }}</h2>
-      {%- if section.settings.review_text != blank -%}
+      <h2 class="pm-h2 pm-reviews__heading">{{ heading }}</h2>
+      {%- if review_text != blank -%}
         <div class="pm-reviews__rating">
           {% render 'pm-stars', rating: 4.9, size: 12 %}
-          <span class="pm-small pm-muted">{{ section.settings.review_text }}</span>
+          <span class="pm-small pm-muted">{{ review_text }}</span>
         </div>
       {%- endif -%}
     </div>
