@@ -270,13 +270,15 @@
         "v6": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-laurend-e33a6a25.mp4"
+            "video": "shopify://files/videos/fm-ugc-laurend-e33a6a25.mp4",
+            "quote": ""
           }
         },
         "v7": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/fm-ugc-asmaae-e1533864.mp4"
+            "video": "shopify://files/videos/fm-ugc-asmaae-e1533864.mp4",
+            "quote": ""
           }
         },
         "v8": {
@@ -294,7 +296,17 @@
           }
         }
       },
-      "block_order": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
       "settings": {
         "heading": "People Notice Before You Say a Word",
         "heading_accent": "And They Tell You",
@@ -1063,6 +1075,7 @@
         "review_PiLjha",
         "review_AEQxcH"
       ],
+      "disabled": true,
       "name": "Massive Review",
       "settings": {
         "color_scheme": "scheme-1",
@@ -1198,6 +1211,7 @@
         "perks_7zj6gB",
         "perks_x8n9DF"
       ],
+      "disabled": true,
       "name": "Feature Highlights",
       "settings": {
         "color_scheme": "scheme-1",
@@ -1208,9 +1222,23 @@
         "padding_bottom": 80
       }
     },
-    "1751863713a9594609": {
+    "1755117642437d279b": {
       "type": "apps",
-      "custom_css": [],
+      "blocks": {
+        "judge_me_reviews_all_reviews_page_yCyNi4": {
+          "type": "shopify://apps/judge-me-reviews/blocks/all_reviews_page/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "max_width": 1200,
+            "review_source": "all",
+            "show_all_reviews_in_same_tab": false,
+            "show_first": "product",
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_all_reviews_page_yCyNi4"
+      ],
       "settings": {
         "include_margins": true
       }
@@ -1218,19 +1246,6 @@
     "floating-atc": {
       "type": "floating-atc",
       "settings": {}
-    },
-    "manus_smell_journey_enxN4a": {
-      "type": "manus-smell-journey",
-      "disabled": true,
-      "name": "Manus Smell Journey",
-      "settings": {
-        "background_color": "#0a0a0f",
-        "subtitle": "The scent journey",
-        "title": "How it develops on the skin",
-        "description": "The first 30 seconds sell the scent. The next 12 hours decide whether you keep wearing it.",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
     },
     "scent_breakdown_rG4H3T": {
       "type": "scent-breakdown",
@@ -1341,72 +1356,6 @@
         "padding_bottom": 72
       }
     },
-    "satisfaction_JKqcnA": {
-      "type": "satisfaction",
-      "blocks": {
-        "step_BQb34p": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 01",
-            "step_description": "Order your Federico Mahora fragrance."
-          }
-        },
-        "step_icybe6": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 02",
-            "step_description": "Receive it within 8-12 days."
-          }
-        },
-        "step_pQ6dMt": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 03",
-            "step_description": "Explore your scent for up to 60 days, risk-free."
-          }
-        },
-        "step_7wCD4n": {
-          "type": "step",
-          "settings": {
-            "step_title": "Step 04",
-            "step_description": "If it isn't the right match, contact us for a refund. No questions, no hassle."
-          }
-        }
-      },
-      "block_order": [
-        "step_BQb34p",
-        "step_icybe6",
-        "step_pQ6dMt",
-        "step_7wCD4n"
-      ],
-      "disabled": true,
-      "name": "FM Steps Timeline",
-      "settings": {
-        "satisfaction_title": "Your Satisfaction Guarantee"
-      }
-    },
-    "review_section_top_NPxmhB": {
-      "type": "review-section-top",
-      "disabled": true,
-      "name": "Review Section Top",
-      "settings": {}
-    },
-    "cupid-images-slider": {
-      "type": "cupid-images-slider",
-      "disabled": true,
-      "settings": {
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "background_color": "#ffffff"
-      }
-    },
-    "1755117642437d279b": {
-      "type": "apps",
-      "disabled": true,
-      "settings": {
-        "include_margins": true
-      }
-    },
     "image_with_text_peK6rF": {
       "type": "image-with-text",
       "blocks": {
@@ -1470,19 +1419,14 @@
     "faq-section",
     "massive_review_Hk9BGz",
     "image_with_text_hmaWn4",
+    "1755117642437d279b",
     "you_may_like_qhFiPV",
     "feature_highlights_F49xPK",
-    "1751863713a9594609",
     "floating-atc",
-    "manus_smell_journey_enxN4a",
     "scent_breakdown_rG4H3T",
     "special_offer_bogo_CFP4NP",
     "related-products",
     "magyx_statistics_3GrMac",
-    "satisfaction_JKqcnA",
-    "review_section_top_NPxmhB",
-    "cupid-images-slider",
-    "1755117642437d279b",
     "image_with_text_peK6rF",
     "magyx_guarantee_8hATfM"
   ]
