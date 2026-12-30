@@ -314,7 +314,7 @@
         "show_offer_bar": true,
         "color_scheme": "scheme-1",
         "padding_top": 40,
-        "padding_bottom": 0
+        "padding_bottom": 20
       }
     },
     "vs_designer_pdp": {
