@@ -1,5 +1,7 @@
 {%- comment -%} [price] = per bottle in the best tier of the builder (Buy 2 get 3 free: pay 2 of 5) {%- endcomment -%}
-{%- assign bottle = product.selected_or_first_available_variant.price | times: 2 | divided_by: 5.0 | round | money -%}
+{%- assign first_scent = section.settings.first_scent -%}
+{%- if first_scent == blank -%}{%- assign first_scent = product -%}{%- endif -%}
+{%- assign bottle = first_scent.selected_or_first_available_variant.price | times: 2 | divided_by: 5.0 | round | money -%}
 <div class="pm-l pm-l--dark pm-lp">
   <div class="pm-l__narrow">
     <h2 class="pm-l__title">{{ section.settings.heading | replace: '[price]', bottle }}</h2>
@@ -22,6 +24,7 @@
   "name": "Lander: why this price",
   "tag": "section",
   "settings": [
+    { "type": "product", "id": "first_scent", "label": "First scent in the builder", "info": "Empty = the product of the page" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "[price] = price per bottle in Buy 2 get 3 free" },
     { "type": "text", "id": "text", "label": "Text" },
     { "type": "richtext", "id": "closing", "label": "Closing text" }
