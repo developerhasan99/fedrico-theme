@@ -550,6 +550,21 @@ body {
     {%- if settings.pm_goals_enable -%}
       <script src="{{ 'pm-cart-goals.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+    {%- comment -%} Ribbon only removes gift lines it labelled (_ribbon_gift) and the cart hides Remove on gifts, so an unlabelled gift would stay for good {%- endcomment -%}
+    {%- capture pm_stray_gifts -%}
+      {%- for item in cart.items -%}
+        {%- if item.product.tags contains 'pm-cart-gift' and item.properties._ribbon_gift == blank -%}{{ item.key | json }}:0,{%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if pm_stray_gifts != blank -%}
+      <script>
+        fetch(window.Shopify.routes.root + 'cart/update.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ updates: { {{ pm_stray_gifts }} } })
+        }).then(function (r) { if (r.ok) location.reload(); });
+      </script>
+    {%- endif -%}
     {%- liquid
       assign pm_has_upgrade = false
       for item in cart.items
