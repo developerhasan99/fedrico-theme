@@ -68,7 +68,28 @@
     position: sticky;
     top: var(--pm-sticky-top, calc(var(--header-height, 64px) + 16px));
     z-index: 2;
-    padding: 80px 16px 0;
+    padding: 40px 16px 0;
+  }
+
+  /* The photo and the Inspired by box follow the taller buy box. On short screens the column sticks higher,
+     so the box under the photo (98px) stays in view. */
+  .premium .pm-pdp .product .product__media-wrapper {
+    position: sticky;
+    top: min(var(--header-height, 64px), calc(100vh - 50vw - 98px));
+    align-self: start;
+  }
+
+  .premium .pm-pdp .pm-tiers {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .premium .pm-pdp .pm-tier__head {
+    padding: 11px 12px;
+  }
+
+  .premium .pm-pdp .pm-inspired {
+    width: calc(100% - 32px);
   }
 }
 

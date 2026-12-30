@@ -142,3 +142,12 @@
     animation: none;
   }
 }
+
+/* Two-column reviews: the heading row lines up with the 1080px cards */
+@media (min-width: 990px) {
+  .premium .pm-reviews__head:has(~ .pm-reviews__grid[data-pm-cols-desktop="2"]) {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
