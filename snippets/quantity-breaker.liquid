@@ -173,10 +173,14 @@
               {% comment %} Single bottle: struck designer price under the bottle price (only when no compare price takes that line) {% endcomment %}
               <span
                 class="pm-tier__designer"
-                x-show="tier.total === 1 && $store.qb.tierCompare(tier) <= $store.qb.tierPrice(tier)"
+                x-show="tier.total === 1 && $store.qb.firstPicked && $store.qb.mainProduct.designer > 0 && $store.qb.tierCompare(tier) <= $store.qb.tierPrice(tier)"
                 x-cloak>
                 <span class="visually-hidden">{{ 'premium.designer.label' | t }}</span>
-                {%- render 'pm-designer-price', usd_cents: main_designer_usd, strike: true -%}
+                {%- if open_first -%}
+                  <pm-designer-price class="pm-designer-price" :data-usd="$store.qb.mainProduct.designer" data-strike><s></s></pm-designer-price>
+                {%- else -%}
+                  {%- render 'pm-designer-price', usd_cents: main_designer_usd, strike: true -%}
+                {%- endif -%}
               </span>
             {%- endif -%}
           </span>
@@ -590,8 +594,10 @@
       selectedTierKey: {% if qb_tiers_on %}'t3'{% else %}'t1'{% endif %},
 
       showModal: false,
-      {% comment %} open_first: true (bundle lander) lets the visitor swap the first scent as well {% endcomment %}
+      {% comment %} open_first: true (bundle lander) = every slot starts empty and the visitor picks the first scent too;
+         until then mainProduct only supplies the price {% endcomment %}
       openFirst: {{ open_first | default: false | json }},
+      firstPicked: {% if open_first %}false{% else %}true{% endif %},
       pickingFirst: false,
       activeCategory: 'All',
       searchText: '',
@@ -644,7 +650,7 @@
       },
       {% comment %} slot 0 is the pre-selected current product; the customer fills the rest {% endcomment %}
       get bundleLength() { return Math.max(0, this.selectedTier.total - 1); },
-      get remaining() { return Math.max(0, this.bundleLength - this.selectedProducts.length); },
+      get remaining() { return Math.max(0, this.bundleLength - this.selectedProducts.length) + (this.firstPicked ? 0 : 1); },
       get isComplete() { return this.remaining === 0; },
       get unit() { return this.variants[this.selectedSize] || Object.values(this.variants)[0]; },
       get unitAvailable() { return !!(this.unit && this.unit.available); },
@@ -756,7 +762,7 @@
 
       {% comment %} Slot 0 = pre-selected current product; slots 1..n = customer picks (null until chosen) {% endcomment %}
       slotList: function (tier) {
-        var out = [{ product: this.mainProduct, preselected: true }];
+        var out = [{ product: this.firstPicked ? this.mainProduct : null, preselected: true }];
         var need = Math.max(0, tier.total - 1);
         for (var i = 0; i < need; i++) {
           out.push({ product: this.selectedProducts[i] || null, preselected: false });
@@ -770,18 +776,23 @@
       },
 
       openModal: function (first) {
-        this.pickingFirst = !!first;
+        this.pickingFirst = !!first && this.firstPicked;
         this.showModal = true;
       },
 
       countOf: function (id) {
-        if (this.pickingFirst) return 0;
-        return this.selectedProducts.filter(function (p) { return p.id === id; }).length;
+        return this.pickingFirst ? 0 : this.bottlesOf(id);
+      },
+
+      {% comment %} On the lander the first slot counts too: the visitor picked it {% endcomment %}
+      bottlesOf: function (id) {
+        var first = this.openFirst && this.firstPicked && this.mainProduct.id === id ? 1 : 0;
+        return first + this.selectedProducts.filter(function (p) { return p.id === id; }).length;
       },
 
       {% comment %} Adds one bottle of this fragrance (repeats allowed); closes the modal when the bundle is full {% endcomment %}
       pickProduct: function (product) {
-        if (this.pickingFirst) return this.setFirst(product);
+        if (this.pickingFirst || !this.firstPicked) return this.setFirst(product);
         if (this.selectedProducts.length >= this.bundleLength) return;
         if (!this.pickAvailable(product)) return;
 
@@ -801,9 +812,10 @@
           variants[key] = Object.assign({ label: product.variants[key].title }, product.variants[key]);
         });
         this.mainProduct = product;
+        this.firstPicked = true;
         this.variants = variants;
         this.selectSize(this.selectedSize);
-        this.showModal = false;
+        if (this.pickingFirst || this.isComplete) this.showModal = false;
       },
 
       {% comment %} Removes the last bottle of this fragrance {% endcomment %}
@@ -814,6 +826,11 @@
             return;
           }
         }
+        if (!this.openFirst || !this.firstPicked || this.mainProduct.id !== product.id) return;
+        {% comment %} The first slot was removed: the next picked scent moves up {% endcomment %}
+        this.firstPicked = false;
+        var next = this.selectedProducts.shift();
+        if (next) this.setFirst(this.availableProducts.find(function (p) { return p.id === next.id; }));
       },
 
       syncGlobalPrices: function () {

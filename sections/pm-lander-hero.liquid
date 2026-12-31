@@ -1,7 +1,7 @@
 {%- comment -%}
   Bundle lander hero (template product.bundle-lander): own gallery, custom title and copy, bundle builder.
   The page belongs to its own product (mix-and-match-collection), which is never added to the cart: the builder adds the real bottles.
-  The setting "First scent in the builder" fills the first slot; the visitor can swap it.
+  Every slot starts empty. The setting "first_scent" only sets the price shown until the visitor picks a scent.
 {%- endcomment -%}
 {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
 {{ 'pm-lander.css' | asset_url | stylesheet_tag }}
@@ -114,7 +114,7 @@
   "name": "Lander: hero",
   "tag": "section",
   "settings": [
-    { "type": "product", "id": "first_scent", "label": "First scent in the builder", "info": "Empty = the product of the page" },
+    { "type": "product", "id": "first_scent", "label": "Scent that sets the starting price", "info": "Not shown in the builder. Its price is used until the visitor picks a scent" },
     { "type": "text", "id": "rating", "label": "Rating", "default": "4.9" },
     { "type": "inline_richtext", "id": "eyebrow", "label": "Line above the title" },
     { "type": "inline_richtext", "id": "heading", "label": "Title" },

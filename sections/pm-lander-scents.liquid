@@ -40,7 +40,7 @@
       assign titles = titles | append: scent.title | append: '|'
       assign pairs = pairs | append: '<' | append: f | append: '-' | append: o | append: '>'
     -%}
-    <li class="pm-ls__item" data-f="{{ f }}" data-o="{{ o }}" x-data="{ get p() { return $store.qb.availableProducts.find((x) => x.id === {{ scent.id }}) }, get n() { return $store.qb.selectedProducts.filter((x) => x.id === {{ scent.id }}).length } }">
+    <li class="pm-ls__item" data-f="{{ f }}" data-o="{{ o }}" x-data="{ get p() { return $store.qb.availableProducts.find((x) => x.id === {{ scent.id }}) }, get n() { return $store.qb.bottlesOf({{ scent.id }}) } }">
       {%- if scent.featured_image != blank -%}
         <img src="{{ scent.featured_image | image_url: width: 176 }}" alt="" width="88" height="88" loading="lazy">
       {%- endif -%}
