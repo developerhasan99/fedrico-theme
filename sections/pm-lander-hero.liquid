@@ -8,7 +8,7 @@
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'pm-pdp.js' | asset_url }}" defer="defer"></script>
 {%- assign first_scent = section.settings.first_scent -%}
-{%- if first_scent == blank -%}{%- assign first_scent = product -%}{%- endif -%}
+{%- if first_scent == blank -%}{%- assign first_scent = collections['bestsellers'].products.first -%}{%- endif -%}
 {%- assign images = section.blocks | where: 'type', 'image' -%}
 {%- capture check -%}<svg class="pm-benefits__icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M6.5 11.3l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 
@@ -114,7 +114,7 @@
   "name": "Lander: hero",
   "tag": "section",
   "settings": [
-    { "type": "product", "id": "first_scent", "label": "Scent that sets the starting price", "info": "Not shown in the builder. Its price is used until the visitor picks a scent" },
+    { "type": "product", "id": "first_scent", "label": "Scent that sets the starting price", "info": "Not shown in the builder. Its price is used until the visitor picks a scent. Empty = the first bestseller" },
     { "type": "text", "id": "rating", "label": "Rating", "default": "4.9" },
     { "type": "inline_richtext", "id": "eyebrow", "label": "Line above the title" },
     { "type": "inline_richtext", "id": "heading", "label": "Title" },
